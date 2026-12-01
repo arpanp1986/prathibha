@@ -28,7 +28,7 @@ document.querySelectorAll('.hero-slider').forEach(root=>{
  root.querySelector('[data-prev]').addEventListener('click',()=>manual(-1));root.querySelector('[data-next]').addEventListener('click',()=>manual(1));
  dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);schedule();}));
  toggle.addEventListener('click',()=>{paused=!paused;sync();schedule();});
- root.addEventListener('mouseenter',()=>{hover=true;schedule();});root.addEventListener('mouseleave',()=>{hover=false;schedule();});
+ root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule();}});root.addEventListener('pointerleave',()=>{hover=false;schedule();});
  root.addEventListener('focusin',()=>{focused=true;schedule();});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focused=false;schedule();}});
  root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(e.key==='ArrowLeft'?-1:1);}});
  root.addEventListener('touchstart',e=>{touch=e.changedTouches[0].clientX;},{passive:true});root.addEventListener('touchend',e=>{if(touch===null)return;const delta=e.changedTouches[0].clientX-touch;touch=null;if(Math.abs(delta)>55)manual(delta>0?-1:1);},{passive:true});
