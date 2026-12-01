@@ -1,0 +1,666 @@
+{
+  "media": {
+    "input": "uploads",
+    "output": "/uploads"
+  },
+  "content": [
+    {
+      "name": "settings",
+      "label": "Settings",
+      "type": "file",
+      "path": "content/settings.json",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "label": "Phone",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "string"
+        },
+        {
+          "name": "hours",
+          "label": "Hours",
+          "type": "string"
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "donation_url",
+          "label": "Donation url",
+          "type": "string"
+        },
+        {
+          "name": "volunteer_form",
+          "label": "Volunteer form",
+          "type": "string"
+        },
+        {
+          "name": "internship_form",
+          "label": "Internship form",
+          "type": "string"
+        },
+        {
+          "name": "contact_form",
+          "label": "Contact form",
+          "type": "string"
+        },
+        {
+          "name": "privacy_url",
+          "label": "Privacy url",
+          "type": "string"
+        },
+        {
+          "name": "terms_url",
+          "label": "Terms url",
+          "type": "string"
+        },
+        {
+          "name": "refund_url",
+          "label": "Refund url",
+          "type": "string"
+        },
+        {
+          "name": "social_links",
+          "label": "Social links",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "label": "Url",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "supporters",
+          "label": "Supporters",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "name",
+              "label": "Name",
+              "type": "string"
+            },
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image"
+            }
+          ]
+        },
+        {
+          "name": "impact",
+          "label": "Impact",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "value",
+              "label": "Value",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "label": "Home",
+      "type": "file",
+      "path": "content/home.json",
+      "fields": [
+        {
+          "name": "eyebrow",
+          "label": "Eyebrow",
+          "type": "string"
+        },
+        {
+          "name": "headline",
+          "label": "Headline",
+          "type": "string"
+        },
+        {
+          "name": "highlight",
+          "label": "Highlight",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "hero_image",
+          "label": "Hero image",
+          "type": "image"
+        },
+        {
+          "name": "hero_alt",
+          "label": "Hero alt",
+          "type": "string"
+        },
+        {
+          "name": "mission_title",
+          "label": "Mission title",
+          "type": "string"
+        },
+        {
+          "name": "mission_text",
+          "label": "Mission text",
+          "type": "text"
+        },
+        {
+          "name": "mission_image",
+          "label": "Mission image",
+          "type": "image"
+        },
+        {
+          "name": "mission_alt",
+          "label": "Mission alt",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "sky",
+      "label": "Sky",
+      "type": "file",
+      "path": "content/sky.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Image",
+          "type": "image"
+        },
+        {
+          "name": "image_alt",
+          "label": "Image alt",
+          "type": "string"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "swwa",
+      "label": "Swwa",
+      "type": "file",
+      "path": "content/swwa.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Image",
+          "type": "image"
+        },
+        {
+          "name": "image_alt",
+          "label": "Image alt",
+          "type": "string"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coat",
+      "label": "Coat",
+      "type": "file",
+      "path": "content/coat.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Image",
+          "type": "image"
+        },
+        {
+          "name": "image_alt",
+          "label": "Image alt",
+          "type": "string"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "label": "About",
+      "type": "file",
+      "path": "content/about.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volunteer",
+      "label": "Volunteer",
+      "type": "file",
+      "path": "content/volunteer.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "internship-program",
+      "label": "Internship Program",
+      "type": "file",
+      "path": "content/internship-program.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "label": "Team",
+      "type": "file",
+      "path": "content/team.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "members",
+          "label": "Members",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "name",
+              "label": "Name",
+              "type": "string"
+            },
+            {
+              "name": "role",
+              "label": "Role",
+              "type": "string"
+            },
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gallery",
+      "label": "Gallery",
+      "type": "file",
+      "path": "content/gallery.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "albums",
+          "label": "Albums",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string"
+            },
+            {
+              "name": "photos",
+              "label": "Photos",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "image",
+                  "label": "Image",
+                  "type": "image"
+                },
+                {
+                  "name": "alt",
+                  "label": "Alt",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "label": "Events",
+      "type": "file",
+      "path": "content/events.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "events",
+          "label": "Events",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "label": "Date",
+              "type": "string"
+            },
+            {
+              "name": "location",
+              "label": "Location",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "label": "Description",
+              "type": "text"
+            },
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "name": "registration_url",
+              "label": "Registration url",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "label": "Status",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stories",
+      "label": "Stories",
+      "type": "file",
+      "path": "content/stories.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "stories",
+          "label": "Stories",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "label": "Summary",
+              "type": "text"
+            },
+            {
+              "name": "programme",
+              "label": "Programme",
+              "type": "string"
+            },
+            {
+              "name": "link",
+              "label": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

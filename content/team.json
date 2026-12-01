@@ -1,0 +1,41 @@
+{
+  "title": "Meet our team",
+  "intro": "The people behind Pratibha Foundation.",
+  "members": [
+    {
+      "name": "Sachin",
+      "role": "Founder",
+      "image": ""
+    },
+    {
+      "name": "Nija",
+      "role": "Project Manager",
+      "image": ""
+    },
+    {
+      "name": "Shilpa",
+      "role": "Legal Consultant",
+      "image": ""
+    },
+    {
+      "name": "Aditi",
+      "role": "Project Coordinator",
+      "image": ""
+    },
+    {
+      "name": "Neha",
+      "role": "Graphic Media Coordinator",
+      "image": ""
+    },
+    {
+      "name": "Yatin",
+      "role": "HR Consultant",
+      "image": ""
+    },
+    {
+      "name": "Dhruv",
+      "role": "Communication Consultant",
+      "image": ""
+    }
+  ]
+}

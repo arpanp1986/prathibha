@@ -1,0 +1,30 @@
+{
+  "title": "Self Welfare Women Association",
+  "code": "SWWA",
+  "category": "Empowerment",
+  "summary": "Helping mothers build skills, income opportunities and networks of support.",
+  "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/SWWA.png",
+  "image_alt": "SWWA programme",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "Bring mothers together through self-help groups, practical training and health education."
+    },
+    {
+      "heading": "How it works",
+      "body": "Identify women who can benefit, form groups and build skills through regular activities."
+    },
+    {
+      "heading": "Skills and livelihoods",
+      "body": "Hands-on training helps women develop capabilities to support their families."
+    },
+    {
+      "heading": "Health partnerships",
+      "body": "Work with Anganwadi, ASHA and auxiliary nurse midwife teams on nutrition and maternal and child welfare."
+    },
+    {
+      "heading": "Awareness",
+      "body": "Sessions address maternal health, child nutrition and care before and after birth."
+    }
+  ]
+}

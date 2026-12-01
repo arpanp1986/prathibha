@@ -1,0 +1,24 @@
+{
+  "title": "Stories from the ground",
+  "intro": "A glimpse of the work described by the foundation.",
+  "stories": [
+    {
+      "title": "A chance to continue learning",
+      "summary": "The foundation describes educational support at Dena primary school.",
+      "programme": "SKY",
+      "link": "sky"
+    },
+    {
+      "title": "Skills that support families",
+      "summary": "The foundation describes a mother’s tailoring business helping her send her child to school.",
+      "programme": "SWWA",
+      "link": "swwa"
+    },
+    {
+      "title": "Community spaces for children",
+      "summary": "The foundation describes residents in Dena raising the idea of reusing a community centre for recreation.",
+      "programme": "COAT",
+      "link": "coat"
+    }
+  ]
+}

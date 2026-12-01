@@ -1,0 +1,34 @@
+{
+  "title": "School for Kids by Youth",
+  "code": "SKY",
+  "category": "Education",
+  "summary": "Making school more engaging and accessible for children aged 3 to 18.",
+  "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/SKY.png",
+  "image_alt": "SKY programme",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "Reduce school dropout through enjoyable learning, remedial teaching and teacher development in government primary schools."
+    },
+    {
+      "heading": "LEAF",
+      "body": "Play and learning activities strengthen engagement and foundational knowledge."
+    },
+    {
+      "heading": "STEM",
+      "body": "Practical science, technology, engineering and mathematics encourage curiosity and problem-solving."
+    },
+    {
+      "heading": "CTC",
+      "body": "Computer literacy and counselling help children develop digital skills and receive academic and emotional support."
+    },
+    {
+      "heading": "TAPE",
+      "body": "Training and Adaptation of Progressive Education supports teachers in inclusive classroom practices and child rights."
+    },
+    {
+      "heading": "Teacher development",
+      "body": "We support teachers with progressive teaching methods and inclusive learning environments."
+    }
+  ]
+}

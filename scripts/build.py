@@ -1,0 +1,72 @@
+from pathlib import Path
+import json, html, shutil, re
+from urllib.parse import urlsplit, quote
+from datetime import date
+ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'dist'
+C={p.stem:json.loads(p.read_text(encoding='utf-8')) for p in (ROOT/'content').glob('*.json')}; S=C['settings']; H=C['home']; PROGRAMS=[C[x] for x in ('sky','swwa','coat')]
+e=lambda v:html.escape(str(v or ''),quote=True)
+NAV=[('about','About'),('project','Our work'),('gallery','Gallery'),('stories','Stories'),('events','Events'),('volunteer','Volunteer'),('internship-program','Internships'),('contact','Contact')]
+def url(v,base):
+    v=str(v or '').strip()
+    if v.startswith('https://') and urlsplit(v).hostname: return e(v)
+    if v.startswith('/uploads/') and '..' not in v.split('/'): return e(base+v.lstrip('/'))
+    return ''
+def link(path,base): return base+(e(path.strip('/'))+'/' if path else '')
+def btn(label,href,style='primary'): return f'<a class="btn {style}" href="{href}">{e(label)}</a>' if href else ''
+def pic(v,alt,base,cls='',eager=False):
+    u=url(v,base)
+    return f'<img class="{cls}" src="{u}" alt="{e(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">' if u else ''
+def section(title,content,extra=''): return f'<section class="section {extra}"><div class="wrap"><div class="section-head"><h2>{e(title)}</h2></div>{content}</div></section>'
+def header(title,intro='',label='Pratibha Foundation'): return f'<section class="page-head"><div class="wrap"><div class="eyebrow">{e(label)}</div><h1>{e(title)}</h1><p>{e(intro)}</p></div></section>'
+def cards(items): return '<div class="gridcards">'+''.join(items)+'</div>'
+def panel(title,body,extra=''): return f'<article class="panel"><h3>{e(title)}</h3><p>{e(body)}</p>{extra}</article>'
+def sections(items): return '<div class="wrap reading section">'+''.join(f'<h2>{e(x["heading"])}</h2><p>{e(x["body"])}</p>' for x in items)+'</div>'
+def program_cards(b):
+    return '<div class="programs">'+''.join(f'<article class="program"><div class="program-image">{pic(p["image"],p["image_alt"],b)}</div><div class="program-body"><span class="tag">{e(p["code"])} · {e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><a class="more" href="{link(p["code"].lower(),b)}">Explore {e(p["code"])} →</a></div></article>' for p in PROGRAMS)+'</div>'
+def donate(b): return btn('Donate now',url(S.get('donation_url'),b)) or btn('Contact us to donate',link('contact',b))
+def form_cta(kind,b):
+    key={'volunteer':'volunteer_form','internship-program':'internship_form','contact':'contact_form'}[kind]; u=url(S.get(key),b)
+    if u: return btn('Open secure application form' if kind!='contact' else 'Open enquiry form',u)
+    subj={'volunteer':'Volunteer enquiry','internship-program':'Internship enquiry','contact':'General enquiry'}[kind]
+    return '<div class="notice"><strong>Get in touch directly</strong><p>Contact the foundation to request the current application or enquiry process. Do not send sensitive information until the team confirms a secure method.</p></div>'+btn('Email the foundation','mailto:'+e(S['email'])+'?subject='+quote(subj),'solid')
+def render(slug,title,description,body):
+    b='../' if slug else './'; name=e(S['name']); email=e(S['email']); phone=e(S['phone']); tel=re.sub(r'[^+0-9]','',S['phone']); nav=''.join(f'<a href="{link(p,b)}"'+(' aria-current="page"' if slug==p else '')+f'>{e(t)}</a>' for p,t in NAV)
+    foot=lambda items:''.join(f'<a href="{link(p,b)}">{e(t)}</a>' for p,t in items)
+    social=''.join(f'<a href="{url(x.get("url"),b)}">{e(x.get("label"))}</a>' for x in S.get('social_links',[]) if url(x.get('url'),b))
+    policies=''.join(f'<a href="{url(S.get(k),b)}">{t}</a>' for k,t in [('privacy_url','Privacy policy'),('terms_url','Terms of use'),('refund_url','Refund policy')] if url(S.get(k),b))
+    doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {name}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#17543d"><link rel="stylesheet" href="{b}assets/site.css"><script defer src="{b}assets/site.js"></script><meta name="robots" content="noindex,nofollow"></head><body><a class="skip" href="#main">Skip to content</a><div class="top"><div class="wrap"><span>Rooted in communities · Vadodara, Gujarat</span><a href="tel:{tel}">{phone}</a></div></div><header><div class="wrap nav"><a class="brand" href="{b}">{pic(S.get('logo'),'Pratibha Foundation',b,eager=True)}<span class="brand-fallback">{name}</span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="navlinks" id="navigation" aria-label="Main navigation">{nav}<a href="{link('search',b)}">Search</a>{btn('Donate',link('donate',b))}</nav></div></header><main id="main">{body}</main><footer><div class="wrap"><div class="footer-grid"><div><div class="footer-title">{name}</div><p>Opportunity, equality and dignity for children and communities.</p></div><div><h3>Discover</h3><div class="links">{foot([('about','About us'),('team','Our team'),('project','Programmes'),('gallery','Gallery'),('events','Events')])}</div></div><div><h3>Get involved</h3><div class="links">{foot([('volunteer','Volunteer'),('internship-program','Internships'),('partnerships','Partnerships'),('donate','Donate')])}{social}</div></div><div><h3>Contact</h3><address>{e(S['address'])}</address><div class="links"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div></div><div class="bottom"><span>© {date.today().year} {name} · Review preview</span><div>{policies} <a href="{link('admin',b)}">Content editor</a></div></div></div></footer></body></html>'''
+    dest=OUT/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(doc,encoding='utf-8')
+    index.append(dict(path=slug,title=title,description=description))
+if OUT.exists(): shutil.rmtree(OUT)
+OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets');shutil.copytree(ROOT/'uploads',OUT/'uploads');(OUT/'.nojekyll').touch();index=[]
+b='./'; home=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{e(H['eyebrow'])}</div><h1>{e(H['headline'])} <em>{e(H['highlight'])}</em></h1><p>{e(H['intro'])}</p><div class="actions">{donate(b)}{btn('Discover our work',link('project',b),'secondary')}</div><div class="hero-note">Rooted in communities. Driven by possibility.</div></div><div class="hero-photo">{pic(H['hero_image'],H['hero_alt'],b,eager=True)}<div class="photo-label">Together, we create opportunities.</div></div></div></section><div class="strip"><div class="wrap">'''+''.join(f'<div class="strip-item"><div class="strip-icon">0{i}</div><div><strong>{t}</strong><small>{d}</small></div></div>' for i,t,d in [(1,'Educate children','Make learning accessible'),(2,'Empower women','Build skills and independence'),(3,'Strengthen communities','Create lasting local change')])+'</div></div>'
+home+=section('Change begins at the grassroots.',program_cards(b))
+home+=f'<section class="section mission"><div class="wrap mission-grid"><div class="mission-image">{pic(H["mission_image"],H["mission_alt"],b)}</div><div><div class="eyebrow">Who we are</div><h2>{e(H["mission_title"])}</h2><p>{e(H["mission_text"])}</p>{btn("Get to know us",link("about",b),"solid")}</div></div></section>'
+if S.get('impact'): home+=section('Our impact',cards([panel(x['value'],x['label']) for x in S['impact']]))
+home+=section('Stories from the ground',cards([panel(x['title'],x['summary'],f'<a class="more" href="{link(x["link"],b)}">Explore {e(x["programme"])} →</a>') for x in C['stories']['stories']]))
+if S.get('supporters'): home+=section('Meet our supporters',cards([panel(x['name'],'',pic(x.get('image'),x['name'],b)) for x in S['supporters']]))
+home+='<section class="section join"><div class="wrap"><div class="section-head"><h2>Be part of the change.</h2></div><div class="join-grid">'+''.join(f'<article class="join-card"><h3>{t}</h3><p>{d}</p><a href="{link(p,b)}">Get involved →</a></article>' for p,t,d in [('volunteer','Volunteer','Share your time and skills.'),('internship-program','Internship','Learn through practical experience.'),('partnerships','Partner with us','Support lasting grassroots initiatives.')])+'</div></div></section>'
+render('','Home',H['intro'],home)
+b='../'
+render('project','Our programmes','Education, empowerment and community development.',header('Our programmes','Three initiatives, one shared purpose.')+section('Explore our work',program_cards(b)))
+for slug,p in zip(('sky','swwa','coat'),PROGRAMS): render(slug,p['title'],p['summary'],header(p['title'],p['summary'],p['code']+' · '+p['category'])+f'<div class="wrap section"><div class="mission-grid"><div class="mission-image">{pic(p["image"],p["image_alt"],b)}</div><div><h2>Make a difference.</h2><p>{e(p["summary"])}</p><div class="actions">{donate(b)}{btn("Volunteer",link("volunteer",b),"secondary")}</div></div></div></div>'+sections(p['sections']))
+for slug in ['about','volunteer','internship-program']:
+    p=C[slug]; body=header(p['title'],p['intro'])+sections(p['sections']); body+=section('Meet the people behind our work',btn('Our team',link('team',b),'solid')) if slug=='about' else section('Join us today',form_cta(slug,b));render(slug,p['title'],p['intro'],body)
+p=C['team'];render('team',p['title'],p['intro'],header(p['title'],p['intro'])+section('Team Pratibha',cards([f'<article class="panel portrait">{pic(x["image"],x["name"],b) or "<div class=placeholder aria-hidden=true>"+e(x["name"][:1])+"</div>"}<h3>{e(x["name"])}</h3><p>{e(x["role"])}</p></article>' for x in p['members']])))
+p=C['gallery']; albums=[]
+for a in p['albums']:
+    photos=''.join(f'<a class="photo-link" href="{url(x["image"],b)}" aria-label="View photo: {e(x["alt"])}">{pic(x["image"],x["alt"],b)}</a>' for x in a['photos'] if url(x['image'],b));albums.append(f'<article class="panel" data-filter="{e(a["title"].lower())}">{photos}<h3>{e(a["title"])}</h3></article>')
+render('gallery',p['title'],p['intro'],header(p['title'],p['intro'])+section('Photo albums','<div class="searchbox"><label for="gallery-filter">Find an album</label><input id="gallery-filter" type="search" placeholder="Search by activity"></div><p id="gallery-count" aria-live="polite"></p><div class="gallery">'+cards(albums)+'</div><dialog class="gallery-dialog"><button class="btn secondary" type="button">Close image</button><img alt=""></dialog>'))
+p=C['events'];events=[]
+for x in sorted(p['events'],key=lambda x:x['date'],reverse=True):
+    past=x['date']<date.today().isoformat() or x.get('status')=='Past event'; reg='' if past else btn('Register',url(x.get('registration_url'),b),'solid');events.append(f'<article class="panel gallery">{pic(x.get("image"),x["title"],b)}<div class="tag">{e("Past event" if past else x.get("status","Upcoming"))} · {e(x["date"])}</div><h3>{e(x["title"])}</h3><p>{e(x["location"])}</p><p>{e(x["description"])}</p>{reg}</article>')
+render('events',p['title'],p['intro'],header(p['title'],p['intro'])+section('Events',cards(events)))
+p=C['stories'];render('stories',p['title'],p['intro'],header(p['title'],p['intro'])+section('Our work in action',cards([panel(x['title'],x['summary'],btn('Explore programme',link(x['link'],b),'secondary')) for x in p['stories']])))
+tel=re.sub(r'[^+0-9]','',S['phone'])
+render('contact','Contact us','We would love to hear from you.',header('Contact us','Questions, ideas or ways to get involved?')+section('Reach our team','<div class="contact-grid">'+panel('Visit our office',S['address'])+panel('Call or email',S['hours'],f'<p><a href="tel:{tel}">{e(S["phone"])}</a></p><p><a href="mailto:{e(S["email"])}">{e(S["email"])}</a></p>')+'</div>'+form_cta('contact',b)))
+render('partnerships','Partner with us','Support community initiatives.',header('Partner with us','Work with the foundation to explore opportunities for institutional or corporate support.')+section('Discuss a partnership',btn('Contact the foundation',link('contact',b),'solid')))
+render('donate','Support our work','Help create opportunities for children and communities.',header('Support our work','Your contribution can help the foundation continue its programmes.')+section('Make a donation','<p>Donations use the foundation’s external payment page. Confirm recipient details before paying.</p><div class="actions">'+donate(b)+btn('Ask a question',link('contact',b),'secondary')+'</div>'))
+render('admin','Content editor','Manage website content in Pages CMS.',header('Content editor','For authorised foundation staff only.')+section('Edit your website','<p>Sign in with GitHub in Pages CMS and select arpanp1986/prathibha. Editors can update text, programme details, events and photographs. Changes are saved to GitHub and published by the deployment workflow.</p>'+btn('Open Pages CMS','https://app.pagescms.org/','solid')))
+render('search','Search','Find pages and programmes.',header('Search','Find information across the website.')+section('Search the site','<div class="searchbox"><label for="site-search">Search</label><input id="site-search" type="search" placeholder="Education, volunteering, events…"></div><p id="search-status" aria-live="polite"></p><div id="results" class="gridcards"></div>'))
+(OUT/'search-index.json').write_text(json.dumps(index,ensure_ascii=False),encoding='utf-8');(OUT/'robots.txt').write_text('User-agent: *\nDisallow: /admin/\n')
+print(f'Built {len(index)} pages to {OUT}')

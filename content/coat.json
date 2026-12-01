@@ -1,0 +1,26 @@
+{
+  "title": "Community Outreach Awareness and Training",
+  "code": "COAT",
+  "category": "Community",
+  "summary": "Supporting communities to solve shared challenges and protect children’s rights.",
+  "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/Coat.png",
+  "image_alt": "COAT programme",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "Build local capacity to address community needs, strengthen self-reliance and promote equal opportunities."
+    },
+    {
+      "heading": "Our approach",
+      "body": "Assess community needs, develop a tailored action plan and involve residents in local decision-making."
+    },
+    {
+      "heading": "Activity areas",
+      "body": "Community governance, children’s rights, health and nutrition, hygiene, equality, first aid and disaster preparedness."
+    },
+    {
+      "heading": "Long-term change",
+      "body": "Support residents to develop skills and relationships that help them respond to future challenges."
+    }
+  ]
+}
