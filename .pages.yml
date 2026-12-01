@@ -168,6 +168,39 @@
           "type": "string"
         },
         {
+          "name": "hero_caption",
+          "label": "First image caption",
+          "type": "string"
+        },
+        {
+          "name": "slider_seconds",
+          "label": "Seconds per image (3–15)",
+          "type": "number"
+        },
+        {
+          "name": "hero_slides",
+          "label": "Additional slideshow images",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "name": "alt",
+              "label": "Accessible image description",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "label": "Caption",
+              "type": "string"
+            }
+          ]
+        },
+        {
           "name": "mission_title",
           "label": "Mission title",
           "type": "string"

@@ -8,5 +8,24 @@
   "mission_title": "Local roots. Lasting change.",
   "mission_text": "From our base in Vadodara, we work with communities to improve access to education, health, nutrition and child protection.",
   "mission_image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/Pratibha-home2.png",
-  "mission_alt": "Illustration of Gujarat highlighting the foundation’s regional focus"
+  "mission_alt": "Illustration of Gujarat highlighting the foundation’s regional focus",
+  "hero_caption": "Pratibha Foundation in action",
+  "slider_seconds": 5,
+  "hero_slides": [
+    {
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13-1.jpeg",
+      "alt": "Baroda Dairy visit",
+      "caption": "Baroda Dairy visit"
+    },
+    {
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0027.jpg",
+      "alt": "Dental checkup camp",
+      "caption": "Dental checkup camp"
+    },
+    {
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0061.jpg",
+      "alt": "Project SWWA Gorwa",
+      "caption": "Project SWWA Gorwa"
+    }
+  ]
 }

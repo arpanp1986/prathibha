@@ -16,6 +16,19 @@ def btn(label,href,style='primary'): return f'<a class="btn {style}" href="{href
 def pic(v,alt,base,cls='',eager=False):
     u=url(v,base)
     return f'<img class="{cls}" src="{u}" alt="{e(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">' if u else ''
+def hero_slider(base):
+    raw=[dict(image=H.get('hero_image'),alt=H.get('hero_alt'),caption=H.get('hero_caption','On the ground'))]+H.get('hero_slides',[])
+    slides=[s for s in raw if url(s.get('image'),base)]
+    try: interval=max(3000,min(15000,int(H.get('slider_seconds',5))*1000))
+    except (ValueError,TypeError): interval=5000
+    frames=[]; dots=[]
+    for i,s in enumerate(slides):
+        active=i==0
+        frames.append(f'<div class="hero-slide{" is-active" if active else ""}" aria-hidden="{str(not active).lower()}" data-slide="{i}"><img src="{url(s["image"],base)}" alt="{e(s.get("alt") or s.get("caption") or "Foundation activity")}" {"fetchpriority=high" if active else "fetchpriority=low"} decoding="async"><div class="hero-caption">{e(s.get("caption") or "Pratibha Foundation")}</div></div>')
+        dots.append(f'<button class="slider-dot" type="button" data-go="{i}" aria-label="Show image {i+1}" aria-current="{str(active).lower()}"></button>')
+    controls='' if len(slides)<2 else '<div class="slider-controls" hidden><button type="button" class="slider-arrow" data-prev aria-label="Previous image">‹</button><div class="slider-dots">'+''.join(dots)+'</div><button type="button" class="slider-arrow" data-next aria-label="Next image">›</button><button type="button" class="slider-toggle" aria-label="Pause automatic slideshow">Pause</button></div>'
+    return f'<div class="hero-photo hero-slider" role="region" aria-label="Foundation activity slideshow" aria-roledescription="carousel" data-interval="{interval}"><div class="hero-art" aria-hidden="true"><span>Learn.</span><span>Grow.</span><span>Thrive.</span></div><div class="hero-slides" aria-live="off">{"".join(frames)}</div>{controls}</div>'
+
 def section(title,content,extra=''): return f'<section class="section {extra}"><div class="wrap"><div class="section-head"><h2>{e(title)}</h2></div>{content}</div></section>'
 def header(title,intro='',label='Pratibha Foundation'): return f'<section class="page-head"><div class="wrap"><div class="eyebrow">{e(label)}</div><h1>{e(title)}</h1><p>{e(intro)}</p></div></section>'
 def cards(items): return '<div class="gridcards">'+''.join(items)+'</div>'
@@ -39,7 +52,7 @@ def render(slug,title,description,body):
     index.append(dict(path=slug,title=title,description=description))
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets');shutil.copytree(ROOT/'uploads',OUT/'uploads');(OUT/'.nojekyll').touch();index=[]
-b='./'; home=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{e(H['eyebrow'])}</div><h1>{e(H['headline'])} <em>{e(H['highlight'])}</em></h1><p>{e(H['intro'])}</p><div class="actions">{btn('Explore our work',link('project',b),'primary')}{btn('Support the mission',link('donate',b),'secondary')}</div><div class="hero-note">Rooted in communities. Driven by possibility.</div></div><div class="hero-photo"><div class="hero-art" aria-hidden="true"><span>Learn.</span><span>Grow.</span><span>Thrive.</span></div>{pic(H['hero_image'],H['hero_alt'],b,eager=True)}<div class="photo-label"><span>ON THE GROUND</span> Vadodara, Gujarat</div></div></div></section><div class="strip"><div class="wrap">'''+''.join(f'<div class="strip-item"><div class="strip-icon">0{i}</div><div><strong>{t}</strong><small>{d}</small></div></div>' for i,t,d in [(1,'Educate children','Make learning accessible'),(2,'Empower women','Build skills and independence'),(3,'Strengthen communities','Create lasting local change')])+'</div></div>'
+b='./'; home=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{e(H['eyebrow'])}</div><h1>{e(H['headline'])} <em>{e(H['highlight'])}</em></h1><p>{e(H['intro'])}</p><div class="actions">{btn('Explore our work',link('project',b),'primary')}{btn('Support the mission',link('donate',b),'secondary')}</div><div class="hero-note">Rooted in communities. Driven by possibility.</div></div>{hero_slider(b)}</div></section><div class="strip"><div class="wrap">'''+''.join(f'<div class="strip-item"><div class="strip-icon">0{i}</div><div><strong>{t}</strong><small>{d}</small></div></div>' for i,t,d in [(1,'Educate children','Make learning accessible'),(2,'Empower women','Build skills and independence'),(3,'Strengthen communities','Create lasting local change')])+'</div></div>'
 home+=section('Three programmes. One purpose.', '<p class="section-intro">Practical, community-led action for education, women’s empowerment and child rights.</p>'+program_cards(b),'programme-section')
 home+=f'<section class="section mission"><div class="wrap mission-grid"><div class="mission-image">{pic(H["mission_image"],H["mission_alt"],b)}</div><div><div class="eyebrow">Who we are</div><h2>{e(H["mission_title"])}</h2><p>{e(H["mission_text"])}</p>{btn("Get to know us",link("about",b),"solid")}</div></div></section>'
 if S.get('impact'): home+=section('Our impact',cards([panel(x['value'],x['label']) for x in S['impact']]))

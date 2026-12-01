@@ -27,3 +27,11 @@ for p in pages:
 assert not errors,errors
 config=json.loads((R/'.pages.yml').read_text());assert all((R/x['path']).is_file() for x in config['content']);assert len(pages)==17
 print(f'PASS: {len(pages)} pages; internal links/assets, headings, IDs, alt attributes, CMS content files')
+
+home=json.loads((R/'content/home.json').read_text());page=(D/'index.html').read_text()
+assert 'class="hero-photo hero-slider"' in page
+assert 'data-interval="5000"' in page if home.get('slider_seconds')==5 else 'data-interval=' in page
+assert page.count('data-slide="')==1+len(home.get('hero_slides',[]))
+assert 'aria-label="Previous image"' in page and 'aria-label="Next image"' in page and 'Pause automatic slideshow' in page
+assert page.count('hero-slide is-active')==1
+print('PASS: homepage slideshow markup, image count, initial active slide and controls')
