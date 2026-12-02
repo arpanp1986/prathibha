@@ -69,3 +69,6 @@ Media migration verified: all 102 referenced original assets downloaded, optimis
 
 ## Team content management — 2026-12-02
 At the owner's request, clear all seven team portrait fields and display compact name/role cards without empty placeholders. Existing imported images remain in the repository/media library, not displayed on the team page. This is not a deletion of public image files or Git history. The /admin/ page is a CMS onboarding hub; actual authenticated editing uses Pages CMS. Open Team members & photos, expand a member, choose or upload an approved JPG/PNG/WebP image, save, and verify deployment. Blank or omitted image fields produce names-only cards. CMS authorization and live save/upload require the owner's GitHub sign-in. No DNS changes.
+
+## Programme editorial revision — 2026-12-02
+SKY, SWWA and COAT use a shared content-led template with an overview, in-page navigation, grouped objectives, activity cards and numbered process steps. Content was rewritten against the original programme pages; no programme-specific impact totals or new claims of achieved outcomes were added. All programme groups, nested items, presentation type and images remain editable in Pages CMS. Browser checks cover programme layout, anchors and calls to action. No DNS changes.

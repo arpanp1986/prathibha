@@ -37,6 +37,22 @@ def header(title,intro='',label='Pratibha Foundation'): return f'<section class=
 def cards(items): return '<div class="gridcards">'+''.join(items)+'</div>'
 def panel(title,body,extra=''): return f'<article class="panel"><h3>{e(title)}</h3><p>{e(body)}</p>{extra}</article>'
 def sections(items): return '<section class="section reading-section"><div class="wrap"><div class="reading">'+''.join(f'<div class="reading-block"><h2>{e(x["heading"])}</h2><p>{e(x["body"])}</p></div>' for x in items)+'</div></div></section>'
+def programme_page(p,b):
+    groups=p['sections']
+    nav=''.join(f'<li><a href="#programme-section-{i}">{e(g["heading"])}</a></li>' for i,g in enumerate(groups,1))
+    overview=f'<section class="programme-overview"><div class="wrap programme-overview-grid"><div><div class="eyebrow">Programme overview</div><h2>About {e(p["code"])}</h2><p>{e(p["overview"])}</p></div><div class="programme-photo">{pic(p["image"],p["image_alt"],b)}</div></div></section>'
+    blocks=[]
+    for i,g in enumerate(groups,1):
+        layout=g.get('layout','list')
+        if layout not in ('list','steps','cards','text'): layout='list'
+        tag='ol' if layout=='steps' else 'ul'
+        items=''.join(f'<li class="programme-item"><h3>{e(x["heading"])}</h3><p>{e(x["body"])}</p></li>' for x in g.get('items',[]))
+        items=f'<{tag} class="programme-items {layout}">{items}</{tag}>' if items else ''
+        intro=f'<p class="programme-intro">{e(g["body"])}</p>' if g.get('body') else ''
+        blocks.append(f'<section class="programme-group" id="programme-section-{i}"><div class="programme-group-heading"><span class="programme-index" aria-hidden="true">{i:02}</span><h2>{e(g["heading"])}</h2></div>{intro}{items}</section>')
+    related=''.join(f'<a href="{link(x["code"].lower(),b)}" class="programme-related"><span class="tag">{e(x["code"])} · {e(x["category"])}</span><strong>{e(x["title"])}</strong><span>Explore programme →</span></a>' for x in PROGRAMS if x["code"]!=p["code"])
+    return header(p['title'],p['summary'],p['code']+' · '+p['category'])+overview+f'<div class="wrap programme-layout"><nav class="programme-nav" aria-label="On this page"><strong>On this page</strong><ul>{nav}</ul></nav><div class="programme-main">{"".join(blocks)}</div></div><section class="programme-cta"><div class="wrap programme-cta-inner"><div><h2>Support {e(p["code"])}</h2><p>Help us continue this work through your time or contribution.</p></div><div class="actions">{btn("Donate",link("donate",b),"primary")}{btn("Volunteer",link("volunteer",b),"secondary")}</div></div></section>'+section('Explore our other programmes','<div class="programme-related-grid">'+related+'</div>','programme-more')
+
 def program_cards(b):
     return '<div class="programs">'+''.join(f'<article class="program"><div class="program-image"><span class="program-letter" aria-hidden="true">{e(p["code"])}</span>{pic(p["image"],p["image_alt"],b)}</div><div class="program-body"><span class="tag">{e(p["code"])} · {e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><a class="more" href="{link(p["code"].lower(),b)}">Explore {e(p["code"])} →</a></div></article>' for p in PROGRAMS)+'</div>'
 def impact_section(b):
@@ -83,7 +99,7 @@ home+='<section class="section join"><div class="wrap"><div class="section-head"
 render('','Home',H['intro'],'<div class="home-content">'+home+'</div>')
 b='../'
 render('project','Our programmes','Education, empowerment and community development.',header('Our programmes','We work with local leaders, government bodies and residents to identify needs and develop sustainable solutions in education, women’s empowerment and community infrastructure.')+section('Explore our work',program_cards(b)))
-for slug,p in zip(('sky','swwa','coat'),PROGRAMS): render(slug,p['title'],p['summary'],header(p['title'],p['summary'],p['code']+' · '+p['category'])+f'<div class="wrap section"><div class="mission-grid"><div class="mission-image">{pic(p["image"],p["image_alt"],b)}</div><div><h2>Make a difference.</h2><p>{e(p["summary"])}</p><div class="actions">{donate(b)}{btn("Volunteer",link("volunteer",b),"secondary")}</div></div></div></div>'+sections(p['sections']))
+for slug,p in zip(('sky','swwa','coat'),PROGRAMS): render(slug,p['title'],p['summary'],programme_page(p,b))
 for slug in ['about','volunteer','internship-program']:
     p=C[slug]; body=header(p['title'],p['intro'])+sections(p['sections']); body+=section('Meet the people behind our work',btn('Our team',link('team',b),'solid'),'inner-cta') if slug=='about' else section('Join us today',form_cta(slug,b));render(slug,p['title'],p['intro'],body+(supporter_section(b) if slug=='about' else ''))
 p=C['team'];members=[]

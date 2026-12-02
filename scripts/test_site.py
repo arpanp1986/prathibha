@@ -49,8 +49,9 @@ for item in config['content']:
     assert {f['name'] for f in item['fields']}==set(data),item['path']
 print('PASS: slideshow markup, local test media, themes and CMS field coverage')
 
-for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY?'],'swwa':['AAA','skills training','awareness','Why SWWA?'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():
-    actual=' '.join(x['heading'] for x in json.loads((R/f'content/{slug}.json').read_text())['sections']).lower()
+for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY matters'],'swwa':['AAA','skills and livelihoods','awareness','Why SWWA matters'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():
+    groups=json.loads((R/f'content/{slug}.json').read_text())['sections']
+    actual=' '.join([g['heading']+' '+g['body']+' '+' '.join(i['heading']+' '+i['body'] for i in g['items']) for g in groups]).lower()
     assert all(x.lower() in actual for x in headings),(slug,actual)
 print('PASS: programme topic coverage')
 
@@ -79,3 +80,14 @@ with tempfile.TemporaryDirectory() as folder:
     assert 'src="../uploads/slider-test-education.svg"' in sample
     assert 'class=placeholder' not in sample
 print('PASS: optional team portraits, CMS upload path, and names-only directory')
+
+for slug,expected_counts in {'sky':[3,4,2,0],'swwa':[3,3,3,0],'coat':[3,3,6,0]}.items():
+    data=json.loads((R/f'content/{slug}.json').read_text())
+    assert [len(g['items']) for g in data['sections']]==expected_counts
+    html=(D/slug/'index.html').read_text()
+    assert 'class="programme-overview"' in html and 'class="programme-nav"' in html
+    assert html.count('class="programme-item"')==sum(expected_counts)
+    for i,g in enumerate(data['sections'],1):
+        assert f'href="#programme-section-{i}"' in html and f'id="programme-section-{i}"' in html
+    assert 'class="programme-cta"' in html
+print('PASS: structured programme layouts, content counts, in-page navigation and calls to action')

@@ -2,37 +2,73 @@
   "title": "Self Welfare Women Association",
   "code": "SWWA",
   "category": "Empowerment",
-  "summary": "Supporting mothers through self-help groups, skill development and coordinated maternal and child health awareness.",
+  "summary": "Strengthening women’s capabilities and family well-being through self-help groups, practical skills and health awareness.",
   "image": "/uploads/original/16e452be46e4-SWWA.webp",
   "image_alt": "SWWA programme",
   "sections": [
     {
       "heading": "Our mission",
-      "body": "Organise mothers into self-help groups, build their abilities through practical training and education, and partner with health workers to address malnutrition, pregnancy care and child welfare."
+      "body": "Enable mothers to participate in collective action and strengthen their families’ well-being.",
+      "layout": "list",
+      "items": [
+        {
+          "heading": "Build support networks",
+          "body": "Create self-help groups where mothers can learn and collaborate."
+        },
+        {
+          "heading": "Develop practical capabilities",
+          "body": "Provide skills training and educational sessions."
+        },
+        {
+          "heading": "Improve health awareness",
+          "body": "Work with local health workers on nutrition, pregnancy care and child welfare."
+        }
+      ]
     },
     {
-      "heading": "Our model — identify women",
-      "body": "Reach mothers who need support and opportunities to strengthen their capabilities."
+      "heading": "How SWWA works",
+      "body": "A structured model helps women move from individual needs to collective action.",
+      "layout": "steps",
+      "items": [
+        {
+          "heading": "Identify women",
+          "body": "Reach mothers who would benefit from support and training."
+        },
+        {
+          "heading": "Form self-help groups",
+          "body": "Bring participants together to share knowledge and work collaboratively."
+        },
+        {
+          "heading": "Deliver core activities",
+          "body": "Combine practical training, health partnerships and awareness sessions."
+        }
+      ]
     },
     {
-      "heading": "Our model — form groups",
-      "body": "Bring participants together into self-help groups that cooperate and support one another."
+      "heading": "Our core activities",
+      "body": "",
+      "layout": "cards",
+      "items": [
+        {
+          "heading": "Skills and livelihoods",
+          "body": "Hands-on training helps women develop useful skills and opportunities to contribute to household income."
+        },
+        {
+          "heading": "Health partnerships (AAA)",
+          "body": "Collaborate with Anganwadi workers, ASHA workers and Auxiliary Nurse Midwives (ANMs) on child health and nutrition."
+        },
+        {
+          "heading": "Maternal and child health awareness",
+          "body": "Sessions cover prenatal and postnatal care, nutrition and healthy practices."
+        }
+      ]
     },
     {
-      "heading": "Three core activities — skills training",
-      "body": "Practical lessons help women develop useful skills, earn income and contribute to household livelihoods."
-    },
-    {
-      "heading": "Three core activities — collaboration with AAA",
-      "body": "Anganwadi workers, ASHA workers and Auxiliary Nurse Midwives (ANMs) work together with the groups on nutrition, children's health and welfare."
-    },
-    {
-      "heading": "Three core activities — awareness",
-      "body": "Regular sessions cover maternal and child health, prenatal and postnatal care, nutritious food and healthy practices."
-    },
-    {
-      "heading": "Why SWWA?",
-      "body": "Combining economic skills and health support encourages independence for mothers, improves family well-being and strengthens community relationships through collective action."
+      "heading": "Why SWWA matters",
+      "body": "Combining livelihood skills and health awareness supports women’s independence, strengthens community relationships and promotes healthier families.",
+      "layout": "text",
+      "items": []
     }
-  ]
+  ],
+  "overview": "SWWA brings mothers together to learn, support one another and address shared challenges affecting their families. Its approach links economic independence with maternal and child welfare."
 }

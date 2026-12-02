@@ -249,7 +249,7 @@
     },
     {
       "name": "sky",
-      "label": "Sky",
+      "label": "SKY programme",
       "type": "file",
       "path": "content/sky.json",
       "fields": [
@@ -284,20 +284,71 @@
           "type": "string"
         },
         {
+          "name": "overview",
+          "label": "Programme overview",
+          "type": "text"
+        },
+        {
           "name": "sections",
-          "label": "Sections",
+          "label": "Programme sections",
           "type": "object",
           "list": true,
           "fields": [
             {
               "name": "heading",
-              "label": "Heading",
-              "type": "string"
+              "label": "Section heading",
+              "type": "string",
+              "required": true
             },
             {
               "name": "body",
-              "label": "Body",
+              "label": "Section introduction",
               "type": "text"
+            },
+            {
+              "name": "layout",
+              "label": "Presentation",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "label": "Objective list",
+                    "value": "list"
+                  },
+                  {
+                    "label": "Numbered steps",
+                    "value": "steps"
+                  },
+                  {
+                    "label": "Activity cards",
+                    "value": "cards"
+                  },
+                  {
+                    "label": "Text",
+                    "value": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "label": "Objectives, steps or activities",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Item heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Item description",
+                  "type": "text",
+                  "required": true
+                }
+              ]
             }
           ]
         }
@@ -305,7 +356,7 @@
     },
     {
       "name": "swwa",
-      "label": "Swwa",
+      "label": "SWWA programme",
       "type": "file",
       "path": "content/swwa.json",
       "fields": [
@@ -340,20 +391,71 @@
           "type": "string"
         },
         {
+          "name": "overview",
+          "label": "Programme overview",
+          "type": "text"
+        },
+        {
           "name": "sections",
-          "label": "Sections",
+          "label": "Programme sections",
           "type": "object",
           "list": true,
           "fields": [
             {
               "name": "heading",
-              "label": "Heading",
-              "type": "string"
+              "label": "Section heading",
+              "type": "string",
+              "required": true
             },
             {
               "name": "body",
-              "label": "Body",
+              "label": "Section introduction",
               "type": "text"
+            },
+            {
+              "name": "layout",
+              "label": "Presentation",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "label": "Objective list",
+                    "value": "list"
+                  },
+                  {
+                    "label": "Numbered steps",
+                    "value": "steps"
+                  },
+                  {
+                    "label": "Activity cards",
+                    "value": "cards"
+                  },
+                  {
+                    "label": "Text",
+                    "value": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "label": "Objectives, steps or activities",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Item heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Item description",
+                  "type": "text",
+                  "required": true
+                }
+              ]
             }
           ]
         }
@@ -361,7 +463,7 @@
     },
     {
       "name": "coat",
-      "label": "Coat",
+      "label": "COAT programme",
       "type": "file",
       "path": "content/coat.json",
       "fields": [
@@ -396,20 +498,71 @@
           "type": "string"
         },
         {
+          "name": "overview",
+          "label": "Programme overview",
+          "type": "text"
+        },
+        {
           "name": "sections",
-          "label": "Sections",
+          "label": "Programme sections",
           "type": "object",
           "list": true,
           "fields": [
             {
               "name": "heading",
-              "label": "Heading",
-              "type": "string"
+              "label": "Section heading",
+              "type": "string",
+              "required": true
             },
             {
               "name": "body",
-              "label": "Body",
+              "label": "Section introduction",
               "type": "text"
+            },
+            {
+              "name": "layout",
+              "label": "Presentation",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "label": "Objective list",
+                    "value": "list"
+                  },
+                  {
+                    "label": "Numbered steps",
+                    "value": "steps"
+                  },
+                  {
+                    "label": "Activity cards",
+                    "value": "cards"
+                  },
+                  {
+                    "label": "Text",
+                    "value": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "label": "Objectives, steps or activities",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Item heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Item description",
+                  "type": "text",
+                  "required": true
+                }
+              ]
             }
           ]
         }

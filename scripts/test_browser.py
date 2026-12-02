@@ -47,6 +47,20 @@ try:
                     expect(page.locator('body')).to_have_attribute('data-theme',theme)
                     expect(page.locator('main h1')).to_have_count(1)
                     no_overflow(page,(theme,w,path))
+                    if path in ('sky','swwa','coat'):
+                        data=json.loads((ROOT/f'content/{path}.json').read_text())
+                        expect(page.locator('.programme-group')).to_have_count(4)
+                        expect(page.locator('.programme-item')).to_have_count(sum(len(g['items']) for g in data['sections']))
+                        expect(page.locator('.programme-nav a')).to_have_count(4)
+                        for g in page.locator('.programme-group').all():
+                            bounds=g.bounding_box()
+                            assert bounds and bounds['x']>=20 and bounds['x']+bounds['width']<=w-19,(path,w,bounds)
+                        expect(page.locator('.programme-cta a')).to_have_count(2)
+                        expect(page.locator('.programme-related')).to_have_count(2)
+                        if theme=='editorial':
+                            page.locator('.programme-nav a').nth(2).click()
+                            assert page.url.endswith('#programme-section-3')
+                            page.screenshot(path=str(OUT/f'{path}-{w}.png'),full_page=True,animations='disabled')
                     if path=='team':
                         members=json.loads((ROOT/'content/team.json').read_text())['members']
                         expect(page.locator('.team-member')).to_have_count(len(members))
