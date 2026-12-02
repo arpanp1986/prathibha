@@ -525,7 +525,7 @@
     },
     {
       "name": "team",
-      "label": "Team",
+      "label": "Team members & photos",
       "type": "file",
       "path": "content/team.json",
       "fields": [
@@ -541,24 +541,37 @@
         },
         {
           "name": "members",
-          "label": "Members",
+          "label": "Team members (add or reorder)",
           "type": "object",
           "list": true,
           "fields": [
             {
               "name": "name",
               "label": "Name",
-              "type": "string"
+              "type": "string",
+              "required": true
             },
             {
               "name": "role",
               "label": "Role",
-              "type": "string"
+              "type": "string",
+              "required": true
             },
             {
               "name": "image",
-              "label": "Image",
-              "type": "image"
+              "label": "Profile photograph (optional)",
+              "type": "image",
+              "required": false,
+              "description": "Upload an approved photo or select one from the media library. Leave blank to display only the name and role.",
+              "options": {
+                "extensions": [
+                  "jpg",
+                  "jpeg",
+                  "png",
+                  "webp"
+                ],
+                "rename": "safe"
+              }
             }
           ]
         }

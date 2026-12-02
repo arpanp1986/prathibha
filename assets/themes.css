@@ -211,3 +211,12 @@ body[data-theme] .impact-heading h2{color:white;font-size:clamp(1.75rem,3vw,2.65
 @media(max-width:600px){.impact-heading,.impact-footer{flex-direction:column;align-items:flex-start;gap:14px}.impact-value{font-size:clamp(1.6rem,7vw,2.5rem)}.impact-stat{padding:15px 9px}.impact-stat:first-child{padding-left:9px}.impact-label{font-size:.9rem}.supporter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.supporter-tile{padding:12px;min-height:90px}}
 
 .gallery .album-cover{width:100%;height:190px;object-fit:cover;border-radius:5px;margin-bottom:14px}.gallery .album-photos img{height:120px}.supporter-tile img{display:block}
+
+/* Team directory: no empty photo placeholders. Optional portraits appear only when configured. */
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body[data-theme] .team-member{padding:0;overflow:hidden;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--surface)}
+.team-member-copy{padding:23px 24px}.team-member-copy h3{margin:0 0 7px}.team-member-copy p{margin:0;color:var(--muted);font-size:.95rem}
+.team-member .team-photo{width:100%;height:240px;object-fit:cover;object-position:center 30%;background:var(--soft)}
+body[data-theme] .team-section{padding:38px 0 60px}
+.admin-modules{margin-top:28px}.admin-steps{padding-left:1.5rem;max-width:75ch;margin:0 0 24px}.admin-steps li{margin-bottom:12px;color:var(--muted)}.admin-note{margin-top:22px;max-width:75ch;font-size:.9rem}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.team-grid{grid-template-columns:1fr}.team-member-copy{padding:20px}}

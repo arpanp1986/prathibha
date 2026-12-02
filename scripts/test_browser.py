@@ -47,6 +47,16 @@ try:
                     expect(page.locator('body')).to_have_attribute('data-theme',theme)
                     expect(page.locator('main h1')).to_have_count(1)
                     no_overflow(page,(theme,w,path))
+                    if path=='team':
+                        members=json.loads((ROOT/'content/team.json').read_text())['members']
+                        expect(page.locator('.team-member')).to_have_count(len(members))
+                        expect(page.locator('.team-member .placeholder')).to_have_count(0)
+                        assert page.locator('.team-member h3').all_text_contents()==[m['name'] for m in members]
+                        for card,member in zip(page.locator('.team-member').all(),members):
+                            expect(card.locator('.team-photo')).to_have_count(1 if member.get('image') else 0)
+                        if theme=='editorial': page.screenshot(path=str(OUT/f'team-{w}.png'),full_page=True,animations='disabled')
+                    if path=='admin':
+                        expect(page.get_by_role('link',name='Sign in to Pages CMS')).to_have_attribute('href','https://app.pagescms.org/')
                     if path:
                         head=page.locator('.page-head h1')
                         assert head.count()==1,(theme,w,path)

@@ -53,3 +53,29 @@ for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why 
     actual=' '.join(x['heading'] for x in json.loads((R/f'content/{slug}.json').read_text())['sections']).lower()
     assert all(x.lower() in actual for x in headings),(slug,actual)
 print('PASS: programme topic coverage')
+
+# Team photos are optional and adding a CMS image must render only the intended member.
+import tempfile, shutil, subprocess, sys
+team=json.loads((R/'content/team.json').read_text())
+team_config=next(x for x in config['content'] if x['name']=='team')
+image_field=next(x for x in next(f for f in team_config['fields'] if f['name']=='members')['fields'] if x['name']=='image')
+assert image_field['type']=='image' and image_field.get('required') is False
+team_page=(D/'team/index.html').read_text()
+assert team_page.count('class="team-photo"')==sum(bool(m.get('image')) for m in team['members'])
+assert 'class=placeholder' not in team_page
+with tempfile.TemporaryDirectory() as folder:
+    temp=Path(folder)
+    for name in ('content','assets','scripts'):
+        shutil.copytree(R/name,temp/name)
+    (temp/'uploads').mkdir()
+    shutil.copy2(R/'uploads/slider-test-education.svg',temp/'uploads/slider-test-education.svg')
+    fixture=json.loads((temp/'content/team.json').read_text())
+    for m in fixture['members']: m.pop('image',None)
+    fixture['members'][0]['image']='/uploads/slider-test-education.svg'
+    (temp/'content/team.json').write_text(json.dumps(fixture),encoding='utf-8')
+    subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
+    sample=(temp/'dist/team/index.html').read_text()
+    assert sample.count('class="team-photo"')==1
+    assert 'src="../uploads/slider-test-education.svg"' in sample
+    assert 'class=placeholder' not in sample
+print('PASS: optional team portraits, CMS upload path, and names-only directory')
