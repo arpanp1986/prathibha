@@ -165,7 +165,7 @@
     },
     {
       "name": "home",
-      "label": "Homepage & slideshow",
+      "label": "Homepage & campaign slider",
       "type": "file",
       "path": "content/home.json",
       "fields": [
@@ -191,31 +191,34 @@
         },
         {
           "name": "hero_image",
-          "label": "First slideshow image",
-          "type": "image"
+          "label": "Archived — First slideshow image",
+          "type": "image",
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
         },
         {
           "name": "hero_alt",
-          "label": "Hero alt",
-          "type": "string"
+          "label": "Archived — Hero alt",
+          "type": "string",
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
         },
         {
           "name": "hero_caption",
-          "label": "First image caption",
-          "type": "string"
+          "label": "Archived — First image caption",
+          "type": "string",
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
         },
         {
           "name": "slider_seconds",
-          "label": "Seconds per slide",
+          "label": "Desktop rotation interval (seconds)",
           "type": "number",
           "options": {
-            "min": 3,
-            "max": 15
+            "min": 10,
+            "max": 20
           }
         },
         {
           "name": "hero_slides",
-          "label": "Additional images (drag to reorder)",
+          "label": "Archived — Additional images (drag to reorder)",
           "type": "object",
           "list": true,
           "fields": [
@@ -232,6 +235,143 @@
             {
               "name": "caption",
               "label": "Caption",
+              "type": "string"
+            }
+          ],
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
+        },
+        {
+          "name": "programme_slides",
+          "label": "Three permanent programme slides",
+          "type": "object",
+          "list": true,
+          "description": "One entry per programme. Drag to prioritise. Missing programme entries fall back to the programme content.",
+          "fields": [
+            {
+              "name": "programme",
+              "label": "Programme",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  {
+                    "label": "SKY · Education",
+                    "value": "sky"
+                  },
+                  {
+                    "label": "SWWA · Women’s empowerment",
+                    "value": "swwa"
+                  },
+                  {
+                    "label": "COAT · Community development",
+                    "value": "coat"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "heading",
+              "label": "Slide headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Supporting message",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "image",
+              "label": "Photograph — add or replace",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "media": "images",
+                "path": "uploads"
+              },
+              "description": "The first selected image is displayed. Add a replacement before removing the old selection."
+            },
+            {
+              "name": "alt",
+              "label": "Accessible photograph description",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "label": "Photograph caption",
+              "type": "string"
+            },
+            {
+              "name": "button_label",
+              "label": "Programme button label",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "campaign",
+          "label": "Optional fourth slide — campaign or upcoming event",
+          "type": "object",
+          "description": "One optional campaign only. Display dates are inclusive in India (IST). Disabled, incomplete or expired campaigns are not displayed.",
+          "fields": [
+            {
+              "name": "enabled",
+              "label": "Enable campaign",
+              "type": "boolean"
+            },
+            {
+              "name": "heading",
+              "label": "Campaign headline",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "label": "Supporting message",
+              "type": "text"
+            },
+            {
+              "name": "image",
+              "label": "Photograph — add or replace",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "media": "images",
+                "path": "uploads"
+              },
+              "description": "The first selected image is displayed. Add a replacement before removing the old selection."
+            },
+            {
+              "name": "alt",
+              "label": "Accessible photograph description",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "label": "Photograph caption",
+              "type": "string"
+            },
+            {
+              "name": "button_label",
+              "label": "Button label",
+              "type": "string"
+            },
+            {
+              "name": "button_url",
+              "label": "Registration / information link",
+              "type": "string",
+              "description": "An HTTPS URL or an existing page slug such as events."
+            },
+            {
+              "name": "start_date",
+              "label": "Start date (YYYY-MM-DD)",
+              "type": "string"
+            },
+            {
+              "name": "end_date",
+              "label": "End date (YYYY-MM-DD)",
               "type": "string"
             }
           ]

@@ -28,3 +28,6 @@ See [form activation guide](forms-activation.md). Original forms are temporarily
 
 ## Owner decision — 2026-12-02
 Defer Google Forms activation and any Excel/Google Sheets response integration to final integration. Keep the existing original-site application links and email fallback during the preview stage. The form creation script is retained but must not be executed or connected to a response spreadsheet now. Form submission testing remains a pre-cutover gate. Continue other website parity and design work independently.
+
+## Final design refinement
+Approved hybrid programme carousel replaces the image-only rotation; three existing programme photographs are used, temporary test artwork is no longer displayed in the active slider, and all previous assets remain archived. One optional campaign is disabled until an owner supplies valid dates and content. Social links, consent, form integration, payment verification and domain cutover remain final-integration tasks.

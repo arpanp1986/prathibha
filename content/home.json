@@ -10,7 +10,7 @@
   "mission_image": "/uploads/original/660269e7b478-Pratibha-home2.webp",
   "mission_alt": "Illustration of Gujarat highlighting the foundation’s regional focus",
   "hero_caption": "Pratibha Foundation in action",
-  "slider_seconds": 5,
+  "slider_seconds": 12,
   "hero_slides": [
     {
       "image": "/uploads/original/5e8eef0945f9-SKY.webp",
@@ -42,5 +42,43 @@
       "alt": "Test illustration of three people",
       "caption": "Test slide 3 · Community"
     }
-  ]
+  ],
+  "programme_slides": [
+    {
+      "programme": "sky",
+      "heading": "Every child deserves a quality education.",
+      "description": "Help children discover their potential through meaningful learning and equal opportunities.",
+      "image": [
+        "/uploads/original/5e8eef0945f9-SKY.webp"
+      ],
+      "alt": "The foundation’s School for Kids by Youth learning centre",
+      "caption": "SKY · Education",
+      "button_label": "Explore SKY"
+    },
+    {
+      "programme": "swwa",
+      "heading": "Empowered women. Stronger communities.",
+      "description": "Create opportunities for women to develop skills, become independent and live with dignity.",
+      "image": [
+        "/uploads/original/16e452be46e4-SWWA.webp"
+      ],
+      "alt": "Women taking part in a group learning activity",
+      "caption": "SWWA · Women’s empowerment",
+      "button_label": "Explore SWWA"
+    },
+    {
+      "programme": "coat",
+      "heading": "Lasting change begins within communities.",
+      "description": "Together, we can build safer, healthier and more inclusive communities for every child.",
+      "image": [
+        "/uploads/original/87793065866b-Coat.webp"
+      ],
+      "alt": "A community dental health camp",
+      "caption": "COAT · Community outreach",
+      "button_label": "Explore COAT"
+    }
+  ],
+  "campaign": {
+    "enabled": false
+  }
 }

@@ -177,7 +177,7 @@ try:
                             assert page.locator('.hero').evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgb(19, 44, 64)'
                             assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
                             assert page.locator('.programme-section').bounding_box()['y']<page.locator('.mission').bounding_box()['y']
-                            expect(page.locator('.hero .actions a')).to_have_count(2)
+                            expect(page.locator('.slide-message.is-active .actions a')).to_have_count(2)
                             assert page.locator('.hero h1').evaluate("(el)=>getComputedStyle(el).color")=='rgb(255, 255, 255)'
                             assert page.locator('.program-image img').first.evaluate("(el)=>getComputedStyle(el).objectFit")=='contain'
                         config=json.loads((ROOT/'content/settings.json').read_text())
@@ -188,32 +188,46 @@ try:
                         assert page.locator('.supporter-name').all_text_contents()==[x['name'] for x in config['supporters']]
                         expect(page.locator('.hero-slide.is-active img')).to_be_visible()
                         assert page.locator('.hero-slide.is-active img').evaluate('(i)=>i.complete&&i.naturalWidth>0')
+                        expect(page.locator('.slide-tile:visible')).to_have_count(3 if not page.locator('.slide-tile[data-start]:visible').count() else 4)
+                        expect(page.locator('.slide-message.is-active')).to_have_count(1)
+                        assert page.locator('.slide-message:not(.is-active)').evaluate_all('(els)=>els.every(el=>el.inert)')
+                        assert page.locator('.slide-tile:visible').first.bounding_box()['height']>=44
                         screenshot(page,f'{theme}-{w}.png')
                 assert not errors,(theme,w,errors)
                 ctx.close()
             print('PASS: '+theme+' at '+', '.join(str(w) for w,h in viewports)+' pixels, all '+str(len(pages))+' pages',flush=True)
-        # Slideshow behavior with guaranteed local media. 
+        # Slider: desktop rotation, paired text/image, persistent pause on manual selection.
         ctx,page,errors=setup(browser,1440,900)
         page.clock.install()
         page.goto(base,wait_until='load')
         page.mouse.move(2,2)
-        expect(page.locator('.slider-controls')).to_be_visible()
+        expect(page.locator('.hybrid-controls')).to_be_visible()
         first=active(page)
         interval=int(page.locator('.hero-slider').get_attribute('data-interval'))
+        assert 10000<=interval<=20000
+        old_height=page.locator('.hybrid-hero').bounding_box()['height']
         page.clock.fast_forward(interval+100)
         assert active(page)!=first, 'Automatic slideshow did not advance'
         second=active(page)
-        page.get_by_role('button',name='Next image').click()
+        expect(page.locator('.slide-message.is-active')).to_have_attribute('data-message',second)
+        page.get_by_role('button',name='Next slide').click()
         assert active(page)!=second
-        page.get_by_role('button',name='Previous image').click()
+        page.get_by_role('button',name='Previous slide').click()
         assert active(page)==second
-        page.get_by_role('button',name='Pause automatic slideshow').click()
+        expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
         page.mouse.move(2,2)
         page.locator('h1').click()
         paused=active(page)
         page.clock.fast_forward(interval+500)
         assert active(page)==paused
-        expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
+        page.locator('.slide-tile:visible').first.click()
+        assert active(page)==first
+        expect(page.locator('.slide-message.is-active')).to_have_attribute('data-message',first)
+        assert abs(page.locator('.hybrid-hero').bounding_box()['height']-old_height)<=2
+        page.keyboard.press('ArrowRight')
+        assert active(page)!=first
+        expect(page.locator('.slide-tile').first).to_be_focused()
+        paused=active(page)
         page.get_by_role('button',name='Start automatic slideshow').click()
         page.mouse.move(2,2)
         page.locator('h1').click()
@@ -248,6 +262,14 @@ try:
         assert not errors,errors
         ctx.close()
         print('PASS: automatic rotation, manual navigation, pause/play, CMS default theme and explicit QA preview, search, album filtering')
+        # No JavaScript: permanent first message and programme links remain available.
+        ctx=browser.new_context(viewport={'width':360,'height':800},java_script_enabled=False)
+        page=ctx.new_page()
+        page.goto(base)
+        expect(page.locator('.slide-message.is-active h2')).to_be_visible()
+        expect(page.locator('.program .more')).to_have_count(3)
+        expect(page.locator('.hybrid-controls')).to_be_hidden()
+        ctx.close()
         # Mobile menu keyboard and navigation.
         ctx,page,errors=setup(browser,390,844,'reduce')
         page.goto(base)
@@ -267,7 +289,21 @@ try:
         expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
         assert not errors,errors
         ctx.close()
-        print('PASS: mobile navigation and reduced-motion slideshow behavior')
+        # Mobile manual by default even without reduced motion.
+        ctx,page,errors=setup(browser,390,844)
+        page.clock.install()
+        page.goto(base)
+        expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
+        first=active(page)
+        page.clock.fast_forward(25000)
+        assert active(page)==first
+        page.locator('.hybrid-hero').dispatch_event('touchstart',{'changedTouches':[{'clientX':260,'clientY':200}]})
+        page.locator('.hybrid-hero').dispatch_event('touchend',{'changedTouches':[{'clientX':90,'clientY':205}]})
+        assert active(page)!=first
+        expect(page.locator('.slide-message.is-active')).to_have_attribute('data-message',active(page))
+        assert not errors,errors
+        ctx.close()
+        print('PASS: mobile navigation, manual rotation, swipe and reduced motion')
         browser.close()
 except Exception:
     # Collect a failure screenshot even on fast runs when the current page is still open.
