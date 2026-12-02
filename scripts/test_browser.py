@@ -53,6 +53,18 @@ try:
                     assert response and response.ok,(theme,w,path)
                     expect(page.locator('body')).to_have_attribute('data-theme',theme)
                     expect(page.locator('main h1')).to_have_count(1)
+                    donation=page.locator('header .header-donate')
+                    expect(donation).to_have_count(1)
+                    expect(donation).to_be_visible()
+                    expect(donation).to_have_text('Donate now')
+                    payment=settings.get('donation_url')
+                    expect(donation).to_have_attribute('href',payment or ('../donate/' if path else './donate/'))
+                    dbox=donation.bounding_box()
+                    brand=page.locator('header .brand').bounding_box()
+                    assert dbox and brand and dbox['height']>=44 and dbox['x']>=brand['x']+brand['width']-1,(theme,w,path,dbox,brand)
+                    assert dbox['x']+dbox['width']<=w-19,(theme,w,path,dbox)
+                    expect(page.locator('.footer-action').get_by_role('link',name='Become a volunteer')).to_have_count(1)
+
                     no_overflow(page,(theme,w,path))
                     if path in ('sky','swwa','coat'):
                         data=json.loads((ROOT/f'content/{path}.json').read_text())

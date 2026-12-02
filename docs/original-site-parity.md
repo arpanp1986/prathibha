@@ -1,0 +1,24 @@
+# Original-site parity review
+Reviewed 2026-12-02 against publicly accessible original pages and current repository source. This is not a certification of complete parity: the new preview could not be directly retrieved by the public web tool, and protected forms/payment systems have not been tested end to end.
+
+| Area | Status | Evidence / action |
+|---|---|---|
+| Header donation | Restored | Original https://pratibhafoundation.org/ links to https://rzp.io/l/t3OSu3Qa8; same URL in CMS. Visible desktop and mobile. |
+| Footer action | Restored | Original recurring donation and volunteering invitation, now shared on all pages. |
+| Main pages | Present | Home, about, project, SKY, SWWA, COAT, gallery, team, volunteer, internship, contact; extra events, stories, partnership, donate and search pages. |
+| Programmes | Main content represented | Original mission, learning models/activities, approach and objectives retained as edited prose. Not a verbatim text migration. |
+| Impact and supporters | Present | Existing four counts and seven logos in settings; owner to verify figures and logo labels. |
+| Gallery | Present | Original 15 albums / 82 photos migrated; gallery bulk upload supported. |
+| Team photographs | Intentional difference | Removed at owner's request. Optional CMS images remain supported. |
+| Volunteer application | OPEN | Original https://pratibhafoundation.org/volunteer/ includes name, address, number, qualifications, organisation, availability and skills. New site has email fallback pending secure form. |
+| Internship application | OPEN | Original https://pratibhafoundation.org/internship-program/ includes name, address, number, qualification, university, duration and start date. Secure submission replacement required. |
+| Contact form | OPEN | Original https://pratibhafoundation.org/contact/ includes name, email, number and submission fields; new email fallback until secure form configured. |
+| Donation checkout | OPEN | Exact original URL retained, but recipient, live checkout and receipts not independently verified. No payment attempted. |
+| Social media | OPEN | Original references social media; exact accounts and destination URLs require confirmation. CMS supports links. |
+| Historic painting event | Intentional difference | Original homepage promotes 25 December 2025 competition; new site records it as past, no active registration. Confirm archive and whether new event is planned. |
+| Slider and story imagery | REVIEW | Existing original images plus temporary illustrated test slides preserved per owner content freeze; verify remove test slides before production, and compare original story/slider imagery and copy in detail. |
+| Search and responsive UI | Present | Automated site and browser tests; direct visual comparison and accessibility review remain pending. |
+| Legal, privacy, consent | OPEN | Confirm notices, published image consent, form processing and refund policies. |
+| Domain cutover | BLOCKED | Keep original site and DNS unchanged until functional parity gates and owner approval. |
+
+Do not claim full parity while any OPEN or REVIEW item remains. Do not submit personal data to the repository or publish credentials. The approved Editorial theme and CMS are preserved.

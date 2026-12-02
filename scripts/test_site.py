@@ -220,3 +220,16 @@ with tempfile.TemporaryDirectory() as folder:
     sky=(temp/'dist/sky/index.html').read_text()
     assert 'src="..'+second+'"' in sky and 'src="..'+first+'"' not in sky
 print('PASS: programme image picker preserves current photo, supports replacement, reorder and empty selection')
+
+# Global donation access must survive responsive navigation refactors.
+from html import escape
+payment=settings.get('donation_url')
+for p in pages:
+    markup=p.read_text(encoding='utf-8')
+    expected=escape(payment,quote=True) if payment else ('../donate/' if p.parent!=D else './donate/')
+    assert markup.count('class="btn primary header-donate"')==1,p
+    assert f'class="btn primary header-donate" href="{expected}">Donate now</a>' in markup,p
+    assert markup.index('</nav><a class="btn primary header-donate"')<markup.index('</header>'),p
+    assert 'class="footer-action"' in markup,p
+    assert 'Become a volunteer' in markup,p
+print('PASS: global Donate now and volunteer footer actions on all 17 pages')

@@ -25,3 +25,27 @@ body{background:#fffdf8;font-family:system-ui,-apple-system,BlinkMacSystemFont,'
 
 /* Ensure test artwork is visible immediately and local images fill the slideshow. */
 .hero-slide img[src*="slider-test-"]{object-fit:cover;padding:0}.hero-slide[data-slide="0"] img[src*="slider-test-"]{object-fit:cover;padding:0}.slider-dots{flex-wrap:wrap}.hero-slider .slider-controls:not([hidden]){display:flex}
+
+/* Always-visible donation action: outside the collapsible navigation, rightmost
+   at every viewport. Direct CMS-configured payment link with local fallback. */
+header .nav .header-donate{flex:0 0 auto;white-space:nowrap;margin-left:0;padding:12px 18px;min-height:48px;line-height:1.2}
+header .nav .navlinks{flex:1 1 auto;min-width:0;gap:clamp(10px,1.3vw,19px)}
+header .nav .header-donate:focus-visible{outline-offset:3px}
+.footer-action{border-bottom:1px solid #ffffff35;padding:0 0 26px;margin-bottom:30px}
+.footer-action-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+body[data-theme] .footer-action h2{font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.4;letter-spacing:0;color:#fff;max-width:34ch}
+body[data-theme] .footer-action .secondary{border-color:#c6d5dc;color:#fff}
+body[data-theme] .footer-action .secondary:hover{background:#ffffff18}
+@media(max-width:1150px){header .nav .menu{margin-left:auto;flex:0 0 auto}header .nav .navlinks{gap:8px}}
+@media(max-width:720px){
+ header .nav{gap:8px}
+ header .nav .brand{flex:1 1 auto;min-width:0}
+ header .nav .brand img{width:clamp(95px,30vw,145px);max-height:54px;object-fit:contain}
+ header .nav .brand-fallback{font-size:.92rem;gap:5px;letter-spacing:0}
+ header .nav .brand-fallback small{font-size:.4rem}
+ header .nav .brand-mark{width:27px;height:27px;font-size:1.15rem;flex:none}
+ header .nav .menu{margin-left:auto;padding:9px 10px;font-size:.85rem;min-height:44px}
+ header .nav .header-donate{padding:10px 11px;min-height:44px;font-size:.86rem}
+ .footer-action-inner{flex-direction:column;align-items:flex-start;gap:14px}
+ .footer-action{padding-bottom:24px;margin-bottom:25px}
+}
