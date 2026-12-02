@@ -47,6 +47,25 @@ try:
                     expect(page.locator('body')).to_have_attribute('data-theme',theme)
                     expect(page.locator('main h1')).to_have_count(1)
                     no_overflow(page,(theme,w,path))
+                    if path:
+                        head=page.locator('.page-head h1')
+                        assert head.count()==1,(theme,w,path)
+                        box=head.bounding_box()
+                        font=head.evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')
+                        assert box and box['x']>=20 and font<=48.01,(theme,w,path,box,font)
+                        for block in page.locator('.reading-block, main .wrap.section').all():
+                            bounds=block.bounding_box()
+                            if bounds:
+                                assert bounds['x']>=20 or block.evaluate('(el)=>parseFloat(getComputedStyle(el).paddingLeft)')>=20,(theme,w,path,bounds)
+                        if path=='about':
+                            first=page.locator('.reading-block h2').first.bounding_box()
+                            para=page.locator('.reading-block p').first.bounding_box()
+                            cta=page.locator('.inner-cta h2').bounding_box()
+                            assert first and para and cta
+                            assert abs(first['x']-box['x'])<=1 and abs(para['x']-box['x'])<=1 and abs(cta['x']-box['x'])<=1,(theme,w,first,para,cta,box)
+                            assert para['width']<=min(w-40,900),(theme,w,para)
+                            assert page.locator('.page-head').bounding_box()['height']<=300,(theme,w)
+                            page.screenshot(path=str(OUT/f'about-{theme}-{w}.png'),full_page=True,animations='disabled')
                     if not path:
                         expect(page.locator('.hero-slide.is-active img')).to_be_visible()
                         assert page.locator('.hero-slide.is-active img').evaluate('(i)=>i.complete&&i.naturalWidth>0')

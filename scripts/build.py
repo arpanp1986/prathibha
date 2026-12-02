@@ -36,7 +36,7 @@ def section(title,content,extra=''): return f'<section class="section {extra}"><
 def header(title,intro='',label='Pratibha Foundation'): return f'<section class="page-head"><div class="wrap"><div class="eyebrow">{e(label)}</div><h1>{e(title)}</h1><p>{e(intro)}</p></div></section>'
 def cards(items): return '<div class="gridcards">'+''.join(items)+'</div>'
 def panel(title,body,extra=''): return f'<article class="panel"><h3>{e(title)}</h3><p>{e(body)}</p>{extra}</article>'
-def sections(items): return '<div class="wrap reading section">'+''.join(f'<h2>{e(x["heading"])}</h2><p>{e(x["body"])}</p>' for x in items)+'</div>'
+def sections(items): return '<section class="section reading-section"><div class="wrap"><div class="reading">'+''.join(f'<div class="reading-block"><h2>{e(x["heading"])}</h2><p>{e(x["body"])}</p></div>' for x in items)+'</div></div></section>'
 def program_cards(b):
     return '<div class="programs">'+''.join(f'<article class="program"><div class="program-image"><span class="program-letter" aria-hidden="true">{e(p["code"])}</span>{pic(p["image"],p["image_alt"],b)}</div><div class="program-body"><span class="tag">{e(p["code"])} · {e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><a class="more" href="{link(p["code"].lower(),b)}">Explore {e(p["code"])} →</a></div></article>' for p in PROGRAMS)+'</div>'
 def donate(b): return btn('Donate now',url(S.get('donation_url'),b)) or btn('Contact us to donate',link('contact',b))
@@ -70,7 +70,7 @@ b='../'
 render('project','Our programmes','Education, empowerment and community development.',header('Our programmes','Three initiatives, one shared purpose.')+section('Explore our work',program_cards(b)))
 for slug,p in zip(('sky','swwa','coat'),PROGRAMS): render(slug,p['title'],p['summary'],header(p['title'],p['summary'],p['code']+' · '+p['category'])+f'<div class="wrap section"><div class="mission-grid"><div class="mission-image">{pic(p["image"],p["image_alt"],b)}</div><div><h2>Make a difference.</h2><p>{e(p["summary"])}</p><div class="actions">{donate(b)}{btn("Volunteer",link("volunteer",b),"secondary")}</div></div></div></div>'+sections(p['sections']))
 for slug in ['about','volunteer','internship-program']:
-    p=C[slug]; body=header(p['title'],p['intro'])+sections(p['sections']); body+=section('Meet the people behind our work',btn('Our team',link('team',b),'solid')) if slug=='about' else section('Join us today',form_cta(slug,b));render(slug,p['title'],p['intro'],body)
+    p=C[slug]; body=header(p['title'],p['intro'])+sections(p['sections']); body+=section('Meet the people behind our work',btn('Our team',link('team',b),'solid'),'inner-cta') if slug=='about' else section('Join us today',form_cta(slug,b));render(slug,p['title'],p['intro'],body)
 p=C['team'];render('team',p['title'],p['intro'],header(p['title'],p['intro'])+section('Team Pratibha',cards([f'<article class="panel portrait">{pic(x["image"],x["name"],b) or "<div class=placeholder aria-hidden=true>"+e(x["name"][:1])+"</div>"}<h3>{e(x["name"])}</h3><p>{e(x["role"])}</p></article>' for x in p['members']])))
 p=C['gallery']; albums=[]
 for a in p['albums']:
