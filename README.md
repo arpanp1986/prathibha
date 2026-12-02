@@ -53,3 +53,6 @@ Run locally after building:
     python -m pip install playwright==1.56.0
     python -m playwright install chromium
     python scripts/test_browser.py
+
+## Layout revision V4
+Community Roots is now a photo-first layout with wide carousel and alternating programme features; Bright Futures is a participation hub with separate action panel and featured programme; Editorial remains a compact institutional split layout. All headings use nonnegative tracking and readable word spacing. Browser checks distinguish geometry of the three variants. The CMS fields and URL identifiers remain unchanged.

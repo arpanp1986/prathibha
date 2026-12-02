@@ -42,7 +42,17 @@ document.querySelectorAll('.hero-slider').forEach(root=>{
  const store='prathibha-preview-theme';
  let stored=null;try{stored=sessionStorage.getItem(store);}catch{}
  const requested=new URLSearchParams(location.search).get('theme');
- function apply(t,save=true){if(!valid.includes(t))t=defaultTheme;body.dataset.theme=t;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===t)));if(save)try{sessionStorage.setItem(store,t);}catch{}}
+ function layout(t){
+   const hero=document.querySelector('.hero-grid'),content=document.querySelector('.home-content');
+   if(!hero||!content)return;
+   const copy=hero.querySelector('.hero-copy'),slider=hero.querySelector('.hero-slider'),quick=hero.querySelector('.hero-quicklinks');
+   if(t==='roots'){hero.append(slider,copy,quick);}
+   else if(t==='hope'){hero.append(copy,quick,slider);}
+   else{hero.append(copy,slider,quick);}
+   const strip=content.querySelector('.strip'),mission=content.querySelector('.mission'),programmes=content.querySelector('.programme-section');
+   if(strip&&mission&&programmes){if(t==='roots'){strip.after(mission,programmes);}else{strip.after(programmes,mission);}}
+ }
+ function apply(t,save=true){if(!valid.includes(t))t=defaultTheme;body.dataset.theme=t;layout(t);buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===t)));if(save)try{sessionStorage.setItem(store,t);}catch{}}
  apply(valid.includes(requested)?requested:valid.includes(stored)?stored:defaultTheme);
  buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.themeChoice)));
  document.querySelector('[data-theme-reset]')?.addEventListener('click',()=>{try{sessionStorage.removeItem(store);}catch{}apply(defaultTheme,false);});

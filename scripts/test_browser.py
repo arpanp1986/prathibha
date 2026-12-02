@@ -67,6 +67,26 @@ try:
                             assert page.locator('.page-head').bounding_box()['height']<=300,(theme,w)
                             page.screenshot(path=str(OUT/f'about-{theme}-{w}.png'),full_page=True,animations='disabled')
                     if not path:
+                        hero=page.locator('.hero h1')
+                        spacing=hero.evaluate('(el)=>parseFloat(getComputedStyle(el).letterSpacing)||0')
+                        words=hero.evaluate('(el)=>parseFloat(getComputedStyle(el).wordSpacing)||0')
+                        font=hero.evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')
+                        assert spacing>=0 and words>=0 and font<=70,(theme,w,spacing,words,font)
+                        image=page.locator('.hero-slider').bounding_box()
+                        copy=page.locator('.hero-copy').bounding_box()
+                        quick=page.locator('.hero-quicklinks')
+                        assert image and copy
+                        if theme=='roots':
+                            assert image['y']+image['height']<=copy['y']+1,(theme,w,image,copy)
+                            assert page.locator('.mission').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
+                            expect(quick).to_be_hidden()
+                        elif theme=='hope':
+                            expect(quick).to_be_visible()
+                            assert image['y']>=max(copy['y']+copy['height'],quick.bounding_box()['y']+quick.bounding_box()['height'])-1
+                        else:
+                            expect(quick).to_be_hidden()
+                            if w>720: assert image['x']>copy['x']+copy['width']-1
+                            else: assert image['y']>=copy['y']+copy['height']-1
                         expect(page.locator('.hero-slide.is-active img')).to_be_visible()
                         assert page.locator('.hero-slide.is-active img').evaluate('(i)=>i.complete&&i.naturalWidth>0')
                         page.screenshot(path=str(OUT/f'{theme}-{w}.png'),full_page=True,animations='disabled')

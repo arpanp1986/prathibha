@@ -100,3 +100,98 @@ body[data-theme] .inner-cta .section-head{margin-bottom:16px}
 body[data-theme] .inner-cta h2{font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.2;letter-spacing:-.025em}
 @media(max-width:1150px){body[data-theme] .wrap{--page-gutter:32px}}
 @media(max-width:720px){body[data-theme] .wrap{--page-gutter:21px}body[data-theme] .page-head{padding:26px 0 30px}body[data-theme] .page-head h1{font-size:clamp(1.85rem,7vw,2.5rem)}body[data-theme] .reading-block + .reading-block{margin-top:24px}}
+
+/* V4: readable type and genuinely different homepage compositions. */
+body[data-theme] h1,body[data-theme] h2,body[data-theme] h3,
+body[data-theme] .hero h1,body[data-theme] .page-head h1,
+body[data-theme] .reading-block h2,body[data-theme] .inner-cta h2 {
+ letter-spacing:0;word-spacing:.045em;line-height:1.2;font-weight:700
+}
+body[data-theme] .hero h1{font-size:clamp(2.5rem,4.5vw,4.35rem);font-weight:700;line-height:1.16;overflow-wrap:anywhere}
+body[data-theme] .hero h1 em{display:block;font-weight:inherit;font-style:normal}
+body[data-theme] h2{font-size:clamp(1.75rem,2.8vw,2.75rem)}
+body[data-theme] h3{line-height:1.4;font-size:1.2rem}
+body[data-theme] .page-head h1{font-size:clamp(1.9rem,3vw,2.85rem);line-height:1.22}
+body[data-theme] .reading-block h2{font-size:clamp(1.4rem,2vw,1.85rem)}
+body[data-theme] .inner-cta h2{font-size:clamp(1.5rem,2.3vw,2.15rem)}
+body[data-theme] .hero-copy,body[data-theme] .hero-quicklinks{min-width:0}
+.hero-quicklinks{display:none}
+body[data-theme] .hero-grid{align-items:center}
+body[data-theme] .hero-copy .eyebrow{margin-bottom:14px}
+body[data-theme] .hero-copy p{font-size:1.05rem;line-height:1.75}
+body[data-theme] .hero-copy .actions{gap:12px}
+body[data-theme] .hero-slider{min-width:0;width:100%}
+body[data-theme] .hero-note{letter-spacing:0}
+body[data-theme] .hero-slide img[src*="slider-test-"]{object-fit:contain;background:var(--dark)}
+/* A: photo-led NGO site. Full-width slideshow first, introduction below, mission then alternating programme features. */
+body[data-theme="roots"]{--surface:#fff;--cream:#f5f5ee;--soft:#f0f3eb;--ink:#20362e;--green:#245941;--dark:#193c30;--accent:#76542c;--yellow:#f5c75e}
+body[data-theme="roots"] h1,body[data-theme="roots"] h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:0;word-spacing:.045em;line-height:1.2}
+body[data-theme="roots"] .hero{background:var(--surface);padding:24px 0 46px}
+body[data-theme="roots"] .hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+body[data-theme="roots"] .hero-slider{min-height:clamp(330px,38vw,480px);border-radius:10px;max-width:none;box-shadow:none}
+body[data-theme="roots"] .hero-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,76px);align-items:start}
+body[data-theme="roots"] .hero-copy .eyebrow{grid-column:1;grid-row:1;margin-bottom:12px}
+body[data-theme="roots"] .hero-copy h1{grid-column:1;grid-row:2 / span 2;font-size:clamp(2.6rem,4vw,4.1rem);max-width:18ch;font-weight:500}
+body[data-theme="roots"] .hero-copy h1 em{color:var(--green);font-style:italic}
+body[data-theme="roots"] .hero-copy p{grid-column:2;grid-row:2;margin:0 0 16px;max-width:38rem}
+body[data-theme="roots"] .hero-copy .actions{grid-column:2;grid-row:3}
+body[data-theme="roots"] .hero-note{grid-column:1/-1;margin-top:20px}
+body[data-theme="roots"] .strip{background:#f0f3eb;color:var(--ink);border-block:1px solid var(--line)}
+body[data-theme="roots"] .strip-icon{border-color:#bacdc1;color:var(--green)}
+body[data-theme="roots"] .strip-item{border-color:#bacdc1}
+body[data-theme="roots"] .strip-item small{color:var(--muted)}
+body[data-theme="roots"] .home-content .programs{display:flex;flex-direction:column;gap:28px}
+body[data-theme="roots"] .home-content .program{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:250px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8faf6}
+body[data-theme="roots"] .home-content .program-image{height:100%;min-height:250px}
+body[data-theme="roots"] .home-content .program-body{padding:clamp(24px,4vw,48px)}
+body[data-theme="roots"] .home-content .program:nth-child(even) .program-image{grid-column:2;grid-row:1}
+body[data-theme="roots"] .home-content .program:nth-child(even) .program-body{grid-column:1;grid-row:1}
+body[data-theme="roots"] .home-content .mission{background:#fff}
+body[data-theme="roots"] .page-head{background:#f0f3eb}
+/* B: participation hub. Compact intro next to an action panel; wide slider below; lead programme plus two smaller tiles. */
+body[data-theme="hope"]{--surface:#fff;--cream:#f0f7fa;--soft:#edf5f7;--ink:#17394b;--green:#087b76;--dark:#164955;--accent:#a34332;--yellow:#f4c04e}
+body[data-theme="hope"] .hero{background:linear-gradient(180deg,#f0f7fa 0%,#fff 100%);padding:36px 0 44px}
+body[data-theme="hope"] .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;text-align:left;align-items:stretch}
+body[data-theme="hope"] .hero-grid>.hero-copy{margin:0;max-width:none;align-self:center}
+body[data-theme="hope"] .hero-copy h1{font-size:clamp(2.6rem,4.3vw,4.2rem);max-width:19ch}
+body[data-theme="hope"] .hero-copy h1 em{display:block;color:var(--green)}
+body[data-theme="hope"] .hero-copy p{margin:16px 0 20px;max-width:38rem}
+body[data-theme="hope"] .hero .eyebrow,body[data-theme="hope"] .hero .actions,body[data-theme="hope"] .hero-note{justify-content:flex-start}
+body[data-theme="hope"] .hero-quicklinks{display:flex;flex-direction:column;background:#fff;border:1px solid #d5e5e9;border-radius:16px;padding:24px;gap:8px;align-self:stretch}
+body[data-theme="hope"] .hero-quicklinks h2{font-size:1.55rem;margin-bottom:5px}
+body[data-theme="hope"] .hero-quicklinks a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid #dce8eb;font-weight:650;color:var(--ink)}
+body[data-theme="hope"] .hero-quicklinks a small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+body[data-theme="hope"] .hero-quicklinks a:hover{text-decoration:underline}
+body[data-theme="hope"] .hero-slider{grid-column:1/-1;max-width:none;min-height:clamp(330px,35vw,465px);border-radius:16px;box-shadow:none}
+body[data-theme="hope"] .home-content .programs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+body[data-theme="hope"] .home-content .program:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch}
+body[data-theme="hope"] .home-content .program:first-child .program-image{height:100%;min-height:260px}
+body[data-theme="hope"] .home-content .program:first-child .program-body{padding:36px}
+body[data-theme="hope"] .page-head{background:#e7f3f5;border-bottom-color:#c7dce1}
+/* C: restrained institutional two-column composition. */
+body[data-theme="editorial"] .hero{padding:44px 0;background:#f8f5ee}
+body[data-theme="editorial"] .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px}
+body[data-theme="editorial"] .hero-slider{border-radius:4px;min-height:clamp(390px,40vw,520px)}
+body[data-theme="editorial"] .hero h1{font-size:clamp(2.6rem,4.25vw,4.2rem)}
+body[data-theme="editorial"] .page-head{background:#fff;border-bottom:1px solid var(--line)}
+@media(max-width:850px){
+ body[data-theme="roots"] .hero-copy{column-gap:26px}
+ body[data-theme="hope"] .hero-grid{gap:20px}
+ body[data-theme="hope"] .hero-quicklinks{padding:18px}
+ body[data-theme="editorial"] .hero-grid{gap:24px}
+}
+@media(max-width:720px){
+ body[data-theme] .hero h1{font-size:clamp(2.25rem,8vw,3.3rem)}
+ body[data-theme] .hero-grid{grid-template-columns:minmax(0,1fr)}
+ body[data-theme] .hero-slider{min-height:clamp(310px,80vw,405px)}
+ body[data-theme] .hero-copy p{font-size:1rem}
+ body[data-theme="roots"] .hero-copy{display:block}
+ body[data-theme="roots"] .hero-copy h1{font-size:clamp(2.5rem,9vw,3.5rem);max-width:none}
+ body[data-theme="roots"] .hero-copy p{margin-top:14px}
+ body[data-theme="roots"] .home-content .program,body[data-theme="hope"] .home-content .program:first-child{display:flex;flex-direction:column}
+ body[data-theme="roots"] .home-content .program-image,body[data-theme="hope"] .home-content .program:first-child .program-image{height:225px;min-height:225px}
+ body[data-theme="roots"] .home-content .program-body,body[data-theme="hope"] .home-content .program:first-child .program-body{padding:22px}
+ body[data-theme="hope"] .home-content .programs{grid-template-columns:1fr}
+ body[data-theme="hope"] .hero-quicklinks{padding:20px}
+ body[data-theme="editorial"] .hero-grid{grid-template-columns:1fr}
+}
