@@ -264,7 +264,7 @@ try:
         assert not errors,errors
         ctx.close()
         print('PASS: automatic rotation, manual navigation, pause/play, CMS default theme and explicit QA preview, search, album filtering')
-        # Verify the actual runtime date boundary with a generated campaign fixture.
+        # Generated, isolated event fixtures: promotion, date cutoff, archive and dismissal.
         import tempfile, shutil, subprocess, sys
         from datetime import datetime, timezone
         with tempfile.TemporaryDirectory() as folder:
@@ -272,23 +272,58 @@ try:
             for name in ('content','assets','scripts'):
                 shutil.copytree(ROOT/name,fixture/name)
             (fixture/'uploads').mkdir()
-            data=json.loads((fixture/'content/home.json').read_text())
-            data['campaign']={'enabled':True,'heading':'Scheduled fixture','description':'A test event only.','image':['/uploads/slider-test-education.svg'],'button_url':'events','start_date':'2030-01-02','end_date':'2030-01-02'}
-            (fixture/'content/home.json').write_text(json.dumps(data),encoding='utf-8')
+            data=json.loads((fixture/'content/events.json').read_text())
+            event={'event_id':'scheduled-fixture','title':'Scheduled fixture','date':'2030-01-02','description':'A test event only.','status':'Published','image':['/uploads/slider-test-education.svg'],'registration_url':'https://example.org/register','registration_deadline':'2030-01-01','promotion_start':'2030-01-01','promotion_end':'2030-01-02','feature_home':True,'feature_slider':True,'announcement_bar':True,'popup':True}
+            data['events']=[event,dict(event,event_id='later-fixture',title='Later fixture',date='2030-01-03',promotion_end='2030-01-03',popup=False)]
+            (fixture/'content/events.json').write_text(json.dumps(data),encoding='utf-8')
             subprocess.run([sys.executable,str(fixture/'scripts/build.py')],check=True,capture_output=True)
             markup=(fixture/'dist/index.html').read_text()
-            for moment,count in [(datetime(2030,1,1,18,29,tzinfo=timezone.utc),3),(datetime(2030,1,1,18,30,tzinfo=timezone.utc),4),(datetime(2030,1,2,18,30,tzinfo=timezone.utc),3)]:
+            event_markup=(fixture/'dist/events/index.html').read_text()
+            cases=[(datetime(2029,12,31,18,29,tzinfo=timezone.utc),3,0,0),(datetime(2029,12,31,18,30,tzinfo=timezone.utc),4,2,2),(datetime(2030,1,1,18,30,tzinfo=timezone.utc),4,2,0),(datetime(2030,1,2,18,30,tzinfo=timezone.utc),4,1,0),(datetime(2030,1,3,18,30,tzinfo=timezone.utc),3,0,0)]
+            for moment,count,features,registrations in cases:
                 ctx,page,errors=setup(browser,1440,900,'reduce')
                 page.clock.install(time=moment)
                 page.route(base,lambda route: route.fulfill(status=200,content_type='text/html',body=markup))
+                page.route(base+'events/',lambda route: route.fulfill(status=200,content_type='text/html',body=event_markup))
                 page.goto(base)
                 expect(page.locator('.slide-tile:visible')).to_have_count(count)
-                if count==4:
-                    page.locator('.slide-tile[data-start]').click()
+                expect(page.locator('.event-feature-card:visible')).to_have_count(features)
+                expect(page.locator('.event-feature-card .event-register:visible')).to_have_count(registrations)
+                expect(page.locator('.event-announcement:visible')).to_have_count(int(features>0))
+                if features==2:
+                    page.clock.fast_forward(3000)
+                    expect(page.locator('.event-popup[open]')).to_have_count(1)
+                    page.keyboard.press('Escape')
+                    expect(page.locator('.event-popup[open]')).to_have_count(0)
+                    page.reload()
+                    page.clock.fast_forward(3000)
+                    expect(page.locator('.event-popup[open]')).to_have_count(0)
+                    page.locator('.event-dismiss-bar:visible').click()
+                    expect(page.locator('.event-announcement:visible')).to_have_count(1)
+                    page.locator('.event-dismiss-bar:visible').click()
+                    expect(page.locator('.event-announcement:visible')).to_have_count(0)
+                    page.locator('.slide-tile[data-start]:visible').click()
                     expect(page.locator('.slide-message.is-active h2')).to_have_text('Scheduled fixture')
+                page.goto(base+'events/')
+                expected_past=2 if count==3 and moment.year==2030 else 1 if features==1 else 0
+                expect(page.locator('.event-past-list .event-list-card')).to_have_count(expected_past)
+                expect(page.locator('.event-upcoming-list .event-list-card')).to_have_count(2-expected_past)
                 assert not errors,errors
                 ctx.close()
-        print('PASS: campaign start/end boundaries in IST')
+            # Confirm the full event feature fits narrow screens without overflow.
+            ctx,page,errors=setup(browser,360,800,'reduce')
+            page.clock.install(time=datetime(2030,1,1,12,tzinfo=timezone.utc))
+            page.route(base,lambda route: route.fulfill(status=200,content_type='text/html',body=markup))
+            page.goto(base)
+            no_overflow(page,'event promotion mobile')
+            page.clock.fast_forward(3000)
+            expect(page.locator('.event-popup[open]')).to_have_count(1)
+            no_overflow(page,'event popup mobile')
+            page.get_by_role('button',name='Close event announcement').click()
+            expect(page.locator('.event-popup[open]')).to_have_count(0)
+            assert not errors,errors
+            ctx.close()
+        print('PASS: unified event surfaces, IST deadlines, archive, modal session dismissal and mobile layout')
         # No JavaScript: permanent first message and programme links remain available.
         ctx=browser.new_context(viewport={'width':360,'height':800},java_script_enabled=False)
         page=ctx.new_page()

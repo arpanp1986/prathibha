@@ -13,7 +13,7 @@ class Parser(HTMLParser):
    if a['id'] in self.ids:self.duplicates.append(a['id'])
    self.ids.add(a['id'])
   if tag=='img' and 'alt' not in a:self.alt_errors.append(a.get('src'))
-  for k in ('href','src','data-src'):
+  for k in ('href','src','data-src','data-event-src'):
    if k in a:self.links.append(a[k])
 errors=[];pages=list(D.rglob('index.html'))
 for p in pages:
@@ -35,11 +35,11 @@ try: expected=max(10000,min(20000,int(home.get('slider_seconds',12))*1000))
 except (TypeError,ValueError): expected=12000
 assert f'data-interval="{expected}"' in page
 n=page.count('data-slide="')
-assert n in (3,4)
+assert n>=3
 assert 'aria-label="Previous slide"' in page and 'aria-label="Next slide"' in page and 'Pause automatic slideshow' in page
 assert page.count('data-message="')==n and page.count('class="slide-tile"')==n
 assert page.count('class="slide-message is-active"')==1
-assert page.count('fetchpriority=high')>=1 and page.count('data-src="')==n-1
+assert page.count('fetchpriority=high')>=1 and page.count('data-src="')<=n-1
 assert 'class="hero-site-heading"' in page and 'class="hybrid-hero"' not in page # combined class is hero hybrid-hero
 assert page.count('hero-slide is-active')==min(1,n)
 settings=json.loads((R/'content/settings.json').read_text())
@@ -254,23 +254,26 @@ for slug,key,label in [('volunteer','volunteer_form','Apply to volunteer'),('int
     assert 'Email the foundation' in html and '<form ' not in html
 print('PASS: safe original / configured form handoff, no public-repository submission')
 
-# A campaign must have an explicit enable switch, valid date range, image and safe link.
+# Events are the single source of all public promotions; draft data never reaches HTML.
 with tempfile.TemporaryDirectory() as folder:
     temp=Path(folder)
     for name in ('content','assets','scripts'):
         shutil.copytree(R/name,temp/name)
     (temp/'uploads').mkdir()
-    data=json.loads((temp/'content/home.json').read_text())
-    data['campaign']={'enabled':True,'heading':'Campaign fixture','description':'A test campaign, not an announcement.','image':['/uploads/slider-test-education.svg'],'button_url':'events','start_date':'2020-01-01','end_date':'2099-12-31'}
-    path=temp/'content/home.json'
+    path=temp/'content/events.json'; data=json.loads(path.read_text())
+    fixture={'event_id':'test-event','title':'Event fixture','date':'2030-01-02','description':'A test event, not an announcement.','status':'Published','image':['/uploads/slider-test-education.svg'],'feature_home':True,'feature_slider':True,'announcement_bar':True,'popup':True,'promotion_start':'2030-01-01','promotion_end':'2030-01-02','registration_deadline':'2030-01-01','registration_url':'https://example.org/register'}
+    data['events']=[fixture,dict(fixture,event_id='private-draft',title='Private draft fixture',status='Draft')]
     path.write_text(json.dumps(data),encoding='utf-8')
     subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
     html=(temp/'dist/index.html').read_text()
-    assert html.count('data-slide="')==4 and 'data-start="2020-01-01" data-end="2099-12-31" hidden' in html
-    assert 'Campaign fixture' in html
-    data['campaign']['end_date']='2019-01-01'
+    assert html.count('data-slide="')==4 and 'data-campaign-event="test-event"' in html
+    for surface in ('home','bar','popup'):
+        assert f'data-event-surface="{surface}"' in html
+    assert 'Private draft fixture' not in html and 'Private draft fixture' not in (temp/'dist/events/index.html').read_text()
+    data['events'][0]['promotion_end']='2029-12-31'
     path.write_text(json.dumps(data),encoding='utf-8')
     subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
     html=(temp/'dist/index.html').read_text()
-    assert html.count('data-slide="')==3 and 'Campaign fixture' not in html
-print('PASS: optional campaign configuration and invalid range rejection')
+    assert html.count('data-slide="')==3 and 'Event fixture' not in html
+print('PASS: unified event promotion, draft exclusion and invalid range rejection')
+

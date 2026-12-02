@@ -7,8 +7,11 @@
       "date": "2025-12-25",
       "location": "Sayajibaug Amphitheatre, Vadodara",
       "description": "The 25 December 2025 painting competition invited young artists from Vadodara, including toddlers and older children, to express the beauty and colours of nature at Sayajibaug Amphitheatre.",
-      "image": "/uploads/original/fa4eb7d57e0f-1-1.webp",
-      "status": "Past event"
+      "image": [
+        "/uploads/original/fa4eb7d57e0f-1-1.webp"
+      ],
+      "status": "Past event",
+      "event_id": "pratibha-2025-painting"
     }
   ]
 }

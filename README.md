@@ -116,3 +116,6 @@ Three permanent programme slides use the existing SKY, SWWA and COAT photographs
 
 ## Carousel regression correction
 Both failed runs (46864315888 and 46864467587) stopped at the legacy white H1 assertion. The approved carousel's permanent heading is pale blue (#e5edf2), while each slide H2 is white (#ffffff). Browser tests assert both exact colors. Static asset checks now also cover deferred `data-src` image paths. No website design or content changes.
+
+## Unified events & promotions
+Events CMS is the single source of truth for upcoming event cards, fourth slider position, announcement bars and optional modal. Existing 2025 event retained. All optional promotional surfaces except homepage feature default off. Runtime IST date checks and session-scoped dismissal; archive automatically updates. See `docs/events-cms.md`. No invented event, form integration or DNS changes.

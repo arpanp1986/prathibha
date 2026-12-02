@@ -31,3 +31,6 @@ Defer Google Forms activation and any Excel/Google Sheets response integration t
 
 ## Final design refinement
 Approved hybrid programme carousel replaces the image-only rotation; three existing programme photographs are used, temporary test artwork is no longer displayed in the active slider, and all previous assets remain archived. One optional campaign is disabled until an owner supplies valid dates and content. Social links, consent, form integration, payment verification and domain cutover remain final-integration tasks.
+
+## Event management enhancement
+One Events CMS entry manages event details, upcoming homepage area and optional promotions. The original historic event remains archived; no current event has been announced. External registration links and final forms remain owner-verified integration gates.

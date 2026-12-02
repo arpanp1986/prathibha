@@ -28,6 +28,86 @@ def campaign_link(v,base):
     if v.startswith('https://') and urlsplit(v).hostname: return e(v)
     if v in ('events','project','sky','swwa','coat','volunteer','internship-program','contact','donate','partnerships','stories','gallery','about'): return link(v,base)
     return ''
+
+def parse_day(value):
+    try: return date.fromisoformat(str(value))
+    except (ValueError,TypeError): return None
+
+def event_records():
+    """One public event record for every surface. Drafts are not rendered."""
+    records=[]; seen=set()
+    for item in C['events'].get('events') or []:
+        status=str(item.get('status') or 'draft').strip().lower()
+        day=parse_day(item.get('date'))
+        if status in ('draft','cancelled','canceled') or not day or not str(item.get('title') or '').strip(): continue
+        if status not in ('published','upcoming','past event','completed','registration closed'): continue
+        ident=str(item.get('event_id') or '').strip().lower()
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}',ident):
+            ident=day.isoformat()+'-'+hashlib.sha256(str(item['title']).encode()).hexdigest()[:10]
+        if ident in seen: continue
+        seen.add(ident)
+        start=parse_day(item.get('promotion_start')) if item.get('promotion_start') else date(1900,1,1)
+        end=parse_day(item.get('promotion_end')) if item.get('promotion_end') else day
+        valid=bool(start and end and start<=end and start<=day)
+        deadline=parse_day(item.get('registration_deadline')) if item.get('registration_deadline') else day
+        records.append(dict(item,id=ident,day=day.isoformat(),start=start.isoformat() if valid else '',end=min(end,day).isoformat() if valid else '',deadline=min(deadline,day).isoformat() if deadline else '',archived=status in ('past event','completed'),closed=status=='registration closed',photo=slide_image(item)))
+    return sorted(records,key=lambda x:(x['day'],x['id']))
+
+def event_attrs(x):
+    return f'data-event-id="{e(x["id"])}" data-event-date="{x["day"]}" data-event-start="{x["start"]}" data-event-end="{x["end"]}" data-event-deadline="{x["deadline"]}" data-event-archived="{str(x["archived"]).lower()}" data-event-closed="{str(x["closed"]).lower()}"'
+
+def event_detail(x,base):
+    return link('events',base)+'#event-'+e(x['id'])
+
+def event_day_label(x):
+    day=date.fromisoformat(x['day'])
+    return f'{day.day} {day.strftime("%B %Y")}'
+
+def event_meta(x):
+    return '<div class="event-meta"><time datetime="'+x['day']+'">'+e(event_day_label(x))+'</time>'+(' · '+e(x['time']) if x.get('time') else '')+(' · '+e(x['location']) if x.get('location') else '')+'</div>'
+
+def event_photo(x,base,defer=False):
+    src=url(x['photo'],base)
+    return f'<img {"data-event-src" if defer else "src"}="{src}" alt="{e(x.get("image_alt") or x["title"])}" loading="lazy" decoding="async">' if src else ''
+
+def event_actions(x,base,details=True):
+    target=campaign_link(x.get('registration_url'),base)
+    # Registration links start hidden, even with JavaScript disabled. The
+    # provider still controls actual acceptance of registrations.
+    reg=f'<a class="btn solid event-register" href="{target}" hidden>Register now</a><span class="event-closed-note" hidden>Registration closed</span>' if target else ''
+    return '<div class="actions event-actions">'+reg+(btn('Event details',event_detail(x,base),'secondary') if details else '')+'</div>'
+
+def event_home(base):
+    cards=[]
+    for x in event_records():
+        if x['archived'] or x.get('feature_home') is False or not x['start']: continue
+        photo=event_photo(x,base,True)
+        poster='<div class="event-poster">'+photo+'</div>' if photo else ''
+        cards.append(f'<article class="event-feature-card{" has-event-photo" if photo else ""}" {event_attrs(x)} data-event-surface="home" hidden>{poster}<div class="event-feature-copy"><h3>{e(x["title"])}</h3>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base)}</div></article>')
+    return '<section class="section upcoming-events" aria-labelledby="upcoming-heading" hidden><div class="wrap"><div class="eyebrow">Join us</div><div class="section-head"><h2 id="upcoming-heading">Upcoming events</h2></div><div class="event-feature-list">'+''.join(cards)+'</div><div class="section-end">'+btn('All events',link('events',base),'secondary')+'</div></div></section>' if cards else ''
+
+def event_promotions(base):
+    bars=[]; dialogs=[]
+    for x in event_records():
+        if x['archived'] or not x['start']: continue
+        attrs=event_attrs(x); key=e(x['id'])
+        if x.get('announcement_bar') is True:
+            bars.append(f'<div class="event-announcement" {attrs} data-event-surface="bar" hidden><div class="wrap event-announcement-inner"><a href="{event_detail(x,base)}"><strong>{e(x["title"])}</strong> · {e(event_day_label(x))} · View event →</a><button type="button" class="event-dismiss-bar" aria-label="Dismiss event announcement">×</button></div></div>')
+        if x.get('popup') is True:
+            photo=event_photo(x,base,True)
+            poster='<div class="event-popup-photo">'+photo+'</div>' if photo else ''
+            dialogs.append(f'<dialog class="event-popup" {attrs} data-event-surface="popup" aria-labelledby="popup-{key}"><div class="event-popup-head"><span>Special announcement</span><button type="button" class="event-dismiss-popup" aria-label="Close event announcement" autofocus>×</button></div>{poster}<div class="event-popup-copy"><h2 id="popup-{key}">{e(x["title"])}</h2>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base)}<button type="button" class="event-dismiss-popup event-later">Maybe later</button></div></dialog>')
+    return ''.join(bars),''.join(dialogs)
+
+def event_page(base):
+    upcoming=[]; past=[]
+    for x in event_records():
+        photo=event_photo(x,base)
+        card=f'<article class="panel event-list-card" id="event-{e(x["id"])}" {event_attrs(x)} data-event-surface="archive">{photo}<div class="tag event-state">{"Past event" if x["archived"] else "Event"}</div><h3>{e(x["title"])}</h3>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base,False)}</article>'
+        (past if x['archived'] else upcoming).append(card)
+    return '<section class="section event-directory"><div class="wrap"><div class="section-head"><h2>Upcoming events</h2></div><p class="no-upcoming">There are no upcoming events announced at present.</p><div class="gridcards event-upcoming-list">'+''.join(upcoming)+'</div><div class="section-head event-archive-heading"><h2>Past events</h2></div><p class="no-past">No past events to display.</p><div class="gridcards event-past-list">'+''.join(reversed(past))+'</div></div></section>'
+
+
 def homepage_slides(base):
     names={'sky':'Education','swwa':'Women’s empowerment','coat':'Community development'}
     by_code={p['code'].lower():p for p in PROGRAMS}
@@ -37,14 +117,9 @@ def homepage_slides(base):
         if code not in names or code in seen: continue
         seen.add(code); p=by_code[code]; category=names[code]
         result.append(dict(key=code,label=category,tag=f'{code.upper()} · {category}',heading=s.get('heading') or p['title'],description=s.get('description') or p['summary'],image=slide_image(s,programme_image(p,base)),alt=s.get('alt') or p.get('image_alt') or p['title'],caption=s.get('caption') or f'{code.upper()} · {category}',button=s.get('button_label') or 'Explore '+code.upper(),href=link(code,base)))
-    c=H.get('campaign') or {}
-    if c.get('enabled') is True:
-        try:
-            begin=date.fromisoformat(c.get('start_date','')); finish=date.fromisoformat(c.get('end_date',''))
-            target=campaign_link(c.get('button_url'),base)
-            if begin<=finish and target and c.get('heading') and c.get('description') and slide_image(c):
-                result.append(dict(key='campaign',label='Featured campaign',tag='Upcoming event · Campaign',heading=c['heading'],description=c['description'],image=slide_image(c),alt=c.get('alt') or c['heading'],caption=c.get('caption') or c['heading'],button=c.get('button_label') or 'View event',href=target,start=begin.isoformat(),end=finish.isoformat()))
-        except (TypeError,ValueError): pass
+    for x in event_records():
+        if not x['archived'] and x.get('feature_slider') is True and x['start'] and x['photo']:
+            result.append(dict(key='campaign',label='Featured event',tag='Upcoming event',heading=x['title'],description=x.get('description') or '',image=x['photo'],alt=x.get('image_alt') or x['title'],caption=event_day_label(x),button='Event details',href=event_detail(x,base),start=x['start'],end=x['end'],event_id=x['id']))
     return result
 def hero_slider(base):
     slides=homepage_slides(base)
@@ -53,7 +128,7 @@ def hero_slider(base):
     messages=[];frames=[];tiles=[]
     for i,s in enumerate(slides):
         active=i==0; campaign=s['key']=='campaign'; eligibility=' hidden' if campaign else ''
-        schedule=f' data-start="{s["start"]}" data-end="{s["end"]}"' if campaign else ''
+        schedule=f' data-start="{s["start"]}" data-end="{s["end"]}" data-campaign-event="{e(s["event_id"])}"' if campaign else ''
         state=f'{" is-active" if active else ""}" aria-hidden="{str(not active).lower()}"'+(' inert' if not active else '')+eligibility
         messages.append(f'<article class="slide-message{state} data-message="{i}" id="slide-message-{i}"><div class="eyebrow">{e(s["tag"])}</div><h2>{e(s["heading"])}</h2><p>{e(s["description"])}</p><div class="actions">{btn(s["button"],s["href"],"primary")}{btn("Support the mission",link("donate",base),"secondary")}</div></article>')
         src=url(s['image'],base)
@@ -136,13 +211,15 @@ def render(slug,title,description,body):
     foot=lambda items:''.join(f'<a href="{link(p,b)}">{e(t)}</a>' for p,t in items)
     social=''.join(f'<a href="{url(x.get("url"),b)}">{e(x.get("label"))}</a>' for x in S.get('social_links',[]) if url(x.get('url'),b))
     policies=''.join(f'<a href="{url(S.get(k),b)}">{t}</a>' for k,t in [('privacy_url','Privacy policy'),('terms_url','Terms of use'),('refund_url','Refund policy')] if url(S.get(k),b))
-    doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {name}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#172d45"><link rel="stylesheet" href="{b}assets/site.css?v={REV}"><link rel="stylesheet" href="{b}assets/themes.css?v={REV}"><link rel="stylesheet" href="{b}assets/editorial.css?v={REV}"><link rel="stylesheet" href="{b}assets/carousel.css?v={REV}"><script defer src="{b}assets/site.js?v={REV}"></script><meta name="robots" content="noindex,nofollow"></head><body data-theme="{THEME}"><a class="skip" href="#main">Skip to content</a><div class="top"><div class="wrap"><span>Rooted in communities · Vadodara, Gujarat</span><a href="tel:{tel}">{phone}</a></div></div><header><div class="wrap nav"><a class="brand" href="{b}">{pic(S.get('logo'),'Pratibha Foundation',b,eager=True)}<span class="brand-fallback"><span class="brand-mark" aria-hidden="true">P</span><span>Pratibha<small>FOUNDATION</small></span></span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="navlinks" id="navigation" aria-label="Main navigation">{nav}<a href="{link('search',b)}">Search</a></nav><a class="btn primary header-donate" href="{url(S.get('donation_url'),b) or link('donate',b)}">Donate now</a></div></header><main id="main">{body}</main><footer><div class="footer-action"><div class="wrap footer-action-inner"><h2>We can’t help everyone, but everyone can help someone</h2><div class="actions">{donate(b)}{btn('Become a volunteer',link('volunteer',b),'secondary')}</div></div></div><div class="wrap"><div class="footer-grid"><div><div class="footer-title">{name}</div><p>Opportunity, equality and dignity for children and communities.</p></div><div><h3>Discover</h3><div class="links">{foot([('about','About us'),('team','Our team'),('project','Programmes'),('gallery','Gallery'),('events','Events')])}</div></div><div><h3>Get involved</h3><div class="links">{foot([('volunteer','Volunteer'),('internship-program','Internships'),('partnerships','Partnerships'),('donate','Donate')])}{social}</div></div><div><h3>Contact</h3><address>{e(S['address'])}</address><div class="links"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div></div><div class="bottom"><span>© {date.today().year} {name} · Review preview</span><div>{policies} <a href="{link('admin',b)}">Content editor</a></div></div></div></footer></body></html>'''
+    event_bars,event_dialogs=event_promotions(b)
+    doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {name}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#172d45"><link rel="stylesheet" href="{b}assets/site.css?v={REV}"><link rel="stylesheet" href="{b}assets/themes.css?v={REV}"><link rel="stylesheet" href="{b}assets/editorial.css?v={REV}"><link rel="stylesheet" href="{b}assets/carousel.css?v={REV}"><link rel="stylesheet" href="{b}assets/events.css?v={REV}"><script defer src="{b}assets/site.js?v={REV}"></script><meta name="robots" content="noindex,nofollow"></head><body data-theme="{THEME}"><a class="skip" href="#main">Skip to content</a>{event_bars}<div class="top"><div class="wrap"><span>Rooted in communities · Vadodara, Gujarat</span><a href="tel:{tel}">{phone}</a></div></div><header><div class="wrap nav"><a class="brand" href="{b}">{pic(S.get('logo'),'Pratibha Foundation',b,eager=True)}<span class="brand-fallback"><span class="brand-mark" aria-hidden="true">P</span><span>Pratibha<small>FOUNDATION</small></span></span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="navlinks" id="navigation" aria-label="Main navigation">{nav}<a href="{link('search',b)}">Search</a></nav><a class="btn primary header-donate" href="{url(S.get('donation_url'),b) or link('donate',b)}">Donate now</a></div></header><main id="main">{body}</main><footer><div class="footer-action"><div class="wrap footer-action-inner"><h2>We can’t help everyone, but everyone can help someone</h2><div class="actions">{donate(b)}{btn('Become a volunteer',link('volunteer',b),'secondary')}</div></div></div><div class="wrap"><div class="footer-grid"><div><div class="footer-title">{name}</div><p>Opportunity, equality and dignity for children and communities.</p></div><div><h3>Discover</h3><div class="links">{foot([('about','About us'),('team','Our team'),('project','Programmes'),('gallery','Gallery'),('events','Events')])}</div></div><div><h3>Get involved</h3><div class="links">{foot([('volunteer','Volunteer'),('internship-program','Internships'),('partnerships','Partnerships'),('donate','Donate')])}{social}</div></div><div><h3>Contact</h3><address>{e(S['address'])}</address><div class="links"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div></div><div class="bottom"><span>© {date.today().year} {name} · Review preview</span><div>{policies} <a href="{link('admin',b)}">Content editor</a></div></div></div></footer>{event_dialogs}</body></html>'''
     dest=OUT/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(doc,encoding='utf-8')
     index.append(dict(path=slug,title=title,description=description))
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets');shutil.copytree(ROOT/'uploads',OUT/'uploads');(OUT/'.nojekyll').touch();index=[]
 b='./'; slide_copy,slide_photo,slide_controls=hero_slider(b)
 home=f'''<section class="hero hybrid-hero" role="region" aria-label="Foundation programmes and campaigns" aria-roledescription="carousel"><div class="wrap"><h1 class="hero-site-heading">{e(H['headline'])} {e(H['highlight'])}</h1></div><div class="wrap hero-grid">{slide_copy}{slide_photo}<aside class="hero-quicklinks" aria-label="Ways to get involved"><span class="tag">Make a difference</span><h2>Find your way to help.</h2><a href="{link('volunteer',b)}"><span>Volunteer<small>Give your time and skills</small></span><span aria-hidden="true">→</span></a><a href="{link('internship-program',b)}"><span>Internships<small>Learn through community work</small></span><span aria-hidden="true">→</span></a><a href="{link('donate',b)}"><span>Donate<small>Support our programmes</small></span><span aria-hidden="true">→</span></a></aside></div>{slide_controls}</section><div class="strip"><div class="wrap home-purpose"><div class="eyebrow">{e(H['eyebrow'])}</div><p>{e(H['intro'])}</p></div><div class="wrap">'''+''.join(f'<div class="strip-item"><div class="strip-icon" aria-hidden="true">{i:02}</div><div><strong>{t}</strong><small>{d}</small></div></div>' for i,t,d in [(1,'Educate children','Make learning accessible'),(2,'Empower women','Build skills and independence'),(3,'Strengthen communities','Create lasting local change')])+'</div></div>'
+home=home.replace('</section><div class="strip">','</section>'+event_home(b)+'<div class="strip">',1)
 home+=impact_section(b)
 home+=section('Three programmes. One purpose.', '<p class="section-intro">Practical, community-led action for education, women’s empowerment and child rights.</p>'+program_cards(b),'programme-section')
 home+=f'<section class="section mission"><div class="wrap mission-grid"><div class="mission-image">{pic(H["mission_image"],H["mission_alt"],b)}</div><div><div class="eyebrow">Who we are</div><h2>{e(H["mission_title"])}</h2><p>{e(H["mission_text"])}</p>{btn("Get to know us",link("about",b),"solid")}</div></div></section>'
@@ -171,10 +248,7 @@ for a in p['albums']:
     details=f'<details class="album-details"><summary>View {len(entries)} {"photo" if len(entries)==1 else "photos"}</summary><div class="album-photos">{photos}</div></details>' if entries else '<p>No photographs added yet.</p>'
     albums.append(f'<article class="panel" data-filter="{e(a["title"].lower())}">{cover}<h3>{e(a["title"])}</h3>{details}</article>')
 render('gallery',p['title'],p['intro'],header(p['title'],p['intro'])+section('Photo albums','<div class="searchbox"><label for="gallery-filter">Find an album</label><input id="gallery-filter" type="search" placeholder="Search by activity"></div><p id="gallery-count" aria-live="polite"></p><div class="gallery">'+cards(albums)+'</div><dialog class="gallery-dialog"><button class="btn secondary" type="button">Close image</button><img alt=""></dialog>'))
-p=C['events'];events=[]
-for x in sorted(p['events'],key=lambda x:x['date'],reverse=True):
-    past=x['date']<date.today().isoformat() or x.get('status')=='Past event'; reg='' if past else btn('Register',url(x.get('registration_url'),b),'solid');events.append(f'<article class="panel gallery">{pic(x.get("image"),x["title"],b)}<div class="tag">{e("Past event" if past else x.get("status","Upcoming"))} · {e(x["date"])}</div><h3>{e(x["title"])}</h3><p>{e(x["location"])}</p><p>{e(x["description"])}</p>{reg}</article>')
-render('events',p['title'],p['intro'],header(p['title'],p['intro'])+section('Events',cards(events)))
+p=C['events'];render('events',p['title'],p['intro'],header(p['title'],p['intro'])+event_page(b))
 p=C['stories'];render('stories',p['title'],p['intro'],header(p['title'],p['intro'])+section('Our work in action',cards([panel(x['title'],x['summary'],btn('Explore programme',link(x['link'],b),'secondary')) for x in p['stories']])))
 tel=re.sub(r'[^+0-9]','',S['phone'])
 render('contact','Contact us','We would love to hear from you.',header('Contact us','Questions, ideas or ways to get involved?')+section('Reach our team','<div class="contact-grid">'+panel('Visit our office',S['address'])+panel('Call or email',S['hours'],f'<p><a href="tel:{tel}">{e(S["phone"])}</a></p><p><a href="mailto:{e(S["email"])}">{e(S["email"])}</a></p>')+'</div>'+form_cta('contact',b)))

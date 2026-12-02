@@ -165,7 +165,7 @@
     },
     {
       "name": "home",
-      "label": "Homepage & campaign slider",
+      "label": "Homepage & programme slider",
       "type": "file",
       "path": "content/home.json",
       "fields": [
@@ -306,72 +306,6 @@
             {
               "name": "button_label",
               "label": "Programme button label",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "name": "campaign",
-          "label": "Optional fourth slide — campaign or upcoming event",
-          "type": "object",
-          "description": "One optional campaign only. Display dates are inclusive in India (IST). Disabled, incomplete or expired campaigns are not displayed.",
-          "fields": [
-            {
-              "name": "enabled",
-              "label": "Enable campaign",
-              "type": "boolean"
-            },
-            {
-              "name": "heading",
-              "label": "Campaign headline",
-              "type": "string"
-            },
-            {
-              "name": "description",
-              "label": "Supporting message",
-              "type": "text"
-            },
-            {
-              "name": "image",
-              "label": "Photograph — add or replace",
-              "type": "image",
-              "options": {
-                "multiple": true,
-                "unique": true,
-                "media": "images",
-                "path": "uploads"
-              },
-              "description": "The first selected image is displayed. Add a replacement before removing the old selection."
-            },
-            {
-              "name": "alt",
-              "label": "Accessible photograph description",
-              "type": "string"
-            },
-            {
-              "name": "caption",
-              "label": "Photograph caption",
-              "type": "string"
-            },
-            {
-              "name": "button_label",
-              "label": "Button label",
-              "type": "string"
-            },
-            {
-              "name": "button_url",
-              "label": "Registration / information link",
-              "type": "string",
-              "description": "An HTTPS URL or an existing page slug such as events."
-            },
-            {
-              "name": "start_date",
-              "label": "Start date (YYYY-MM-DD)",
-              "type": "string"
-            },
-            {
-              "name": "end_date",
-              "label": "End date (YYYY-MM-DD)",
               "type": "string"
             }
           ]
@@ -1010,7 +944,7 @@
     },
     {
       "name": "events",
-      "label": "Events",
+      "label": "Events & promotions",
       "type": "file",
       "path": "content/events.json",
       "fields": [
@@ -1031,38 +965,128 @@
           "list": true,
           "fields": [
             {
-              "name": "title",
-              "label": "Title",
+              "name": "event_id",
+              "label": "Stable event identifier (optional, e.g. art-festival-2027)",
               "type": "string"
             },
             {
+              "name": "title",
+              "label": "Event name",
+              "type": "string",
+              "required": true
+            },
+            {
               "name": "date",
-              "label": "Date",
+              "label": "Event date (YYYY-MM-DD)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "time",
+              "label": "Event time (IST)",
               "type": "string"
             },
             {
               "name": "location",
-              "label": "Location",
+              "label": "Venue",
               "type": "string"
             },
             {
               "name": "description",
-              "label": "Description",
-              "type": "text"
+              "label": "Event details",
+              "type": "text",
+              "required": true
             },
             {
               "name": "image",
-              "label": "Image",
-              "type": "image"
+              "label": "Event poster — add or replace",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "media": "images",
+                "path": "uploads"
+              },
+              "description": "First selected photograph or poster is displayed."
+            },
+            {
+              "name": "image_alt",
+              "label": "Accessible poster description",
+              "type": "string"
             },
             {
               "name": "registration_url",
-              "label": "Registration url",
+              "label": "Registration link (HTTPS)",
+              "type": "string"
+            },
+            {
+              "name": "registration_deadline",
+              "label": "Last registration day (YYYY-MM-DD, IST)",
               "type": "string"
             },
             {
               "name": "status",
-              "label": "Status",
+              "label": "Publication status",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  {
+                    "value": "Draft",
+                    "label": "Draft — not displayed"
+                  },
+                  {
+                    "value": "Published",
+                    "label": "Published — automatic lifecycle"
+                  },
+                  {
+                    "value": "Registration closed",
+                    "label": "Published — registration closed"
+                  },
+                  {
+                    "value": "Past event",
+                    "label": "Past event / archive"
+                  },
+                  {
+                    "value": "Cancelled",
+                    "label": "Cancelled — hidden"
+                  }
+                ]
+              },
+              "description": "Choose Published to display an event. Draft and Cancelled entries are omitted from the generated website."
+            },
+            {
+              "name": "feature_home",
+              "label": "Feature in dedicated homepage section",
+              "type": "boolean",
+              "description": "Enabled unless explicitly switched off; published upcoming events appear during the promotion window."
+            },
+            {
+              "name": "feature_slider",
+              "label": "Feature in fourth slider slide",
+              "type": "boolean",
+              "description": "At most one active event, earliest event first."
+            },
+            {
+              "name": "announcement_bar",
+              "label": "Show announcement bar",
+              "type": "boolean",
+              "description": "Optional, dismissible, one visible announcement at a time."
+            },
+            {
+              "name": "popup",
+              "label": "Show promotional pop-up",
+              "type": "boolean",
+              "description": "Disabled unless enabled. Homepage only, at most once per event per browser session."
+            },
+            {
+              "name": "promotion_start",
+              "label": "Promotion starts (YYYY-MM-DD, IST)",
+              "type": "string"
+            },
+            {
+              "name": "promotion_end",
+              "label": "Promotion ends (YYYY-MM-DD, IST)",
               "type": "string"
             }
           ]
