@@ -13,7 +13,7 @@ class Parser(HTMLParser):
    if a['id'] in self.ids:self.duplicates.append(a['id'])
    self.ids.add(a['id'])
   if tag=='img' and 'alt' not in a:self.alt_errors.append(a.get('src'))
-  for k in ('href','src'):
+  for k in ('href','src','data-src'):
    if k in a:self.links.append(a[k])
 errors=[];pages=list(D.rglob('index.html'))
 for p in pages:

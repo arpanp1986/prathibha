@@ -178,7 +178,9 @@ try:
                             assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
                             assert page.locator('.programme-section').bounding_box()['y']<page.locator('.mission').bounding_box()['y']
                             expect(page.locator('.slide-message.is-active .actions a')).to_have_count(2)
-                            assert page.locator('.hero h1').evaluate("(el)=>getComputedStyle(el).color")=='rgb(255, 255, 255)'
+                            # The permanent site H1 is pale blue; the changing H2 messages are white.
+                            assert page.locator('.hero-site-heading').evaluate("(el)=>getComputedStyle(el).color")=='rgb(229, 237, 242)'
+                            assert page.locator('.slide-message h2').evaluate_all("(els)=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')")
                             assert page.locator('.program-image img').first.evaluate("(el)=>getComputedStyle(el).objectFit")=='contain'
                         config=json.loads((ROOT/'content/settings.json').read_text())
                         impact=page.locator('.impact-stat')
