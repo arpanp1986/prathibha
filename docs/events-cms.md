@@ -16,3 +16,5 @@ One event entry controls all surfaces. No separate homepage campaign fields. No 
 Review preview after every CMS save. Final form integration and DNS cutover remain deferred.
 
 The initial HTML now classifies real CMS events using the build's IST date and renders eligible homepage features immediately, without waiting for JavaScript. Empty-state text is hidden whenever that list contains events. JavaScript still refreshes dates during visits. Without JavaScript, the initial deployment-time status remains visible until the next build; registration links remain inactive. Tests check actual CMS records in both initial HTML and the browser as well as isolated date fixtures.
+
+Regression note: if a real CMS event enables a pop-up, ordinary slider and navigation tests simulate a visitor who has already dismissed it in the session, while separate fresh-session event fixtures still test its appearance, Escape, close button and session dismissal. This prevents promotional content from blocking unrelated test interactions or publication. No production pop-up setting is changed.

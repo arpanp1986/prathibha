@@ -32,6 +32,19 @@ def intercept(route):
 def setup(browser,w,h,motion='no-preference'):
     context=browser.new_context(viewport={'width':w,'height':h},reduced_motion=motion)
     context.route('**/*',intercept)
+    # Standard navigation runs represent a visitor who has already dismissed
+    # any real CMS promotion. Explicit fixture tests below still exercise
+    # the modal as a first-time visitor. Never disable the production popup.
+    import re, hashlib
+    real_events=json.loads((ROOT/'content/events.json').read_text()).get('events') or []
+    keys=[]
+    for item in real_events:
+        if item.get('popup') is not True: continue
+        ident=str(item.get('event_id') or '').strip().lower()
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}',ident):
+            ident=str(item.get('date') or '')+'-'+hashlib.sha256(str(item.get('title') or '').encode()).hexdigest()[:10]
+        keys.append('pratibha-event-popup-'+ident)
+    context.add_init_script("try { for (const key of "+json.dumps(keys)+") sessionStorage.setItem(key,'1'); } catch {}")
     page=context.new_page()
     errors=[]
     page.on('pageerror',lambda error: errors.append(str(error)))
@@ -268,6 +281,7 @@ try:
         # including with JavaScript disabled. Compare browser state to static HTML.
         for scripting in (False,True):
             ctx=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=scripting)
+            ctx.route('**/*',intercept)
             page=ctx.new_page()
             page.goto(base+'events/')
             # The static HTML and JS use the same IST day, independent of visitor timezone.
