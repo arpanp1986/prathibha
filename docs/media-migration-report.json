@@ -1,0 +1,517 @@
+{
+  "attempted": 102,
+  "downloaded": 102,
+  "failed": 0,
+  "assets": {
+    "https://pratibhafoundation.org/wp-content/uploads/2020/12/Coat.png": {
+      "local": "/uploads/original/87793065866b-Coat.webp",
+      "bytes": 115122,
+      "sha256": "0f5aa18fb51d565ccd3813a0f27f593814a847fb3c8b6889267bf04c06118fb7"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2020/12/SKY.png": {
+      "local": "/uploads/original/5e8eef0945f9-SKY.webp",
+      "bytes": 68030,
+      "sha256": "6c37317b541335862d35dcc8355d3807cfb419125d5aae224c23a748245a8685"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2020/12/SWWA.png": {
+      "local": "/uploads/original/16e452be46e4-SWWA.webp",
+      "bytes": 86792,
+      "sha256": "4495cdba7906bb7107f1296d498d9aab781b66daad5f681abe630a166e03b82f"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/06/logo.png": {
+      "local": "/uploads/original/3a1bc379affa-logo.webp",
+      "bytes": 8592,
+      "sha256": "d3e14c47cbec980c6c3f90ddd96c0af7cfaf551d49654ebbc0bc3985f548e5d0"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/1-1.png": {
+      "local": "/uploads/original/fa4eb7d57e0f-1-1.webp",
+      "bytes": 116142,
+      "sha256": "77b971e7e351b3bcfd2848da6105594937e8db67561f44e39e8566b1a86dfa46"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/1.png": {
+      "local": "/uploads/original/6e5c23c9f877-1.webp",
+      "bytes": 3602,
+      "sha256": "9cece0b02b1add17f167e4795b0673fa6c6d55aba3c6d24c953f6e374eb6882e"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/2-1.png": {
+      "local": "/uploads/original/91b022e4c5c8-2-1.webp",
+      "bytes": 108922,
+      "sha256": "535ab41a9b1addf78f397f9a492bb298cc15873e4c210fba4d9d797bd66773b2"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/2.png": {
+      "local": "/uploads/original/abc24abbb06b-2.webp",
+      "bytes": 3662,
+      "sha256": "26c5b0f55c09886c2fe05d9c7c4e096abd7e0e27236a6a1e6b280c181aa62400"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/3-1.png": {
+      "local": "/uploads/original/7be59abb4db8-3-1.webp",
+      "bytes": 3984,
+      "sha256": "b1a1641f5aab4e901f794cba37a7ced4560a7be2ed024e1701a850f7777bd843"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/3-2.png": {
+      "local": "/uploads/original/65a96c009701-3-2.webp",
+      "bytes": 114132,
+      "sha256": "8d1669e43f5f006bff4594d899b3f38d959b9b9bd9c34e0f24af49e539fbeb27"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/4-1.png": {
+      "local": "/uploads/original/bf04b34996b2-4-1.webp",
+      "bytes": 4900,
+      "sha256": "dec39f58c9c979f7152315b38c878c904e835ce31dbdb4fb2a420a104af81b50"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/4-2.png": {
+      "local": "/uploads/original/15209eaa57d5-4-2.webp",
+      "bytes": 114284,
+      "sha256": "643a88636ebd5f113d5c2d5d964ce92bf97e82808fb3b6286a24862571f0ca53"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/5-1.png": {
+      "local": "/uploads/original/c616df337e03-5-1.webp",
+      "bytes": 77588,
+      "sha256": "8aefb09cfc43135d0ed3ff2a4982fa39b99a3257936ee94ade597991b6c594c4"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/5.png": {
+      "local": "/uploads/original/aa51b5f174cf-5.webp",
+      "bytes": 4152,
+      "sha256": "2e722c02d69d05787264a2a06acfea50bf6200df3eaef23cacf81ec6c3518394"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/6-1.png": {
+      "local": "/uploads/original/251687cda4de-6-1.webp",
+      "bytes": 58344,
+      "sha256": "dd2338a726f22384414e76ea933b54fa2c969700ed5f9af6e640975b143276e8"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/6.png": {
+      "local": "/uploads/original/99b6ce39a6ae-6.webp",
+      "bytes": 3156,
+      "sha256": "21edfc59f800068d13297f7da8ad4a4b6010462e667d8528c54b3eeaa0c5fb3d"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/7-1.png": {
+      "local": "/uploads/original/794e93994541-7-1.webp",
+      "bytes": 104770,
+      "sha256": "7d1120ee988319ac4ebb3e7e8447477bcae2eeeb7b1b88028e9ece30bab2b701"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/7.png": {
+      "local": "/uploads/original/d83c4af1d3f4-7.webp",
+      "bytes": 2286,
+      "sha256": "54c95b9f565762fe3a0ccc179c573257cfbc2791f8774f807a44d866d31365ad"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/8-1.png": {
+      "local": "/uploads/original/7098e4a89db3-8-1.webp",
+      "bytes": 78594,
+      "sha256": "538e1fa3da3b9f2fc94b92d615f2869d45e463d092bb52ab20220808c04ab2ed"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/Home-1-1.png": {
+      "local": "/uploads/original/20c580d229f2-Home-1-1.webp",
+      "bytes": 93642,
+      "sha256": "5dcf5f10e4fd5d394eb2c5760b31dc5d1d84b4ec458a56b4f08b25fee3483f61"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/07/Pratibha-home2.png": {
+      "local": "/uploads/original/660269e7b478-Pratibha-home2.webp",
+      "bytes": 24386,
+      "sha256": "ac681de9e2331ccb216a6d19fdf6916d367421d2d15c411325c4174b574c57c8"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/1.png": {
+      "local": "/uploads/original/046d697c6ce6-1.webp",
+      "bytes": 38902,
+      "sha256": "8affe0889eac067bd3c1df0c4d617afd89d05b658639c97b4fc23da08dd32448"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/20171203_090538-scaled.jpg": {
+      "local": "/uploads/original/d50616bcd128-20171203_090538-scaled.webp",
+      "bytes": 297676,
+      "sha256": "be9c835b5520586323dc6d4c9d2f1c93d307c343ce81a13ce14ae07b5fea7e52"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/3.png": {
+      "local": "/uploads/original/3da4b3695322-3.webp",
+      "bytes": 29218,
+      "sha256": "992f2800bca8db683d054851f3e7718b8c0cb75c55d8d6d3b083566d1af24e2f"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/4.png": {
+      "local": "/uploads/original/1b3b6d72696b-4.webp",
+      "bytes": 39306,
+      "sha256": "b500276fd340103265342db774bb5345da85a63034bdff67e704163cf5e95880"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/5.png": {
+      "local": "/uploads/original/15985c0542b1-5.webp",
+      "bytes": 33354,
+      "sha256": "b42f67909f7961aec70e5d52064e8b4280cf1eeca5ef2cf11326ecc301c298f6"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/6.png": {
+      "local": "/uploads/original/7654ab324aab-6.webp",
+      "bytes": 18154,
+      "sha256": "995b6a205e5ee240a44dcd3d3237017dfd698fc8cb9d6c20711f05c663fae869"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/7.png": {
+      "local": "/uploads/original/89534b76bd25-7.webp",
+      "bytes": 15410,
+      "sha256": "c4bd82c99e25ee5d31e922d17da2bdc2f6c693c567aab3010f7df9efbdb57720"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/DSC0397.jpg": {
+      "local": "/uploads/original/831ac5b95847-DSC0397.webp",
+      "bytes": 261368,
+      "sha256": "33b05df4e5df7bcfec62bb16a01f5c6fd395ca54bb7da11e3fdf721431a9c69e"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/DSC0415.jpg": {
+      "local": "/uploads/original/42b232a52664-DSC0415.webp",
+      "bytes": 211874,
+      "sha256": "4f6bc20d85d6e8f63a7885b53ada50ce3c465919b0a8e3d24e21400050fee825"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/DSC0418.jpg": {
+      "local": "/uploads/original/c55386696ea2-DSC0418.webp",
+      "bytes": 303134,
+      "sha256": "5d14e40ba238803e8ae13a5484c212ab943d099aa046c847c0a31a2e3feff829"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0027.jpg": {
+      "local": "/uploads/original/6f0b9a325245-IMG-20200306-WA0027.webp",
+      "bytes": 185610,
+      "sha256": "c82cd311a282dec678aa15b2250d69a7d75455e8d1b429cdb8cb90f316a61bc1"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0028.jpg": {
+      "local": "/uploads/original/e62604667be4-IMG-20200306-WA0028.webp",
+      "bytes": 153994,
+      "sha256": "6c9a68ebc7f2f2cf878b8957325dce167f009a63b6f9c6eeb0bcd55b1fb82572"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0031.jpg": {
+      "local": "/uploads/original/c325e07f0ede-IMG-20200306-WA0031.webp",
+      "bytes": 147796,
+      "sha256": "2b5e9664f623776f6b69ebcab7f9043dc3a47726dfe1990f2d17c8ca2059bb3c"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0032.jpg": {
+      "local": "/uploads/original/cce03fbe47ee-IMG-20200306-WA0032.webp",
+      "bytes": 210340,
+      "sha256": "be7f576a16e9039a7a36e841d643d8705ad12d2705e59d67f8a39521934f97da"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200403-WA0015.jpg": {
+      "local": "/uploads/original/0a544dac7887-IMG-20200403-WA0015.webp",
+      "bytes": 267204,
+      "sha256": "31aec91e8d35124900e4625e35bc9d433beffe5c46a7e97bb3b82fb84d269148"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200403-WA0025.jpg": {
+      "local": "/uploads/original/40ead8441b6e-IMG-20200403-WA0025.webp",
+      "bytes": 169696,
+      "sha256": "6ca9d32962d12a92b62b0874b9fecdcbcfeefa859261024be1c3c34f6f539e3d"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0026.jpg": {
+      "local": "/uploads/original/7e2e6e622309-IMG-20201114-WA0026.webp",
+      "bytes": 60942,
+      "sha256": "8d5f0f302915b66800fdd0f7ec5d78f170d083547ed12a9002a32e5d2b430ad1"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0027.jpg": {
+      "local": "/uploads/original/7655e80b913f-IMG-20201114-WA0027.webp",
+      "bytes": 57506,
+      "sha256": "0bd79878ded4823fb3690e5285ed241d991b4d973778c9addb5e6923f788e756"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0028.jpg": {
+      "local": "/uploads/original/0f154b7ed444-IMG-20201114-WA0028.webp",
+      "bytes": 47354,
+      "sha256": "ab8a6b1da697aea3707d02addcac0324821c15f7e5ea879e77bc511645b5e574"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0029.jpg": {
+      "local": "/uploads/original/a58e857ed4c6-IMG-20201114-WA0029.webp",
+      "bytes": 58256,
+      "sha256": "024df1dcef84b48a83cbf6b1706e00012e8b3ff515005fd35d1d6d85c548bc7b"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0030.jpg": {
+      "local": "/uploads/original/9284e7328b99-IMG-20201114-WA0030.webp",
+      "bytes": 69474,
+      "sha256": "c1791b70015a63ff04efdecccb79e737ac3e474009b3d50a0c6bc8e98916e406"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0031.jpg": {
+      "local": "/uploads/original/224a54cb7868-IMG-20201114-WA0031.webp",
+      "bytes": 75888,
+      "sha256": "0bbdd6ce0719021ff006ac40041779238920c2b938ac57bb5808b019e5f7b5aa"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201119-WA0024.jpg": {
+      "local": "/uploads/original/ac264504aef5-IMG-20201119-WA0024.webp",
+      "bytes": 125144,
+      "sha256": "a05012f5ca75e26eb22db96b0cd870c995cbe20fcba7136e5ad7c01e7fb316b1"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201122-WA0038.jpg": {
+      "local": "/uploads/original/8b173e834add-IMG-20201122-WA0038.webp",
+      "bytes": 114562,
+      "sha256": "285e1bb94cf635d80b42b52971991e6206372c6ac02bca0b5dae83d973524a5f"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201124-WA0029.jpg": {
+      "local": "/uploads/original/e47e2345105c-IMG-20201124-WA0029.webp",
+      "bytes": 96470,
+      "sha256": "c3d47f9916d21205582cecbea2e141a4e74173e4f20b0f77fc4a98c38a0e919b"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201130-WA0034.jpg": {
+      "local": "/uploads/original/4d6b70d8cdce-IMG-20201130-WA0034.webp",
+      "bytes": 270202,
+      "sha256": "7dcecd02b2aadabea2426213358313acf639e651dd8374f1247dbd329b1c1e30"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201130-WA0035.jpg": {
+      "local": "/uploads/original/9ca2e092a63b-IMG-20201130-WA0035.webp",
+      "bytes": 247284,
+      "sha256": "558784ea1b21b0dfbae4e23e03ca272334b2663dd55a78ac84dbc4985a31070a"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201130-WA0036.jpg": {
+      "local": "/uploads/original/3ff87de10c55-IMG-20201130-WA0036.webp",
+      "bytes": 270390,
+      "sha256": "68da3257e9a1b77bd95412309c492e4f3c1185fe4ba6f1e2911f1ff3920c38c0"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210120-WA0054.jpg": {
+      "local": "/uploads/original/a0479e6cc067-IMG-20210120-WA0054.webp",
+      "bytes": 134574,
+      "sha256": "f20bb8a3521b51b2e6325d987e5ae007603e3814f86b5c772aa3506dd1d9bda4"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0009.jpg": {
+      "local": "/uploads/original/437d3aec5ce4-IMG-20210121-WA0009.webp",
+      "bytes": 146894,
+      "sha256": "4d69cdb203829f385f123718e211a312d71697dec11ca39acac5d385eb7a138b"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0010.jpg": {
+      "local": "/uploads/original/e430079117d1-IMG-20210121-WA0010.webp",
+      "bytes": 130788,
+      "sha256": "46e689b025776f47835f1be90c174f86be32db2d8ceac74f7d4c954e0b6aad52"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0011.jpg": {
+      "local": "/uploads/original/ef5823206fff-IMG-20210121-WA0011.webp",
+      "bytes": 125482,
+      "sha256": "e9fe69db03c39816368c5c669c0036bd6037c848c438d599871da4dbadfc2314"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0020.jpg": {
+      "local": "/uploads/original/84f1898d7736-IMG-20210121-WA0020.webp",
+      "bytes": 221974,
+      "sha256": "236416bd8e5d96ff9f25ce3ac2c6800afd080a1ef9ee7fc797733fbab54396bf"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0010.jpg": {
+      "local": "/uploads/original/35281fa6cb06-IMG-20210125-WA0010.webp",
+      "bytes": 111194,
+      "sha256": "24de05d75a6b61184bc141bf984879bf130e4dfa7e200cef480b08b5dc0fc1e5"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0012.jpg": {
+      "local": "/uploads/original/83f464723c77-IMG-20210125-WA0012.webp",
+      "bytes": 141532,
+      "sha256": "f296449579cdd016a60eb7458a8132f35df89e491fe7d980fc83affded3e630f"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0013.jpg": {
+      "local": "/uploads/original/b0ada7cc4fd9-IMG-20210125-WA0013.webp",
+      "bytes": 138652,
+      "sha256": "191729fb021c401685c9ca58daeb10363cf066fe01988f1f51d2945a8025f15a"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0014.jpg": {
+      "local": "/uploads/original/919381b4627f-IMG-20210125-WA0014.webp",
+      "bytes": 131876,
+      "sha256": "170f6fb8a24c7cbbcb5c2dfeb3cba7950c34e173ff73f06b6e7186f745d965bd"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0015.jpg": {
+      "local": "/uploads/original/f4c5eda3f834-IMG-20210125-WA0015.webp",
+      "bytes": 137154,
+      "sha256": "61cca20d8d30acfe0bca23ac5c7d5559e4531e091334a914989f03d9bdfb8422"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0016.jpg": {
+      "local": "/uploads/original/365694ac27a8-IMG-20210125-WA0016.webp",
+      "bytes": 123234,
+      "sha256": "a8ee8b9ebb357011aaf7c05b1db2b7d2400a7b216fbd7236e13f810a39d6cc61"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0061.jpg": {
+      "local": "/uploads/original/6ea06c74ec05-IMG-20210126-WA0061.webp",
+      "bytes": 92536,
+      "sha256": "6f5b0b16509d43e25efa7d6d8494b5f0f99d724bbff07a506f5a2007a3478e39"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0062.jpg": {
+      "local": "/uploads/original/d56d536ea88a-IMG-20210126-WA0062.webp",
+      "bytes": 105008,
+      "sha256": "a99b5e5f798411edd4ca4d4980c60a3031df4d35e35e5df1030eb16dcf45a627"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0064.jpg": {
+      "local": "/uploads/original/5913b4553af0-IMG-20210126-WA0064.webp",
+      "bytes": 111434,
+      "sha256": "4f5bfebdcb0b051805bd0147d3f0c932f387a3afe9e0559e0859dd9e0c9a0a90"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_20210327_213215_473.jpg": {
+      "local": "/uploads/original/c9225d855a2e-IMG_20210327_213215_473.webp",
+      "bytes": 205198,
+      "sha256": "d49f69e7984e0f388dd851c2fb97170218f27cc2579a34660b3416ce2b568429"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_20210327_213441_382.jpg": {
+      "local": "/uploads/original/ca381df8fcb8-IMG_20210327_213441_382.webp",
+      "bytes": 309194,
+      "sha256": "d65b496009df4a793c93a7ce33e837ae7c8060a79ce0afd4e96f3ba555d7f418"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_20210327_213716_407.jpg": {
+      "local": "/uploads/original/befee0d8bac3-IMG_20210327_213716_407.webp",
+      "bytes": 184566,
+      "sha256": "4ca3a471427e8762b39621d850414bfdf02da880e7fb3c778f6c9d20de6d80d5"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3468-scaled.jpg": {
+      "local": "/uploads/original/7aefa83d126c-IMG_3468-scaled.webp",
+      "bytes": 301536,
+      "sha256": "260e133aa63757fdc181d4cd514edaf8d2b561c0afc5bcb00198c3d0145d4d39"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3486-scaled.jpg": {
+      "local": "/uploads/original/27ac2533749d-IMG_3486-scaled.webp",
+      "bytes": 254516,
+      "sha256": "df99f0e369878c9299c8f4f2d4b93da5503429f10d93082f5aca7e5fcc9781f1"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3621.jpg": {
+      "local": "/uploads/original/de203580ccde-IMG_3621.webp",
+      "bytes": 140410,
+      "sha256": "30b7e97bd004b17bb86b5343685b035871d3e1cfc78ae7e7857c197f9ae503ce"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3660-scaled.jpg": {
+      "local": "/uploads/original/c214bbad76c9-IMG_3660-scaled.webp",
+      "bytes": 285300,
+      "sha256": "305bcb32e49051131ac43e5a5cf004e279745b9d2423e23c0bb29c63d1e7ff66"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3663-scaled.jpg": {
+      "local": "/uploads/original/e9214b01c1f2-IMG_3663-scaled.webp",
+      "bytes": 260916,
+      "sha256": "7f224166087a208792050102693bd42e24ef9ec6887b37232408bb7cc09f06bd"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/PXL_20210327_115913724.MP_-scaled.jpg": {
+      "local": "/uploads/original/8dfe2e6b29f3-PXL_20210327_115913724-MP_-scaled.webp",
+      "bytes": 588500,
+      "sha256": "da996f9b92d820a89af1413aef7b37fb35a4369678c8fbaaf013f27ddf079fed"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/PXL_20240606_122555564-scaled.jpg": {
+      "local": "/uploads/original/63232390ded4-PXL_20240606_122555564-scaled.webp",
+      "bytes": 400932,
+      "sha256": "dfca83e59b9434ae4d329ef7be9f29ec9f642137ba6a07545fb6b08fb59258bc"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13-1.jpeg": {
+      "local": "/uploads/original/ef6e2af47724-WhatsApp-Image-2022-02-01-at-00-22-13-1.webp",
+      "bytes": 455672,
+      "sha256": "695015903739fcfa056d60b992f8fe96b66d6623f52befd8b9e4e9577a811f43"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13-2.jpeg": {
+      "local": "/uploads/original/d196c0b209e2-WhatsApp-Image-2022-02-01-at-00-22-13-2.webp",
+      "bytes": 229164,
+      "sha256": "deb38e1e37c6530b9223345a624e5e6afc9c78164630af1c489df91c39b5cec2"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13.jpeg": {
+      "local": "/uploads/original/b358af801deb-WhatsApp-Image-2022-02-01-at-00-22-13.webp",
+      "bytes": 319458,
+      "sha256": "c8180deff373fea5e3b1b8f275b15df9a3e7c436f296acea323533818fcd449d"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.24.16.jpeg": {
+      "local": "/uploads/original/1ea9fcf4d9d0-WhatsApp-Image-2022-02-01-at-00-24-16.webp",
+      "bytes": 210030,
+      "sha256": "7275620d02c48a54406f197735d22b17c453c4d9833821b7b60e88635cef6986"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.25.04.jpeg": {
+      "local": "/uploads/original/0da3e5104b7f-WhatsApp-Image-2022-02-01-at-00-25-04.webp",
+      "bytes": 388106,
+      "sha256": "598dd9f6dc01a07c1dff4fcf0c5dd477205e87a00228692964703c32549c80db"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.28.35-1.jpeg": {
+      "local": "/uploads/original/03e5199f84ae-WhatsApp-Image-2022-02-01-at-00-28-35-1.webp",
+      "bytes": 251436,
+      "sha256": "3d21cdd14c67d5d346467ae116305a4b4ef0980060ee07ee5c3d0266a0c87dcb"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.28.35-2.jpeg": {
+      "local": "/uploads/original/36a90f3b7ef9-WhatsApp-Image-2022-02-01-at-00-28-35-2.webp",
+      "bytes": 173984,
+      "sha256": "5aebedc0842364bb39a1f68c45a415e693b909b00907f0ce3d146bd7d5a787c0"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.28.35.jpeg": {
+      "local": "/uploads/original/cac648c7c82b-WhatsApp-Image-2022-02-01-at-00-28-35.webp",
+      "bytes": 229878,
+      "sha256": "7997c15af894cc36327132abf575bc4eebab17a26dfdc1a5bb6de07be68d2e85"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.29.04-1.jpeg": {
+      "local": "/uploads/original/f4043d206a74-WhatsApp-Image-2022-02-01-at-00-29-04-1.webp",
+      "bytes": 415812,
+      "sha256": "7365f28cda2073b32502837c5f86cd54665be0fdc750dede1db86c75a2ce394a"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.29.04.jpeg": {
+      "local": "/uploads/original/7a5086c83d8f-WhatsApp-Image-2022-02-01-at-00-29-04.webp",
+      "bytes": 324652,
+      "sha256": "85ade9b55d65d1d2cfef4c0b9339e30864a53530bc4c0301bc28db0d1d58ff53"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.03.jpeg": {
+      "local": "/uploads/original/9919a74641a6-WhatsApp-Image-2022-02-01-at-00-34-03.webp",
+      "bytes": 203940,
+      "sha256": "94186e66fe6474c37e4a22af4f92e350f46b50eab72e734514696e4e59bb4191"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04-1.jpeg": {
+      "local": "/uploads/original/6c89a9dbe755-WhatsApp-Image-2022-02-01-at-00-34-04-1.webp",
+      "bytes": 229658,
+      "sha256": "3b27a21b076b07e1d061e2a5b5e37a6e5ea096b94c0ffd65851cc9d51109947f"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04-2.jpeg": {
+      "local": "/uploads/original/bf523aa890f4-WhatsApp-Image-2022-02-01-at-00-34-04-2.webp",
+      "bytes": 219406,
+      "sha256": "6f373b5a34878bc42d34b16b324bf275b246ea5123e6c819d1870cd403fa66ff"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04-3.jpeg": {
+      "local": "/uploads/original/3f74f471c2d9-WhatsApp-Image-2022-02-01-at-00-34-04-3.webp",
+      "bytes": 155488,
+      "sha256": "ef1b1683ea5713b57cce23153a731534877287428f2c14e77ce8bd95760905ab"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04.jpeg": {
+      "local": "/uploads/original/416b2bd2deac-WhatsApp-Image-2022-02-01-at-00-34-04.webp",
+      "bytes": 289944,
+      "sha256": "b17dfb8fe00a8ec8ac9ab4aa3613375d1a84d775177a5c50d6f4a55af8ea685e"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-1.jpeg": {
+      "local": "/uploads/original/dde0d7f48ecb-WhatsApp-Image-2022-02-01-at-00-39-46-1.webp",
+      "bytes": 208112,
+      "sha256": "57102384a2abfbfac10fd62551543cfbeac17ff5f757630a54b3858eb28d4ee6"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-2.jpeg": {
+      "local": "/uploads/original/01f501c724a6-WhatsApp-Image-2022-02-01-at-00-39-46-2.webp",
+      "bytes": 110398,
+      "sha256": "ce8c6d1815557919d1e84e1365f21aa593558ef89c1257f37686065082d5e39a"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-3.jpeg": {
+      "local": "/uploads/original/6c57b5cef8a1-WhatsApp-Image-2022-02-01-at-00-39-46-3.webp",
+      "bytes": 121816,
+      "sha256": "d66ff2537e29ba68d57a39797620643751a69743ea375f869e492412a3613de5"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-4.jpeg": {
+      "local": "/uploads/original/797449d40693-WhatsApp-Image-2022-02-01-at-00-39-46-4.webp",
+      "bytes": 120108,
+      "sha256": "04462414e3970dc8f470325c1b194a06f1f14b3aa86409402de88336856a66cd"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46.jpeg": {
+      "local": "/uploads/original/1dc832712513-WhatsApp-Image-2022-02-01-at-00-39-46.webp",
+      "bytes": 201900,
+      "sha256": "d7bd3eb07f05e84e5b1de6c52f3004bc4104e06907eab66a32f6adf59383ea8f"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.47-1.jpeg": {
+      "local": "/uploads/original/4d50c0fadbab-WhatsApp-Image-2022-02-01-at-00-39-47-1.webp",
+      "bytes": 275974,
+      "sha256": "3e9ee4fd7e52a876511734c5c9b555e5a166a8ebcd91f227b4324a68b6d150da"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.47-2.jpeg": {
+      "local": "/uploads/original/5de364e8707a-WhatsApp-Image-2022-02-01-at-00-39-47-2.webp",
+      "bytes": 236938,
+      "sha256": "13ce0d5872019fd26a00fb01cb07f4282bfe84f17fee8a8ea5c8a0104097f5da"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.47.jpeg": {
+      "local": "/uploads/original/6278e38f441f-WhatsApp-Image-2022-02-01-at-00-39-47.webp",
+      "bytes": 321590,
+      "sha256": "b7f2136befc0ce2ff2e898fabb17a8a2ada15c6cdee37eda2577a8bc7ccd4b40"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/image48.jpeg": {
+      "local": "/uploads/original/b63e4247cfcf-image48.webp",
+      "bytes": 21176,
+      "sha256": "33e0124d7ad1df4920edf5e8f19c5e45f6bd1e60d38ce5164b2eea1e47daa742"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/image49.jpeg": {
+      "local": "/uploads/original/00dd17d5eda9-image49.webp",
+      "bytes": 22240,
+      "sha256": "df2d718496c4f1e17b8c06dbc35593afa3dde76cca3b9ca6e2d9d17c5b5a9305"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/image52.jpeg": {
+      "local": "/uploads/original/0cf0cc25d7e4-image52.webp",
+      "bytes": 59342,
+      "sha256": "ba205dac6d726a71ee503011f1d61d665c314b8629a0e0242b812f478b776d04"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/image53.jpeg": {
+      "local": "/uploads/original/623e79cfc4e2-image53.webp",
+      "bytes": 164746,
+      "sha256": "30a74c9d3f7e7f42e239481622745635f35dcc1244c00960099c740412ae63a9"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2024/09/image54.jpeg": {
+      "local": "/uploads/original/676e2cf7eb3d-image54.webp",
+      "bytes": 46356,
+      "sha256": "30b3d2946c8c92d8e369a684d675feb8a608d99e9028d8deda608f4d9bbd9bae"
+    },
+    "https://pratibhafoundation.org/wp-content/uploads/2025/01/pratibha.png": {
+      "local": "/uploads/original/cea1af485793-pratibha.webp",
+      "bytes": 28686,
+      "sha256": "54b2dff251518020ccb0203648b8295ef10ac8b1688f0d3b093626bd2e4f6beb"
+    }
+  }
+}

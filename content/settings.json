@@ -4,7 +4,7 @@
   "phone": "+91 94262 33488",
   "address": "B/12, MBC and Das Patel Residency, Near Saint Joseph School, Old Chhani Road, Vadodara – 390002, Gujarat, India.",
   "hours": "Monday–Saturday, 8 am–10 pm",
-  "logo": "https://pratibhafoundation.org/wp-content/uploads/2024/06/logo.png",
+  "logo": "/uploads/original/3a1bc379affa-logo.webp",
   "donation_url": "https://rzp.io/l/t3OSu3Qa8",
   "volunteer_form": "",
   "internship_form": "",
@@ -13,31 +13,31 @@
   "supporters": [
     {
       "name": "SBI",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/6.png"
+      "image": "/uploads/original/99b6ce39a6ae-6.webp"
     },
     {
       "name": "Sahiyar",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/1.png"
+      "image": "/uploads/original/6e5c23c9f877-1.webp"
     },
     {
       "name": "Trent Limited",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/7.png"
+      "image": "/uploads/original/d83c4af1d3f4-7.webp"
     },
     {
       "name": "Prakash Chemicals International",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/2.png"
+      "image": "/uploads/original/abc24abbb06b-2.webp"
     },
     {
       "name": "Inorbit",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/4-1.png"
+      "image": "/uploads/original/bf04b34996b2-4-1.webp"
     },
     {
       "name": "Centre Square",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/5.png"
+      "image": "/uploads/original/aa51b5f174cf-5.webp"
     },
     {
       "name": "Original supporter logo",
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/3-1.png"
+      "image": "/uploads/original/7be59abb4db8-3-1.webp"
     }
   ],
   "impact": [
