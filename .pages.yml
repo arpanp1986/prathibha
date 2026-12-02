@@ -1,8 +1,16 @@
 {
-  "media": {
-    "input": "uploads",
-    "output": "/uploads"
-  },
+  "media": [
+    {
+      "input": "uploads",
+      "output": "/uploads",
+      "name": "images",
+      "label": "Website images",
+      "categories": [
+        "image"
+      ],
+      "rename": "safe"
+    }
+  ],
   "content": [
     {
       "name": "settings",
@@ -275,8 +283,23 @@
         },
         {
           "name": "image",
-          "label": "Image",
-          "type": "image"
+          "label": "Programme photograph — upload or select a replacement",
+          "type": "image",
+          "description": "Use the image field’s selection/upload control (not the linked preview). To replace the current selection, clear it if required, select or upload a new photo and save. The existing image file is not deleted.",
+          "options": {
+            "media": "images",
+            "path": "uploads",
+            "multiple": false,
+            "rename": "safe",
+            "extensions": [
+              "jpg",
+              "jpeg",
+              "png",
+              "webp",
+              "gif",
+              "avif"
+            ]
+          }
         },
         {
           "name": "image_alt",
@@ -382,8 +405,23 @@
         },
         {
           "name": "image",
-          "label": "Image",
-          "type": "image"
+          "label": "Programme photograph — upload or select a replacement",
+          "type": "image",
+          "description": "Use the image field’s selection/upload control (not the linked preview). To replace the current selection, clear it if required, select or upload a new photo and save. The existing image file is not deleted.",
+          "options": {
+            "media": "images",
+            "path": "uploads",
+            "multiple": false,
+            "rename": "safe",
+            "extensions": [
+              "jpg",
+              "jpeg",
+              "png",
+              "webp",
+              "gif",
+              "avif"
+            ]
+          }
         },
         {
           "name": "image_alt",
@@ -489,8 +527,23 @@
         },
         {
           "name": "image",
-          "label": "Image",
-          "type": "image"
+          "label": "Programme photograph — upload or select a replacement",
+          "type": "image",
+          "description": "Use the image field’s selection/upload control (not the linked preview). To replace the current selection, clear it if required, select or upload a new photo and save. The existing image file is not deleted.",
+          "options": {
+            "media": "images",
+            "path": "uploads",
+            "multiple": false,
+            "rename": "safe",
+            "extensions": [
+              "jpg",
+              "jpeg",
+              "png",
+              "webp",
+              "gif",
+              "avif"
+            ]
+          }
         },
         {
           "name": "image_alt",

@@ -86,3 +86,6 @@ One workflow selects full or fast validation using the diff from the last succes
 
 ## Gallery bulk uploads — 2026-12-02
 Gallery albums now use a native Pages CMS multi-image field (`options.multiple: true`, `unique: true`). The migration retains every existing image in its original album and order. Default alt text is derived from the album title (or optional description prefix); existing generated descriptions are preserved and optional per-image descriptions override the default. Open Gallery, expand an album, choose or upload multiple files in Album photographs, then save. Empty albums are supported. Media filenames are URL-safe. No changes to gallery appearance or DNS. Actual multi-file selection/upload in the authenticated CMS requires owner-side testing.
+
+## Programme photograph uploads
+The three programme image fields explicitly select the named Website images library, accept single-image uploads and preserve the existing string path format. The preview link is not an upload button. Use Pages CMS's separate selection/upload control; the hosted interface itself is not under repository control. Media paths remain /uploads; no existing image or page content is changed. The editor-side upload flow remains to be verified in an authenticated session.

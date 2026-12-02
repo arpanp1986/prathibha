@@ -43,7 +43,13 @@ assert 'assets/themes.css?' in page and 'class="theme-preview"' not in page
 assert f'data-theme="{settings.get("theme","editorial")}"' in page
 assert (D/'uploads/slider-test-education.svg').is_file()
 config=json.loads((R/'.pages.yml').read_text())
-assert config['media']['input']=='uploads' and config['media']['output']=='/uploads'
+library=next(x for x in config['media'] if x['name']=='images')
+assert library['input']=='uploads' and library['output']=='/uploads'
+for slug in ('sky','swwa','coat'):
+    programme=next(x for x in config['content'] if x['name']==slug)
+    photo=next(f for f in programme['fields'] if f['name']=='image')
+    assert photo['type']=='image' and photo['options']['media']=='images'
+    assert photo['options']['multiple'] is False and photo['options']['path']=='uploads'
 for item in config['content']:
     data=json.loads((R/item['path']).read_text())
     # Pages CMS may omit optional fields when their value is blank.
