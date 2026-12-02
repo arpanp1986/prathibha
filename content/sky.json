@@ -28,28 +28,28 @@
     {
       "heading": "Our learning models",
       "body": "Four complementary models support students and teachers.",
-      "layout": "cards",
+      "layout": "activities",
       "items": [
         {
           "heading": "LEAF · Learning-based Education Activities with Fun",
-          "body": "Play and purposeful activities encourage participation and improve engagement."
+          "body": "Interactive, play-based activities help children enjoy learning, participate actively and build a positive connection with school. The aim is to improve retention and academic performance."
         },
         {
           "heading": "STEM · Science, Technology, Engineering and Mathematics",
-          "body": "Practical learning connects concepts to real life and develops problem-solving skills."
+          "body": "Hands-on science, technology, engineering and mathematics connect classroom concepts with practical applications and encourage curiosity, innovation and problem-solving."
         },
         {
           "heading": "CTC · Computer Training and Counseling",
-          "body": "Digital literacy and counselling support academic and emotional development."
+          "body": "Computer training builds digital literacy, while counselling provides emotional and academic support inside and outside the classroom."
         },
         {
           "heading": "TAPE · Training and Adaptation of Progressive Education",
-          "body": "Teacher development promotes child-centred teaching, classroom management and inclusion."
+          "body": "Teachers develop progressive teaching methods, classroom management skills and knowledge of child rights to create inclusive, student-centred learning environments."
         }
       ]
     },
     {
-      "heading": "Teacher training",
+      "heading": "Teacher training programmes",
       "body": "Sustainable educational improvement depends on skilled, supportive teachers.",
       "layout": "list",
       "items": [

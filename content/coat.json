@@ -46,37 +46,37 @@
     },
     {
       "heading": "Our activity areas",
-      "body": "Six focus areas bring the approach into practice.",
-      "layout": "cards",
+      "body": "We work across six areas to strengthen communities and protect children’s well-being.",
+      "layout": "activities",
       "items": [
         {
           "heading": "Community participation in governance",
-          "body": "Encourage residents to contribute to decisions affecting local life and children’s welfare."
+          "body": "Encourage residents to take part in local governance and influence decisions affecting their lives, particularly children’s welfare."
         },
         {
           "heading": "Children’s rights and responsibilities",
-          "body": "Build awareness of rights, mutual respect and safe environments."
+          "body": "Help children and families understand their rights and responsibilities, encouraging mutual respect and a safe environment."
         },
         {
           "heading": "Health and wellness",
-          "body": "Promote nutrition, healthy habits and access to healthcare."
+          "body": "Promote healthy habits, balanced nutrition and access to healthcare for children and adults."
         },
         {
           "heading": "Public safety and hygiene",
-          "body": "Raise awareness of sanitation and safer living conditions."
+          "body": "Encourage sanitation and safer living conditions through public awareness campaigns on hygiene and safety."
         },
         {
           "heading": "Equality and inclusivity",
-          "body": "Address exclusion related to gender, caste and socioeconomic background."
+          "body": "Address discrimination and exclusion, promoting equal opportunities regardless of gender, caste or economic background."
         },
         {
-          "heading": "Disaster management and first aid",
-          "body": "Strengthen emergency preparedness and practical first-aid skills."
+          "heading": "Disaster management and first aid training",
+          "body": "Build practical first-aid skills and develop emergency preparedness plans to reduce risks during disasters."
         }
       ]
     },
     {
-      "heading": "Why COAT matters",
+      "heading": "Why community outreach?",
       "body": "When residents shape solutions themselves, communities are better equipped to protect vulnerable people and address future needs independently.",
       "layout": "text",
       "items": []

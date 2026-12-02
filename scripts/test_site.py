@@ -49,7 +49,7 @@ for item in config['content']:
     assert {f['name'] for f in item['fields']}==set(data),item['path']
 print('PASS: slideshow markup, local test media, themes and CMS field coverage')
 
-for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY matters'],'swwa':['AAA','skills and livelihoods','awareness','Why SWWA matters'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():
+for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY matters'],'swwa':['AAA','skill-based training','awareness','Why SWWA matters'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():
     groups=json.loads((R/f'content/{slug}.json').read_text())['sections']
     actual=' '.join([g['heading']+' '+g['body']+' '+' '.join(i['heading']+' '+i['body'] for i in g['items']) for g in groups]).lower()
     assert all(x.lower() in actual for x in headings),(slug,actual)
@@ -91,3 +91,15 @@ for slug,expected_counts in {'sky':[3,4,2,0],'swwa':[3,3,3,0],'coat':[3,3,6,0]}.
         assert f'href="#programme-section-{i}"' in html and f'id="programme-section-{i}"' in html
     assert 'class="programme-cta"' in html
 print('PASS: structured programme layouts, content counts, in-page navigation and calls to action')
+
+# Content hierarchy: activities and models are one ordered list under a main heading.
+for slug,title,count in [('coat','Our activity areas',6),('sky','Our learning models',4),('swwa','Three core activities',3)]:
+    data=json.loads((R/f'content/{slug}.json').read_text())
+    group=next(g for g in data['sections'] if g['heading']==title)
+    assert group['layout']=='activities' and len(group['items'])==count
+    assert all('activity areas —' not in x['heading'].lower() for x in group['items'])
+    html=(D/slug/'index.html').read_text()
+    assert html.count('<h2>'+title+'</h2>')==1
+    assert '<ol class="programme-items activities">' in html
+    assert 'class="programme-index"' not in html
+print('PASS: source-led programme hierarchy')

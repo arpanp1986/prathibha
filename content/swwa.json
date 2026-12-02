@@ -26,7 +26,7 @@
       ]
     },
     {
-      "heading": "How SWWA works",
+      "heading": "Our model",
       "body": "A structured model helps women move from individual needs to collective action.",
       "layout": "steps",
       "items": [
@@ -45,21 +45,21 @@
       ]
     },
     {
-      "heading": "Our core activities",
-      "body": "",
-      "layout": "cards",
+      "heading": "Three core activities",
+      "body": "The groups work together through three complementary activities.",
+      "layout": "activities",
       "items": [
         {
-          "heading": "Skills and livelihoods",
+          "heading": "Skill-based training",
           "body": "Hands-on training helps women develop useful skills and opportunities to contribute to household income."
         },
         {
-          "heading": "Health partnerships (AAA)",
-          "body": "Collaborate with Anganwadi workers, ASHA workers and Auxiliary Nurse Midwives (ANMs) on child health and nutrition."
+          "heading": "Collaborative activities with AAA",
+          "body": "Bring Anganwadi workers, ASHA workers and Auxiliary Nurse Midwives (ANMs) together on a common platform to address children’s health, nutrition and welfare."
         },
         {
-          "heading": "Maternal and child health awareness",
-          "body": "Sessions cover prenatal and postnatal care, nutrition and healthy practices."
+          "heading": "Awareness activities",
+          "body": "Regular sessions on maternal and child health cover care before and after childbirth, proper nutrition and healthy practices."
         }
       ]
     },

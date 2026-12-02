@@ -52,6 +52,14 @@ try:
                         expect(page.locator('.programme-group')).to_have_count(4)
                         expect(page.locator('.programme-item')).to_have_count(sum(len(g['items']) for g in data['sections']))
                         expect(page.locator('.programme-nav a')).to_have_count(4)
+                        activity=page.locator('.programme-group').filter(has=page.locator('ol.programme-items.activities'))
+                        expect(activity).to_have_count(1)
+                        expect(activity.locator('h2')).to_have_count(1)
+                        expect(activity.locator('ol > li > h3')).to_have_count({'coat':6,'sky':4,'swwa':3}[path])
+                        assert activity.locator('ol').evaluate("(el)=>getComputedStyle(el).listStyleType")=='decimal'
+                        assert activity.locator('li').first.evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='0px'
+                        assert page.locator('.programme-nav').evaluate("(el)=>getComputedStyle(el).position")=='static'
+
                         for g in page.locator('.programme-group').all():
                             bounds=g.bounding_box()
                             assert bounds and bounds['x']>=20 and bounds['x']+bounds['width']<=w-19,(path,w,bounds)

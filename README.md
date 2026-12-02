@@ -72,3 +72,6 @@ At the owner's request, clear all seven team portrait fields and display compact
 
 ## Programme editorial revision — 2026-12-02
 SKY, SWWA and COAT use a shared content-led template with an overview, in-page navigation, grouped objectives, activity cards and numbered process steps. Content was rewritten against the original programme pages; no programme-specific impact totals or new claims of achieved outcomes were added. All programme groups, nested items, presentation type and images remain editable in Pages CMS. Browser checks cover programme layout, anchors and calls to action. No DNS changes.
+
+## Source-led programme hierarchy — 2026-12-02
+Owner prefers original programme information hierarchy to a card-heavy layout. Use one section heading per topic, with all related activities or learning models beneath it in a numbered list; use bold subordinate titles, normal reading-width paragraphs and compact top anchor links instead of a sticky sidebar. COAT retains six activity areas; SKY four learning models; SWWA three core activities. All remain editable as nested CMS items. No DNS changes.

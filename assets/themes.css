@@ -262,3 +262,27 @@ body[data-theme] .programme-more h2{font-size:1.8rem}
 .programme-related strong{font-size:1.05rem;color:var(--ink)}.programme-related span:last-child{font-size:.88rem;color:var(--green);font-weight:650}.programme-related:hover strong{text-decoration:underline}
 @media(max-width:900px){body[data-theme] .programme-layout{grid-template-columns:175px minmax(0,1fr);gap:24px}.programme-overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px}.programme-items.cards .programme-item{padding:15px}}
 @media(max-width:720px){.programme-overview-grid,body[data-theme] .programme-layout{grid-template-columns:1fr;gap:20px}.programme-photo{max-width:320px}.programme-photo img{max-height:150px}.programme-nav{position:static}.programme-nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.programme-nav li+li{border:0}.programme-nav a{padding:9px 0}.programme-group{scroll-margin-top:95px;padding-bottom:24px;margin-bottom:24px}.programme-cta-inner{align-items:flex-start;flex-direction:column}.programme-items.cards{grid-template-columns:1fr}.programme-related-grid{grid-template-columns:1fr}}
+
+/* Source-led programme reading layout. A single main heading per group;
+   subordinate activities remain inside one semantic list. */
+body[data-theme] .programme-layout{display:block;max-width:1020px;padding-block:24px 48px}
+.programme-nav{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;padding:12px 0 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin-bottom:32px}
+.programme-nav strong{margin:0;white-space:nowrap}
+.programme-nav ul{display:flex;flex-wrap:wrap;gap:4px 20px}
+.programme-nav li+li{border:0}
+.programme-nav a{padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.programme-main{max-width:82ch}
+.programme-group{padding-bottom:26px;margin-bottom:28px}
+.programme-group-heading{margin-bottom:12px}
+body[data-theme] .programme-group h2{font-size:clamp(1.45rem,2.15vw,1.9rem);font-weight:700;letter-spacing:0}
+.programme-intro{margin-bottom:15px}
+.programme-items.list,.programme-items.steps,.programme-items.activities{display:block;list-style-position:outside;padding-inline-start:1.55rem;counter-reset:none}
+.programme-items.list{list-style-type:disc}
+.programme-items.steps,.programme-items.activities{list-style-type:decimal}
+.programme-items.list .programme-item,.programme-items.steps .programme-item,.programme-items.activities .programme-item{display:list-item;position:static;min-height:0;padding:0 0 0 .2rem;margin:0 0 15px;border:0;border-radius:0;background:transparent;box-shadow:none;counter-increment:none}
+.programme-items .programme-item:last-child{margin-bottom:0}
+.programme-items .programme-item::marker{color:var(--accent);font-weight:700}
+.programme-items.steps .programme-item::before,.programme-items.steps .programme-item::after{content:none}
+body[data-theme] .programme-item h3{font-size:1.04rem;line-height:1.5;margin:0 0 3px;font-weight:700}
+.programme-item p{line-height:1.7;font-size:1rem}
+@media(max-width:720px){.programme-nav{display:block;margin-bottom:24px}.programme-nav ul{gap:4px 15px;margin-top:5px}.programme-group{padding-bottom:22px;margin-bottom:24px}.programme-items.list,.programme-items.steps,.programme-items.activities{padding-inline-start:1.3rem}}
