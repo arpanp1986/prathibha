@@ -14,9 +14,9 @@
       "registration_deadline": "2026-12-24",
       "status": "Published",
       "feature_home": true,
-      "feature_slider": false,
+      "feature_slider": true,
       "announcement_bar": true,
-      "popup": false
+      "popup": true
     }
   ]
 }
