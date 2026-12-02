@@ -229,8 +229,8 @@ try:
         expect(page.locator('.slide-tile').first).to_be_focused()
         paused=active(page)
         page.get_by_role('button',name='Start automatic slideshow').click()
-        page.mouse.move(2,2)
         page.locator('h1').click()
+        page.mouse.move(2,2)
         page.clock.fast_forward(interval+100)
         assert active(page)!=paused, 'Slideshow did not resume'
         config=json.loads((ROOT/'content/settings.json').read_text())
@@ -262,6 +262,31 @@ try:
         assert not errors,errors
         ctx.close()
         print('PASS: automatic rotation, manual navigation, pause/play, CMS default theme and explicit QA preview, search, album filtering')
+        # Verify the actual runtime date boundary with a generated campaign fixture.
+        import tempfile, shutil, subprocess, sys
+        from datetime import datetime, timezone
+        with tempfile.TemporaryDirectory() as folder:
+            fixture=Path(folder)
+            for name in ('content','assets','scripts'):
+                shutil.copytree(ROOT/name,fixture/name)
+            (fixture/'uploads').mkdir()
+            data=json.loads((fixture/'content/home.json').read_text())
+            data['campaign']={'enabled':True,'heading':'Scheduled fixture','description':'A test event only.','image':['/uploads/slider-test-education.svg'],'button_url':'events','start_date':'2030-01-02','end_date':'2030-01-02'}
+            (fixture/'content/home.json').write_text(json.dumps(data),encoding='utf-8')
+            subprocess.run([sys.executable,str(fixture/'scripts/build.py')],check=True,capture_output=True)
+            markup=(fixture/'dist/index.html').read_text()
+            for moment,count in [(datetime(2030,1,1,18,29,tzinfo=timezone.utc),3),(datetime(2030,1,1,18,30,tzinfo=timezone.utc),4),(datetime(2030,1,2,18,30,tzinfo=timezone.utc),3)]:
+                ctx,page,errors=setup(browser,1440,900,'reduce')
+                page.clock.install(time=moment)
+                page.route(base,lambda route: route.fulfill(status=200,content_type='text/html',body=markup))
+                page.goto(base)
+                expect(page.locator('.slide-tile:visible')).to_have_count(count)
+                if count==4:
+                    page.locator('.slide-tile[data-start]').click()
+                    expect(page.locator('.slide-message.is-active h2')).to_have_text('Scheduled fixture')
+                assert not errors,errors
+                ctx.close()
+        print('PASS: campaign start/end boundaries in IST')
         # No JavaScript: permanent first message and programme links remain available.
         ctx=browser.new_context(viewport={'width':360,'height':800},java_script_enabled=False)
         page=ctx.new_page()
@@ -297,8 +322,7 @@ try:
         first=active(page)
         page.clock.fast_forward(25000)
         assert active(page)==first
-        page.locator('.hybrid-hero').dispatch_event('touchstart',{'changedTouches':[{'clientX':260,'clientY':200}]})
-        page.locator('.hybrid-hero').dispatch_event('touchend',{'changedTouches':[{'clientX':90,'clientY':205}]})
+        page.locator('.hybrid-hero').evaluate("""el=>{for(const [type,x,y] of [['touchstart',260,200],['touchend',90,205]]){const event=new Event(type,{bubbles:true});Object.defineProperty(event,'changedTouches',{value:[{clientX:x,clientY:y}]});el.dispatchEvent(event);}}""")
         assert active(page)!=first
         expect(page.locator('.slide-message.is-active')).to_have_attribute('data-message',active(page))
         assert not errors,errors
