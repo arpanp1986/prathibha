@@ -233,3 +233,18 @@ for p in pages:
     assert 'class="footer-action"' in markup,p
     assert 'Become a volunteer' in markup,p
 print('PASS: global Donate now and volunteer footer actions on all 17 pages')
+
+
+# Every application route retains a working handoff during the migration.
+for slug,key,label in [('volunteer','volunteer_form','Apply to volunteer'),('internship-program','internship_form','Apply for an internship'),('contact','contact_form','Send an enquiry')]:
+    html=(D/slug/'index.html').read_text()
+    assert html.count('class="form-entry"')==1,slug
+    configured=str(settings.get(key) or '').strip()
+    if configured.startswith('https://') and urlsplit(configured).hostname:
+        assert 'data-form-state="configured"' in html and escape(configured,quote=True) in html
+        assert 'legacy-form-link' not in html
+    else:
+        assert 'data-form-state="transition"' in html
+        assert f'href="https://pratibhafoundation.org/{slug}/">{label}</a>' in html
+    assert 'Email the foundation' in html and '<form ' not in html
+print('PASS: safe original / configured form handoff, no public-repository submission')

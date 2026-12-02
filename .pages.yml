@@ -76,18 +76,21 @@
         },
         {
           "name": "volunteer_form",
-          "label": "Volunteer form",
-          "type": "string"
+          "label": "Volunteer application — public form URL",
+          "type": "string",
+          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
         },
         {
           "name": "internship_form",
-          "label": "Internship form",
-          "type": "string"
+          "label": "Internship application — public form URL",
+          "type": "string",
+          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
         },
         {
           "name": "contact_form",
-          "label": "Contact form",
-          "type": "string"
+          "label": "Contact enquiry — public form URL",
+          "type": "string",
+          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
         },
         {
           "name": "privacy_url",

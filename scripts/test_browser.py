@@ -66,6 +66,17 @@ try:
                     expect(page.locator('.footer-action').get_by_role('link',name='Become a volunteer')).to_have_count(1)
 
                     no_overflow(page,(theme,w,path))
+                    if path in ('volunteer','internship-program','contact'):
+                        field={'volunteer':'volunteer_form','internship-program':'internship_form','contact':'contact_form'}[path]
+                        action={'volunteer':'Apply to volunteer','internship-program':'Apply for an internship','contact':'Send an enquiry'}[path]
+                        form=page.locator('.form-entry')
+                        expect(form).to_have_count(1)
+                        expect(form.get_by_role('link',name=action)).to_be_visible()
+                        configured=str(settings.get(field) or '').strip()
+                        target=configured if configured.startswith('https://') and urlsplit(configured).hostname else f'https://pratibhafoundation.org/{path}/'
+                        expect(form.get_by_role('link',name=action)).to_have_attribute('href',target)
+                        expect(form.get_by_role('link',name='Email the foundation')).to_be_visible()
+                        expect(page.locator('main form')).to_have_count(0)
                     if path in ('sky','swwa','coat'):
                         data=json.loads((ROOT/f'content/{path}.json').read_text())
                         selected=data.get('image') or []

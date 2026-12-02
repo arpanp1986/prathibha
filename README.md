@@ -104,3 +104,6 @@ References: Kanopi's 2026 nonprofit design guide (https://kanopi.com/blog/best-n
 
 ## Original-site parity review — 2026-12-02
 Restored the exact global Donate now label and direct original Razorpay destination (CMS-configured `donation_url`, currently https://rzp.io/l/t3OSu3Qa8). The header button remains visible outside the collapsed mobile menu and the footer has donation/volunteer calls to action on every page. Tested link/visibility/touch size across all themes and screen sizes. The payment page was not accessible for independent recipient verification; do not conduct test payments without approval. Content/media selections and DNS unchanged. See `docs/original-site-parity.md` for remaining migration gates.
+
+## Functional migration — form handoff
+All three original forms are reachable from the preview, with email fallback. A foundation-owned Google Forms creation script and activation instructions are in `scripts/create-foundation-forms.gs` and `docs/forms-activation.md`. The original WordPress forms are temporary only; DNS cutover requires activated and verified independent form URLs. No data is submitted to GitHub. Automated tests validate the link destinations and public-page behaviour, not actual external submission. Payment, social and policy verification remain open.

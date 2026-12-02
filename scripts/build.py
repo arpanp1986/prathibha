@@ -83,10 +83,18 @@ def supporter_section(b):
     return section('Meet our supporters','<p class="section-intro">Together with the organisations that support our work, we can reach more communities.</p><ul class="supporter-grid" aria-label="Foundation supporters">'+''.join(items)+'</ul><div class="section-end">'+btn('Partner with us',link('partnerships',b),'secondary')+'</div>','supporter-section')
 def donate(b): return btn('Donate now',url(S.get('donation_url'),b)) or btn('Contact us to donate',link('contact',b))
 def form_cta(kind,b):
-    key={'volunteer':'volunteer_form','internship-program':'internship_form','contact':'contact_form'}[kind]; u=url(S.get(key),b)
-    if u: return btn('Open secure application form' if kind!='contact' else 'Open enquiry form',u)
-    subj={'volunteer':'Volunteer enquiry','internship-program':'Internship enquiry','contact':'General enquiry'}[kind]
-    return '<div class="notice"><strong>Get in touch directly</strong><p>Contact the foundation to request the current application or enquiry process. Do not send sensitive information until the team confirms a secure method.</p></div>'+btn('Email the foundation','mailto:'+e(S['email'])+'?subject='+quote(subj),'solid')
+    key={'volunteer':'volunteer_form','internship-program':'internship_form','contact':'contact_form'}[kind]
+    subject={'volunteer':'Volunteer enquiry','internship-program':'Internship enquiry','contact':'General enquiry'}[kind]
+    label={'volunteer':'Apply to volunteer','internship-program':'Apply for an internship','contact':'Send an enquiry'}[kind]
+    email=btn('Email the foundation','mailto:'+e(S['email'])+'?subject='+quote(subject),'secondary')
+    # Never post applicant data to a static website or the public repository.
+    configured=str(S.get(key) or '').strip()
+    u=url(configured,b) if configured.startswith('https://') else ''
+    if u:
+        return f'<div class="form-entry" data-form-state="configured"><h3>{e(label)}</h3><p>Complete the online form to contact the foundation. It opens on the form provider’s website. Please share only the information needed for your request.</p><div class="actions">{btn(label,u,"solid")}{email}</div></div>'
+    legacy='https://pratibhafoundation.org/'+kind+'/'
+    return f'<div class="form-entry" data-form-state="transition"><h3>{e(label)}</h3><p>During the website transition, the foundation’s original online form remains available. You can also contact the team by email.</p><div class="actions"><a class="btn solid legacy-form-link" href="{legacy}">{e(label)}</a>{email}</div></div>'
+
 def theme_switcher(base):
     choices=''.join(f'<button type="button" data-theme-choice="{k}" aria-pressed="{str(k==THEME).lower()}">{e(label)}</button>' for k,label in THEMES.items())
     return f'<aside class="theme-preview" aria-label="Design preview"><div class="wrap theme-preview-inner"><div><strong>Design preview</strong><small>Compare three different page layouts. Your choice is for this session only.</small></div><div class="theme-choices">{choices}<button type="button" data-theme-reset>Reset</button></div></div></aside>'

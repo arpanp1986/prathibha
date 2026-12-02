@@ -49,3 +49,10 @@ body[data-theme] .footer-action .secondary:hover{background:#ffffff18}
  .footer-action-inner{flex-direction:column;align-items:flex-start;gap:14px}
  .footer-action{padding-bottom:24px;margin-bottom:25px}
 }
+
+/* Private external form handoff: clear actions without a fake local submission form. */
+.form-entry{max-width:780px;padding:clamp(20px,3vw,30px);background:var(--cream);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;margin-top:22px}
+.form-entry h3{font-size:1.3rem;line-height:1.4;margin-bottom:10px}
+.form-entry p{max-width:68ch;margin-bottom:18px}
+.form-entry .legacy-form-link[hidden]{display:none!important}
+@media(max-width:720px){.form-entry .actions{gap:10px}.form-entry .actions .btn{flex:1 1 auto}}

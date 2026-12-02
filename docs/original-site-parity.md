@@ -10,9 +10,9 @@ Reviewed 2026-12-02 against publicly accessible original pages and current repos
 | Impact and supporters | Present | Existing four counts and seven logos in settings; owner to verify figures and logo labels. |
 | Gallery | Present | Original 15 albums / 82 photos migrated; gallery bulk upload supported. |
 | Team photographs | Intentional difference | Removed at owner's request. Optional CMS images remain supported. |
-| Volunteer application | OPEN | Original https://pratibhafoundation.org/volunteer/ includes name, address, number, qualifications, organisation, availability and skills. New site has email fallback pending secure form. |
-| Internship application | OPEN | Original https://pratibhafoundation.org/internship-program/ includes name, address, number, qualification, university, duration and start date. Secure submission replacement required. |
-| Contact form | OPEN | Original https://pratibhafoundation.org/contact/ includes name, email, number and submission fields; new email fallback until secure form configured. |
+| Volunteer application | OPEN | Original https://pratibhafoundation.org/volunteer/ includes name, address, number, qualifications, organisation, availability and skills. Preview links to original form, with email fallback. Foundation-owned draft setup ready; activate and test before cutover. |
+| Internship application | OPEN | Original https://pratibhafoundation.org/internship-program/ includes name, address, number, qualification, university, duration and start date. Preview links to original form; independent submission replacement still requires activation and testing. |
+| Contact form | OPEN | Original https://pratibhafoundation.org/contact/ includes name, email, number and submission fields; preview links to original form and email until independent form configured. |
 | Donation checkout | OPEN | Exact original URL retained, but recipient, live checkout and receipts not independently verified. No payment attempted. |
 | Social media | OPEN | Original references social media; exact accounts and destination URLs require confirmation. CMS supports links. |
 | Historic painting event | Intentional difference | Original homepage promotes 25 December 2025 competition; new site records it as past, no active registration. Confirm archive and whether new event is planned. |
@@ -22,3 +22,6 @@ Reviewed 2026-12-02 against publicly accessible original pages and current repos
 | Domain cutover | BLOCKED | Keep original site and DNS unchanged until functional parity gates and owner approval. |
 
 Do not claim full parity while any OPEN or REVIEW item remains. Do not submit personal data to the repository or publish credentials. The approved Editorial theme and CMS are preserved.
+
+## Form migration implementation
+See [form activation guide](forms-activation.md). Original forms are temporarily linked from the preview; all three final public responder URLs are configurable through Pages CMS. Setup script creates unpublished Google Forms drafts under the foundation owner account. No applicant data, credentials or response links are committed. A same-domain guard prevents the original-form link from looping if accidentally served after cutover. All form, payment, policy, social and consent gates remain open pending owner verification.
