@@ -7,7 +7,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from urllib.parse import urlsplit
-import json
+import json, os
 from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]; DIST=ROOT/'dist'; OUT=ROOT/'test-results'
@@ -18,7 +18,14 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(DI
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 pages=json.loads((DIST/'search-index.json').read_text())
-themes=('roots','hope','editorial')
+profile=os.environ.get('TEST_PROFILE','full')
+assert profile in ('full','fast')
+settings=json.loads((ROOT/'content/settings.json').read_text())
+themes=('roots','hope','editorial') if profile=='full' else (settings.get('theme','editorial'),)
+viewports=[(360,800),(768,1024),(1440,1000)] if profile=='full' else [(360,800),(1440,1000)]
+print(f'TEST_PROFILE={profile}; {len(themes)*len(viewports)*len(pages)} page-layout combinations',flush=True)
+def screenshot(page,name):
+    if profile=='full': page.screenshot(path=str(OUT/name),full_page=True,animations='disabled')
 def intercept(route):
     if urlsplit(route.request.url).hostname=='127.0.0.1': route.continue_()
     else: route.abort()
@@ -38,7 +45,7 @@ try:
         browser=p.chromium.launch()
         # Test every generated page at three viewport widths under every theme.
         for theme in themes:
-            for w,h in [(360,800),(768,1024),(1440,1000)]:
+            for w,h in viewports:
                 ctx,page,errors=setup(browser,w,h,'reduce')
                 for entry in pages:
                     path=entry['path']
@@ -75,7 +82,7 @@ try:
                         if theme=='editorial':
                             page.locator('.programme-nav a').nth(2).click()
                             assert page.url.endswith('#programme-section-3')
-                            page.screenshot(path=str(OUT/f'{path}-{w}.png'),full_page=True,animations='disabled')
+                            screenshot(page,f'{path}-{w}.png')
                     if path=='team':
                         members=json.loads((ROOT/'content/team.json').read_text())['members']
                         expect(page.locator('.team-member')).to_have_count(len(members))
@@ -83,7 +90,7 @@ try:
                         assert page.locator('.team-member h3').all_text_contents()==[m['name'] for m in members]
                         for card,member in zip(page.locator('.team-member').all(),members):
                             expect(card.locator('.team-photo')).to_have_count(1 if member.get('image') else 0)
-                        if theme=='editorial': page.screenshot(path=str(OUT/f'team-{w}.png'),full_page=True,animations='disabled')
+                        if theme=='editorial': screenshot(page,f'team-{w}.png')
                     if path=='admin':
                         expect(page.get_by_role('link',name='Sign in to Pages CMS')).to_have_attribute('href','https://app.pagescms.org/')
                     if path:
@@ -104,7 +111,7 @@ try:
                             assert abs(first['x']-box['x'])<=1 and abs(para['x']-box['x'])<=1 and abs(cta['x']-box['x'])<=1,(theme,w,first,para,cta,box)
                             assert para['width']<=min(w-40,900),(theme,w,para)
                             assert page.locator('.page-head').bounding_box()['height']<=300,(theme,w)
-                            page.screenshot(path=str(OUT/f'about-{theme}-{w}.png'),full_page=True,animations='disabled')
+                            screenshot(page,f'about-{theme}-{w}.png')
                     if not path:
                         hero=page.locator('.hero h1')
                         spacing=hero.evaluate('(el)=>parseFloat(getComputedStyle(el).letterSpacing)||0')
@@ -134,18 +141,20 @@ try:
                         assert page.locator('.supporter-name').all_text_contents()==[x['name'] for x in config['supporters']]
                         expect(page.locator('.hero-slide.is-active img')).to_be_visible()
                         assert page.locator('.hero-slide.is-active img').evaluate('(i)=>i.complete&&i.naturalWidth>0')
-                        page.screenshot(path=str(OUT/f'{theme}-{w}.png'),full_page=True,animations='disabled')
+                        screenshot(page,f'{theme}-{w}.png')
                 assert not errors,(theme,w,errors)
                 ctx.close()
-            print('PASS: '+theme+' at 360, 768 and 1440 pixels, all '+str(len(pages))+' pages')
+            print('PASS: '+theme+' at '+', '.join(str(w) for w,h in viewports)+' pixels, all '+str(len(pages))+' pages',flush=True)
         # Slideshow behavior with guaranteed local media. 
         ctx,page,errors=setup(browser,1440,900)
+        page.clock.install()
         page.goto(base,wait_until='load')
         page.mouse.move(2,2)
         expect(page.locator('.slider-controls')).to_be_visible()
         first=active(page)
         interval=int(page.locator('.hero-slider').get_attribute('data-interval'))
-        page.wait_for_function('(old)=>document.querySelector(".hero-slide.is-active")?.dataset.slide!==old',arg=first,timeout=interval+4000)
+        page.clock.fast_forward(interval+100)
+        assert active(page)!=first, 'Automatic slideshow did not advance'
         second=active(page)
         page.get_by_role('button',name='Next image').click()
         assert active(page)!=second
@@ -155,16 +164,18 @@ try:
         page.mouse.move(2,2)
         page.locator('h1').click()
         paused=active(page)
-        page.wait_for_timeout(interval+500)
+        page.clock.fast_forward(interval+500)
         assert active(page)==paused
         expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
         page.get_by_role('button',name='Start automatic slideshow').click()
         page.mouse.move(2,2)
         page.locator('h1').click()
-        page.wait_for_function('(old)=>document.querySelector(".hero-slide.is-active")?.dataset.slide!==old',arg=paused,timeout=interval+4000)
+        page.clock.fast_forward(interval+100)
+        assert active(page)!=paused, 'Slideshow did not resume'
         config=json.loads((ROOT/'content/settings.json').read_text())
         if config['impact']:
             page.locator('.impact-grid').scroll_into_view_if_needed()
+            page.clock.run_for(1200)
             expect(page.locator('.impact-value').first).to_have_text(str(config['impact'][0]['value']),timeout=4000)
         # Explicit QA preview remains possible, but bare URLs always use CMS default.
         default_theme=json.loads((ROOT/'content/settings.json').read_text()).get('theme','editorial')
@@ -211,5 +222,13 @@ try:
         ctx.close()
         print('PASS: mobile navigation and reduced-motion slideshow behavior')
         browser.close()
+except Exception:
+    # Collect a failure screenshot even on fast runs when the current page is still open.
+    try:
+        if 'page' in locals() and not page.is_closed():
+            page.screenshot(path=str(OUT/'failure.png'),full_page=True,timeout=3000)
+    except Exception:
+        pass
+    raise
 finally:
     server.shutdown()
