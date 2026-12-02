@@ -46,7 +46,10 @@ config=json.loads((R/'.pages.yml').read_text())
 assert config['media']['input']=='uploads' and config['media']['output']=='/uploads'
 for item in config['content']:
     data=json.loads((R/item['path']).read_text())
-    assert {f['name'] for f in item['fields']}==set(data),item['path']
+    # Pages CMS may omit optional fields when their value is blank.
+    allowed={f['name'] for f in item['fields']}
+    required={f['name'] for f in item['fields'] if f.get('required') is True}
+    assert required<=set(data)<=allowed,(item['path'],required-set(data),set(data)-allowed)
 print('PASS: slideshow markup, local test media, themes and CMS field coverage')
 
 for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY matters'],'swwa':['AAA','skill-based training','awareness','Why SWWA matters'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():

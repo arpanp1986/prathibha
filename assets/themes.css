@@ -286,3 +286,38 @@ body[data-theme] .programme-group h2{font-size:clamp(1.45rem,2.15vw,1.9rem);font
 body[data-theme] .programme-item h3{font-size:1.04rem;line-height:1.5;margin:0 0 3px;font-weight:700}
 .programme-item p{line-height:1.7;font-size:1rem}
 @media(max-width:720px){.programme-nav{display:block;margin-bottom:24px}.programme-nav ul{gap:4px 15px;margin-top:5px}.programme-group{padding-bottom:22px;margin-bottom:24px}.programme-items.list,.programme-items.steps,.programme-items.activities{padding-inline-start:1.3rem}}
+
+/* Editorial programme panels: enrich the section, not each individual subtopic.
+   Preserve native list semantics and the approved source-led content hierarchy. */
+body[data-theme] .programme-layout{max-width:1120px;padding-block:28px 48px}
+body[data-theme] .programme-main{max-width:none;display:grid;gap:22px}
+body[data-theme] .programme-nav{padding:0 0 20px;margin-bottom:24px;border-bottom:1px solid var(--line);align-items:center;gap:12px 20px}
+body[data-theme] .programme-nav ul{gap:8px;align-items:center}
+body[data-theme] .programme-nav a{display:block;padding:9px 15px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none;line-height:1.45}
+body[data-theme] .programme-nav a:hover,body[data-theme] .programme-nav a:focus-visible{background:var(--soft);border-color:var(--green);text-decoration:underline;text-underline-offset:3px}
+body[data-theme] .programme-group,body[data-theme] .programme-group:last-child{position:relative;margin:0;padding:clamp(20px,3vw,34px);background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:8px;box-shadow:0 3px 12px #172d4506;scroll-margin-top:115px}
+body[data-theme] .programme-group[data-presentation="list"]{background:var(--cream)}
+body[data-theme] .programme-group[data-presentation="steps"]{background:#eef3f7;border-color:#d7e2eb;border-left-color:#52758e}
+body[data-theme] .programme-group[data-presentation="activities"]{background:#fff;border-left-color:var(--green)}
+body[data-theme] .programme-group[data-presentation="text"]{background:var(--cream);border-left-color:var(--accent)}
+body[data-theme] .programme-group:target{outline:2px solid var(--accent);outline-offset:4px}
+body[data-theme] .programme-group-heading{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+body[data-theme] .programme-group h2{font-size:clamp(1.45rem,2.2vw,1.9rem);line-height:1.3;color:var(--ink)}
+body[data-theme] .programme-intro{max-width:78ch;margin-bottom:20px}
+body[data-theme] .programme-group[data-presentation="text"] .programme-intro{margin-bottom:0}
+body[data-theme] .programme-items.list,body[data-theme] .programme-items.steps,body[data-theme] .programme-items.activities{max-width:82ch;padding-inline-start:1.5rem}
+body[data-theme] .programme-items .programme-item{padding-inline-start:.35rem;margin-bottom:17px}
+body[data-theme] .programme-items.activities .programme-item{padding-bottom:16px;border-bottom:1px solid var(--line)}
+body[data-theme] .programme-items .programme-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+body[data-theme] .programme-items.steps .programme-item::marker,body[data-theme] .programme-items.activities .programme-item::marker{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+body[data-theme] .programme-item h3{font-size:1.06rem;line-height:1.5;margin-bottom:5px}
+body[data-theme] .programme-item p{color:var(--muted);line-height:1.7}
+@media(max-width:720px){
+ body[data-theme] .programme-layout{padding-block:20px 36px}
+ body[data-theme] .programme-main{gap:16px}
+ body[data-theme] .programme-nav{margin-bottom:18px;padding-bottom:16px}
+ body[data-theme] .programme-nav ul{margin-top:9px;gap:6px}
+ body[data-theme] .programme-nav a{padding:8px 11px;font-size:.82rem}
+ body[data-theme] .programme-group,body[data-theme] .programme-group:last-child{padding:20px 17px;border-radius:6px;scroll-margin-top:100px}
+ body[data-theme] .programme-items.list,body[data-theme] .programme-items.steps,body[data-theme] .programme-items.activities{padding-inline-start:1.2rem}
+}

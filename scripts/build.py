@@ -50,7 +50,7 @@ def programme_page(p,b):
         items=''.join(f'<li class="programme-item"><h3>{e(x["heading"])}</h3><p>{e(x["body"])}</p></li>' for x in g.get('items',[]))
         items=f'<{tag} class="programme-items {layout}">{items}</{tag}>' if items else ''
         intro=f'<p class="programme-intro">{e(g["body"])}</p>' if g.get('body') else ''
-        blocks.append(f'<section class="programme-group" id="programme-section-{i}"><div class="programme-group-heading"><h2>{e(g["heading"])}</h2></div>{intro}{items}</section>')
+        blocks.append(f'<section class="programme-group" data-presentation="{layout}" id="programme-section-{i}"><div class="programme-group-heading"><h2>{e(g["heading"])}</h2></div>{intro}{items}</section>')
     related=''.join(f'<a href="{link(x["code"].lower(),b)}" class="programme-related"><span class="tag">{e(x["code"])} · {e(x["category"])}</span><strong>{e(x["title"])}</strong><span>Explore programme →</span></a>' for x in PROGRAMS if x["code"]!=p["code"])
     return header(p['title'],p['summary'],p['code']+' · '+p['category'])+overview+f'<div class="wrap programme-layout"><nav class="programme-nav" aria-label="On this page"><strong>On this page</strong><ul>{nav}</ul></nav><div class="programme-main">{"".join(blocks)}</div></div><section class="programme-cta"><div class="wrap programme-cta-inner"><div><h2>Support {e(p["code"])}</h2><p>Help us continue this work through your time or contribution.</p></div><div class="actions">{btn("Donate",link("donate",b),"primary")}{btn("Volunteer",link("volunteer",b),"secondary")}</div></div></section>'+section('Explore our other programmes','<div class="programme-related-grid">'+related+'</div>','programme-more')
 

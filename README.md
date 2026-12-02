@@ -75,3 +75,8 @@ SKY, SWWA and COAT use a shared content-led template with an overview, in-page n
 
 ## Source-led programme hierarchy — 2026-12-02
 Owner prefers original programme information hierarchy to a card-heavy layout. Use one section heading per topic, with all related activities or learning models beneath it in a numbered list; use bold subordinate titles, normal reading-width paragraphs and compact top anchor links instead of a sticky sidebar. COAT retains six activity areas; SKY four learning models; SWWA three core activities. All remain editable as nested CMS items. No DNS changes.
+
+## Programme section visual polish — 2026-12-02
+Keep the approved information hierarchy unchanged. Give each major section one lightly tinted editorial panel with restrained borders, internal padding and spacing; use a white panel with fine separators for grouped activities and learning models. Navigation links become compact outlined tiles. Native ordered lists and anchors remain intact; no independent oversized activity cards. Regression tests verify panel styling and hierarchy across responsive viewports. No content, CMS schema or DNS changes.
+
+A live Pages CMS edit confirmed that blank optional fields may be omitted from saved JSON. The structural validation now permits omitted optional fields while rejecting unknown keys and missing explicitly required fields. Existing CMS edits are preserved.

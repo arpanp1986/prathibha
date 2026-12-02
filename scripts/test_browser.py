@@ -60,6 +60,13 @@ try:
                         assert activity.locator('li').first.evaluate("(el)=>getComputedStyle(el).borderTopWidth")=='0px'
                         assert page.locator('.programme-nav').evaluate("(el)=>getComputedStyle(el).position")=='static'
 
+                        # Each major section has its own visual panel; activities stay grouped.
+                        panels=page.locator('.programme-group')
+                        assert panels.nth(0).evaluate("(el)=>getComputedStyle(el).backgroundColor")!=activity.evaluate("(el)=>getComputedStyle(el).backgroundColor")
+                        assert activity.evaluate("(el)=>parseFloat(getComputedStyle(el).paddingLeft)")>=17
+                        assert activity.evaluate("(el)=>getComputedStyle(el).borderLeftWidth")=='4px'
+                        assert activity.locator('li').first.evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgba(0, 0, 0, 0)'
+                        assert page.locator('.programme-nav a').first.evaluate("(el)=>parseFloat(getComputedStyle(el).paddingLeft)")>=11
                         for g in page.locator('.programme-group').all():
                             bounds=g.bounding_box()
                             assert bounds and bounds['x']>=20 and bounds['x']+bounds['width']<=w-19,(path,w,bounds)
