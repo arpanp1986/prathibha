@@ -89,3 +89,6 @@ Gallery albums now use a native Pages CMS multi-image field (`options.multiple: 
 
 ## Programme photograph uploads
 The three programme image fields explicitly select the named Website images library, accept single-image uploads and preserve the existing string path format. The preview link is not an upload button. Use Pages CMS's separate selection/upload control; the hosted interface itself is not under repository control. Media paths remain /uploads; no existing image or page content is changed. The editor-side upload flow remains to be verified in an authenticated session.
+
+## Programme finishing pass — 2026-12-02
+Consolidated the three historical programme CSS layers into one. Removed the legacy step timeline connector (its more specific `:not(:last-child)::after` selector had survived the previous reset), retained native list numbering and made the outer panel accent, border, radius and padding consistent. Editorial panels use warm ivory, soft blue-grey and white; alternative themes use matching muted accents. Target links receive a restrained highlight. Browser regressions verify that no item pseudo-element creates a line and all panels use the same border and padding. No copy, CMS or DNS changes.

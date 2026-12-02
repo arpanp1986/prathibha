@@ -74,6 +74,13 @@ try:
                         assert activity.evaluate("(el)=>getComputedStyle(el).borderLeftWidth")=='4px'
                         assert activity.locator('li').first.evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgba(0, 0, 0, 0)'
                         assert page.locator('.programme-nav a').first.evaluate("(el)=>parseFloat(getComputedStyle(el).paddingLeft)")>=11
+                        # No ghost timeline connectors: the old :not(:last-child)::after
+                        # had higher specificity and was positioned against the panel.
+                        for item in page.locator('.programme-item').all():
+                            for pseudo in ('::before','::after'):
+                                assert item.evaluate('(el,pseudo)=>getComputedStyle(el,pseudo).content',pseudo) in ('none','normal'),(path,theme,w,pseudo)
+                        styles=panels.evaluate_all("(els)=>els.map(el=>{const s=getComputedStyle(el);return [s.borderLeftWidth,s.borderLeftColor,s.paddingLeft,s.borderRadius]})")
+                        assert len({tuple(s) for s in styles})==1,(path,theme,w,styles)
                         for g in page.locator('.programme-group').all():
                             bounds=g.bounding_box()
                             assert bounds and bounds['x']>=20 and bounds['x']+bounds['width']<=w-19,(path,w,bounds)
