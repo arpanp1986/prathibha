@@ -56,3 +56,6 @@ Run locally after building:
 
 ## Layout revision V4
 Community Roots is now a photo-first layout with wide carousel and alternating programme features; Bright Futures is a participation hub with separate action panel and featured programme; Editorial remains a compact institutional split layout. All headings use nonnegative tracking and readable word spacing. Browser checks distinguish geometry of the three variants. The CMS fields and URL identifiers remain unchanged.
+
+## Approved visual direction — 2026-12-02
+The project owner selected Option C (Editorial): institutional, professional and content-led rather than photography-led. Set the CMS default theme to editorial. The visitor-facing theme comparison toolbar is removed; explicit `?theme=roots`, `?theme=hope` and `?theme=editorial` URLs remain available for individual QA pages. Ordinary URLs always respect the published CMS default, even when an older preview preference exists in session storage. Other layouts are retained for future CMS use. No production domain or DNS changes. The slideshow, typography and margins remain intact.

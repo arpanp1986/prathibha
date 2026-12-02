@@ -117,14 +117,18 @@ try:
         page.mouse.move(2,2)
         page.locator('h1').click()
         page.wait_for_function('(old)=>document.querySelector(".hero-slide.is-active")?.dataset.slide!==old',arg=paused,timeout=interval+4000)
-        # Preview theme switching preserves choice across pages, and resets.
-        page.get_by_role('button',name='Bright Futures').click()
+        # Explicit QA preview remains possible, but bare URLs always use CMS default.
+        default_theme=json.loads((ROOT/'content/settings.json').read_text()).get('theme','editorial')
+        page.goto(base+'?theme=hope')
         expect(page.locator('body')).to_have_attribute('data-theme','hope')
+        expect(page.locator('.theme-preview')).to_have_count(0)
+        page.evaluate("sessionStorage.setItem('prathibha-preview-theme','roots')")
         page.goto(base+'project/')
-        expect(page.locator('body')).to_have_attribute('data-theme','hope')
+        expect(page.locator('body')).to_have_attribute('data-theme',default_theme)
         page.goto(base)
-        page.get_by_role('button',name='Reset').click()
-        expect(page.locator('body')).to_have_attribute('data-theme',json.loads((ROOT/'content/settings.json').read_text()).get('theme','roots'))
+        expect(page.locator('body')).to_have_attribute('data-theme',default_theme)
+        expect(page.locator('.theme-preview')).to_have_count(0)
+        expect(page.locator('.hero-quicklinks')).to_be_hidden() if default_theme!='hope' else expect(page.locator('.hero-quicklinks')).to_be_visible()
         # Search results and gallery filtering.
         page.goto(base+'search/')
         page.locator('#site-search').fill('volunteer')
@@ -136,7 +140,7 @@ try:
         assert 'dental' in page.locator('.gallery [data-filter]:visible').inner_text().lower()
         assert not errors,errors
         ctx.close()
-        print('PASS: automatic rotation, manual navigation, pause/play, theme persistence, search, album filtering')
+        print('PASS: automatic rotation, manual navigation, pause/play, CMS default theme and explicit QA preview, search, album filtering')
         # Mobile menu keyboard and navigation.
         ctx,page,errors=setup(browser,390,844,'reduce')
         page.goto(base)

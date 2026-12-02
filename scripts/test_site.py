@@ -39,7 +39,8 @@ if n>=2: assert 'aria-label="Previous image"' in page and 'aria-label="Next imag
 assert page.count('hero-slide is-active')==min(1,n)
 settings=json.loads((R/'content/settings.json').read_text())
 assert settings.get('theme','roots') in ('roots','hope','editorial')
-assert 'assets/themes.css?' in page and 'data-theme-choice="hope"' in page
+assert 'assets/themes.css?' in page and 'class="theme-preview"' not in page
+assert f'data-theme="{settings.get("theme","editorial")}"' in page
 assert (D/'uploads/slider-test-education.svg').is_file()
 config=json.loads((R/'.pages.yml').read_text())
 assert config['media']['input']=='uploads' and config['media']['output']=='/uploads'
