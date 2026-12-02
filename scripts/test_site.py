@@ -60,7 +60,7 @@ print('PASS: slideshow markup, local test media, themes and CMS field coverage')
 
 for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY matters'],'swwa':['AAA','skill-based training','awareness','Why SWWA matters'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():
     groups=json.loads((R/f'content/{slug}.json').read_text())['sections']
-    actual=' '.join([g['heading']+' '+g['body']+' '+' '.join(i['heading']+' '+i['body'] for i in g['items']) for g in groups]).lower()
+    actual=' '.join([g['heading']+' '+(g.get('body') or '')+' '+' '.join(i['heading']+' '+i['body'] for i in (g.get('items') or [])) for g in groups]).lower()
     assert all(x.lower() in actual for x in headings),(slug,actual)
 print('PASS: programme topic coverage')
 
@@ -92,7 +92,7 @@ print('PASS: optional team portraits, CMS upload path, and names-only directory'
 
 for slug,expected_counts in {'sky':[3,4,2,0],'swwa':[3,3,3,0],'coat':[3,3,6,0]}.items():
     data=json.loads((R/f'content/{slug}.json').read_text())
-    assert [len(g['items']) for g in data['sections']]==expected_counts
+    assert [len(g.get('items') or []) for g in data['sections']]==expected_counts
     html=(D/slug/'index.html').read_text()
     assert 'class="programme-overview"' in html and 'class="programme-nav"' in html
     assert html.count('class="programme-item"')==sum(expected_counts)
@@ -101,12 +101,47 @@ for slug,expected_counts in {'sky':[3,4,2,0],'swwa':[3,3,3,0],'coat':[3,3,6,0]}.
     assert 'class="programme-cta"' in html
 print('PASS: structured programme layouts, content counts, in-page navigation and calls to action')
 
+# Pages CMS serializes blank optional fields by omitting keys. Reproduce the
+# actual SKY image-only save shape and confirm rendering remains identical.
+from copy import deepcopy
+def cms_optional_section_fixture(data):
+    data=deepcopy(data)
+    for group in data['sections']:
+        if not group.get('items'):
+            group.pop('items',None)
+        if not group.get('body'):
+            group.pop('body',None)
+    return data
+
+with tempfile.TemporaryDirectory() as folder:
+    temp=Path(folder)
+    for name in ('content','assets','scripts'):
+        shutil.copytree(R/name,temp/name)
+    (temp/'uploads').mkdir()
+    for slug,counts in {'sky':[3,4,2,0],'swwa':[3,3,3,0],'coat':[3,3,6,0]}.items():
+        path=temp/f'content/{slug}.json'
+        data=cms_optional_section_fixture(json.loads(path.read_text()))
+        assert 'items' not in data['sections'][-1]
+        assert [len(g.get('items') or []) for g in data['sections']]==counts
+        # Also cover an omitted optional introduction without changing required item text.
+        data['sections'][0].pop('body',None)
+        path.write_text(json.dumps(data),encoding='utf-8')
+    subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
+    for slug,expected in {'sky':9,'swwa':9,'coat':12}.items():
+        html=(temp/'dist'/slug/'index.html').read_text()
+        assert html.count('class="programme-item"')==expected,(slug,expected)
+        assert html.count('class="programme-group"')==4
+        assert 'id="programme-section-4"' in html
+        assert 'class="programme-cta"' in html
+print('PASS: CMS omitted empty nested items and optional introductions')
+
+
 # Content hierarchy: activities and models are one ordered list under a main heading.
 for slug,title,count in [('coat','Our activity areas',6),('sky','Our learning models',4),('swwa','Three core activities',3)]:
     data=json.loads((R/f'content/{slug}.json').read_text())
     group=next(g for g in data['sections'] if g['heading']==title)
-    assert group['layout']=='activities' and len(group['items'])==count
-    assert all('activity areas —' not in x['heading'].lower() for x in group['items'])
+    assert group['layout']=='activities' and len(group.get('items') or [])==count
+    assert all('activity areas —' not in x['heading'].lower() for x in (group.get('items') or []))
     html=(D/slug/'index.html').read_text()
     assert html.count('<h2>'+title+'</h2>')==1
     assert '<ol class="programme-items activities">' in html

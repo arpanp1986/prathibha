@@ -53,11 +53,11 @@ def programme_page(p,b):
     overview=f'<section class="programme-overview"><div class="wrap programme-overview-grid{" has-photo" if photo else ""}"><div><div class="eyebrow">Programme overview</div><h2>About {e(p["code"])}</h2><p>{e(p["overview"])}</p></div>{photo}</div></section>'
     blocks=[]
     for i,g in enumerate(groups,1):
-        layout=g.get('layout','list')
+        layout=g.get('layout') or 'list'
         if layout=='cards': layout='activities'  # Backwards-compatible CMS values.
         if layout not in ('list','steps','activities','text'): layout='list'
         tag='ol' if layout in ('steps','activities') else 'ul'
-        items=''.join(f'<li class="programme-item"><h3>{e(x["heading"])}</h3><p>{e(x["body"])}</p></li>' for x in g.get('items',[]))
+        items=''.join(f'<li class="programme-item"><h3>{e(x["heading"])}</h3><p>{e(x["body"])}</p></li>' for x in (g.get('items') or []))
         items=f'<{tag} class="programme-items {layout}">{items}</{tag}>' if items else ''
         intro=f'<p class="programme-intro">{e(g["body"])}</p>' if g.get('body') else ''
         blocks.append(f'<section class="programme-group" data-presentation="{layout}" id="programme-section-{i}"><div class="programme-group-heading"><h2>{e(g["heading"])}</h2></div>{intro}{items}</section>')

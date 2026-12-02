@@ -62,7 +62,7 @@ try:
                             expected=('../'+selected[0].lstrip('/')) if selected[0].startswith('/uploads/') else selected[0]
                             expect(page.locator('.programme-photo img')).to_have_attribute('src',expected)
                         expect(page.locator('.programme-group')).to_have_count(4)
-                        expect(page.locator('.programme-item')).to_have_count(sum(len(g['items']) for g in data['sections']))
+                        expect(page.locator('.programme-item')).to_have_count(sum(len(g.get('items') or []) for g in data['sections']))
                         expect(page.locator('.programme-nav a')).to_have_count(4)
                         activity=page.locator('.programme-group').filter(has=page.locator('ol.programme-items.activities'))
                         expect(activity).to_have_count(1)
