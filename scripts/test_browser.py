@@ -264,6 +264,31 @@ try:
         assert not errors,errors
         ctx.close()
         print('PASS: automatic rotation, manual navigation, pause/play, CMS default theme and explicit QA preview, search, album filtering')
+        # The real saved CMS entries must be visible in the rendered events list,
+        # including with JavaScript disabled. Compare browser state to static HTML.
+        for scripting in (False,True):
+            ctx=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=scripting)
+            page=ctx.new_page()
+            page.goto(base+'events/')
+            # The static HTML and JS use the same IST day, independent of visitor timezone.
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            today=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
+            upcoming=page.locator('.event-upcoming-list .event-list-card')
+            archived=page.locator('.event-past-list .event-list-card')
+            assert upcoming.evaluate_all("(els,today)=>els.every(el=>el.dataset.eventArchived==='false'&&el.dataset.eventDate>=today)",today)
+            assert archived.evaluate_all("(els,today)=>els.every(el=>el.dataset.eventArchived==='true'||el.dataset.eventDate<today)",today)
+            assert page.locator('.no-upcoming').is_visible()==(upcoming.count()==0)
+            assert page.locator('.no-past').is_visible()==(archived.count()==0)
+            for card in upcoming.all(): expect(card).to_be_visible()
+            page.goto(base)
+            active_features=page.locator('.event-feature-card:visible')
+            assert active_features.evaluate_all("(els,today)=>els.every(el=>el.dataset.eventStart<=today&&today<=el.dataset.eventEnd)",today)
+            if active_features.count():
+                expect(page.locator('.upcoming-events')).to_be_visible()
+            no_overflow(page,'real CMS event presentation')
+            ctx.close()
+        print('PASS: actual CMS upcoming and past events visible with and without JavaScript')
         # Generated, isolated event fixtures: promotion, date cutoff, archive and dismissal.
         import tempfile, shutil, subprocess, sys
         from datetime import datetime, timezone

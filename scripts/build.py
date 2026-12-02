@@ -1,7 +1,9 @@
 from pathlib import Path
 import json, html, shutil, re, hashlib
 from urllib.parse import urlsplit, quote
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+BUILD_IST_DAY=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'dist'
 C={p.stem:json.loads(p.read_text(encoding='utf-8')) for p in (ROOT/'content').glob('*.json')}; S=C['settings']; H=C['home']; PROGRAMS=[C[x] for x in ('sky','swwa','coat')]
 e=lambda v:html.escape(str(v or ''),quote=True)
@@ -53,6 +55,12 @@ def event_records():
         records.append(dict(item,id=ident,day=day.isoformat(),start=start.isoformat() if valid else '',end=min(end,day).isoformat() if valid else '',deadline=min(deadline,day).isoformat() if deadline else '',archived=status in ('past event','completed'),closed=status=='registration closed',photo=slide_image(item)))
     return sorted(records,key=lambda x:(x['day'],x['id']))
 
+def event_is_past(x, today=BUILD_IST_DAY):
+    return x['archived'] or x['day']<today
+
+def event_is_active(x, today=BUILD_IST_DAY):
+    return not event_is_past(x,today) and bool(x['start']) and x['start']<=today<=x['end']
+
 def event_attrs(x):
     return f'data-event-id="{e(x["id"])}" data-event-date="{x["day"]}" data-event-start="{x["start"]}" data-event-end="{x["end"]}" data-event-deadline="{x["deadline"]}" data-event-archived="{str(x["archived"]).lower()}" data-event-closed="{str(x["closed"]).lower()}"'
 
@@ -78,13 +86,15 @@ def event_actions(x,base,details=True):
     return '<div class="actions event-actions">'+reg+(btn('Event details',event_detail(x,base),'secondary') if details else '')+'</div>'
 
 def event_home(base):
-    cards=[]
+    cards=[]; visible=0
     for x in event_records():
         if x['archived'] or x.get('feature_home') is False or not x['start']: continue
-        photo=event_photo(x,base,True)
+        active=event_is_active(x)
+        visible+=int(active)
+        photo=event_photo(x,base,not active)
         poster='<div class="event-poster">'+photo+'</div>' if photo else ''
-        cards.append(f'<article class="event-feature-card{" has-event-photo" if photo else ""}" {event_attrs(x)} data-event-surface="home" hidden>{poster}<div class="event-feature-copy"><h3>{e(x["title"])}</h3>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base)}</div></article>')
-    return '<section class="section upcoming-events" aria-labelledby="upcoming-heading" hidden><div class="wrap"><div class="eyebrow">Join us</div><div class="section-head"><h2 id="upcoming-heading">Upcoming events</h2></div><div class="event-feature-list">'+''.join(cards)+'</div><div class="section-end">'+btn('All events',link('events',base),'secondary')+'</div></div></section>' if cards else ''
+        cards.append(f'<article class="event-feature-card{" has-event-photo" if photo else ""}" {event_attrs(x)} data-event-surface="home"{" hidden" if not active else ""}>{poster}<div class="event-feature-copy"><h3>{e(x["title"])}</h3>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base)}</div></article>')
+    return '<section class="section upcoming-events" aria-labelledby="upcoming-heading"'+(' hidden' if not visible else '')+'><div class="wrap"><div class="eyebrow">Join us</div><div class="section-head"><h2 id="upcoming-heading">Upcoming events</h2></div><div class="event-feature-list">'+''.join(cards)+'</div><div class="section-end">'+btn('All events',link('events',base),'secondary')+'</div></div></section>' if cards else ''
 
 def event_promotions(base):
     bars=[]; dialogs=[]
@@ -103,9 +113,10 @@ def event_page(base):
     upcoming=[]; past=[]
     for x in event_records():
         photo=event_photo(x,base)
-        card=f'<article class="panel event-list-card" id="event-{e(x["id"])}" {event_attrs(x)} data-event-surface="archive">{photo}<div class="tag event-state">{"Past event" if x["archived"] else "Event"}</div><h3>{e(x["title"])}</h3>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base,False)}</article>'
-        (past if x['archived'] else upcoming).append(card)
-    return '<section class="section event-directory"><div class="wrap"><div class="section-head"><h2>Upcoming events</h2></div><p class="no-upcoming">There are no upcoming events announced at present.</p><div class="gridcards event-upcoming-list">'+''.join(upcoming)+'</div><div class="section-head event-archive-heading"><h2>Past events</h2></div><p class="no-past">No past events to display.</p><div class="gridcards event-past-list">'+''.join(reversed(past))+'</div></div></section>'
+        is_past=event_is_past(x)
+        card=f'<article class="panel event-list-card" id="event-{e(x["id"])}" {event_attrs(x)} data-event-surface="archive">{photo}<div class="tag event-state">{"Past event" if is_past else "Upcoming"}</div><h3>{e(x["title"])}</h3>{event_meta(x)}<p>{e(x.get("description"))}</p>{event_actions(x,base,False)}</article>'
+        (past if is_past else upcoming).append(card)
+    return '<section class="section event-directory"><div class="wrap"><div class="section-head"><h2>Upcoming events</h2></div><p class="no-upcoming"'+(' hidden' if upcoming else '')+'>There are no upcoming events announced at present.</p><div class="gridcards event-upcoming-list">'+''.join(upcoming)+'</div><div class="section-head event-archive-heading"><h2>Past events</h2></div><p class="no-past"'+(' hidden' if past else '')+'>No past events to display.</p><div class="gridcards event-past-list">'+''.join(reversed(past))+'</div></div></section>'
 
 
 def homepage_slides(base):

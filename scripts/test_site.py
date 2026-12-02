@@ -277,3 +277,53 @@ with tempfile.TemporaryDirectory() as folder:
     assert html.count('data-slide="')==3 and 'Event fixture' not in html
 print('PASS: unified event promotion, draft exclusion and invalid range rejection')
 
+
+
+# Verify actual CMS entries, not just synthetic fixtures. The initial HTML must
+# already place published events into the right list and hide empty messages.
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
+class EventHTML(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.stack=[]; self.cards=[]; self.features=[]; self.empty={}
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs); classes=set(a.get('class','').split())
+        if 'event-list-card' in classes:
+            self.cards.append((a['data-event-id'],next((c for _,c in reversed(self.stack) if 'event-upcoming-list' in c or 'event-past-list' in c),set())))
+        if 'event-feature-card' in classes: self.features.append((a['data-event-id'],'hidden' not in a))
+        for name in ('no-upcoming','no-past','upcoming-events'):
+            if name in classes: self.empty[name]='hidden' in a
+        if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'): self.stack.append((tag,classes))
+    def handle_endtag(self,tag):
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i][0]==tag:
+                del self.stack[i:]; break
+actual=EventHTML(); actual.feed((D/'events/index.html').read_text())
+homepage=EventHTML(); homepage.feed((D/'index.html').read_text())
+today=datetime.now(ZoneInfo('Asia/Kolkata')).date()
+data=json.loads((R/'content/events.json').read_text())
+expected_upcoming=[]; expected_past=[]; expected_feature=[]
+import re, hashlib
+for item in data.get('events') or []:
+    status=str(item.get('status') or 'draft').strip().lower()
+    if status not in ('published','upcoming','past event','completed','registration closed') or not str(item.get('title') or '').strip(): continue
+    try: day=date.fromisoformat(str(item.get('date')))
+    except ValueError: continue
+    key=str(item.get('event_id') or '').strip().lower()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}',key): key=day.isoformat()+'-'+hashlib.sha256(item['title'].encode()).hexdigest()[:10]
+    if key in expected_upcoming+expected_past: continue
+    past=day<today or status in ('past event','completed')
+    (expected_past if past else expected_upcoming).append(key)
+    if not past and item.get('feature_home') is not False:
+        try:
+            start=date.fromisoformat(item['promotion_start']) if item.get('promotion_start') else date(1900,1,1)
+            end=date.fromisoformat(item['promotion_end']) if item.get('promotion_end') else day
+            if start<=today<=min(day,end): expected_feature.append(key)
+        except (ValueError,TypeError): pass
+assert set(expected_upcoming)=={key for key,classes in actual.cards if 'event-upcoming-list' in classes}
+assert set(expected_past)=={key for key,classes in actual.cards if 'event-past-list' in classes}
+assert actual.empty['no-upcoming']==bool(expected_upcoming)
+assert actual.empty['no-past']==bool(expected_past)
+assert set(expected_feature)=={key for key,visible in homepage.features if visible}
+assert homepage.empty.get('upcoming-events',True)==(not expected_feature)
+print('PASS: real CMS events rendered in correct IST upcoming/archive sections and homepage on initial HTML')
