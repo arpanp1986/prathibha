@@ -283,13 +283,13 @@
         },
         {
           "name": "image",
-          "label": "Programme photograph — upload or select a replacement",
+          "label": "Programme photographs — add or replace",
           "type": "image",
-          "description": "Use the image field’s selection/upload control (not the linked preview). To replace the current selection, clear it if required, select or upload a new photo and save. The existing image file is not deleted.",
+          "description": "Add or upload a new photograph here without clearing the existing one first. Only the first selected photo is displayed on the website. Remove the old selection or move your preferred photo to the first position, then save. Removing a selection does not delete its file.",
           "options": {
             "media": "images",
             "path": "uploads",
-            "multiple": false,
+            "multiple": true,
             "rename": "safe",
             "extensions": [
               "jpg",
@@ -298,13 +298,15 @@
               "webp",
               "gif",
               "avif"
-            ]
+            ],
+            "unique": true
           }
         },
         {
           "name": "image_alt",
-          "label": "Image alt",
-          "type": "string"
+          "label": "Published photograph description",
+          "type": "string",
+          "description": "Describe the first photograph selected above for visitors using screen readers."
         },
         {
           "name": "overview",
@@ -405,13 +407,13 @@
         },
         {
           "name": "image",
-          "label": "Programme photograph — upload or select a replacement",
+          "label": "Programme photographs — add or replace",
           "type": "image",
-          "description": "Use the image field’s selection/upload control (not the linked preview). To replace the current selection, clear it if required, select or upload a new photo and save. The existing image file is not deleted.",
+          "description": "Add or upload a new photograph here without clearing the existing one first. Only the first selected photo is displayed on the website. Remove the old selection or move your preferred photo to the first position, then save. Removing a selection does not delete its file.",
           "options": {
             "media": "images",
             "path": "uploads",
-            "multiple": false,
+            "multiple": true,
             "rename": "safe",
             "extensions": [
               "jpg",
@@ -420,13 +422,15 @@
               "webp",
               "gif",
               "avif"
-            ]
+            ],
+            "unique": true
           }
         },
         {
           "name": "image_alt",
-          "label": "Image alt",
-          "type": "string"
+          "label": "Published photograph description",
+          "type": "string",
+          "description": "Describe the first photograph selected above for visitors using screen readers."
         },
         {
           "name": "overview",
@@ -527,13 +531,13 @@
         },
         {
           "name": "image",
-          "label": "Programme photograph — upload or select a replacement",
+          "label": "Programme photographs — add or replace",
           "type": "image",
-          "description": "Use the image field’s selection/upload control (not the linked preview). To replace the current selection, clear it if required, select or upload a new photo and save. The existing image file is not deleted.",
+          "description": "Add or upload a new photograph here without clearing the existing one first. Only the first selected photo is displayed on the website. Remove the old selection or move your preferred photo to the first position, then save. Removing a selection does not delete its file.",
           "options": {
             "media": "images",
             "path": "uploads",
-            "multiple": false,
+            "multiple": true,
             "rename": "safe",
             "extensions": [
               "jpg",
@@ -542,13 +546,15 @@
               "webp",
               "gif",
               "avif"
-            ]
+            ],
+            "unique": true
           }
         },
         {
           "name": "image_alt",
-          "label": "Image alt",
-          "type": "string"
+          "label": "Published photograph description",
+          "type": "string",
+          "description": "Describe the first photograph selected above for visitors using screen readers."
         },
         {
           "name": "overview",

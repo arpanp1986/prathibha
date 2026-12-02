@@ -49,7 +49,7 @@ for slug in ('sky','swwa','coat'):
     programme=next(x for x in config['content'] if x['name']==slug)
     photo=next(f for f in programme['fields'] if f['name']=='image')
     assert photo['type']=='image' and photo['options']['media']=='images'
-    assert photo['options']['multiple'] is False and photo['options']['path']=='uploads'
+    assert photo['options']['multiple'] is True and photo['options']['unique'] is True and photo['options']['path']=='uploads'
 for item in config['content']:
     data=json.loads((R/item['path']).read_text())
     # Pages CMS may omit optional fields when their value is blank.
@@ -144,3 +144,44 @@ with tempfile.TemporaryDirectory() as folder:
     assert 'Bulk upload test — photo 2' in html and 'No photographs added yet.' in html
     assert '../uploads/slider-test-education.svg' in html and '../uploads/slider-test-empowerment.svg' in html
 print('PASS: bulk additions, custom and default alt descriptions, empty albums')
+
+# Programme image replacement: native multi-picker, single published photograph.
+for slug in ('sky','swwa','coat'):
+    data=json.loads((R/f'content/{slug}.json').read_text())
+    selected=data.get('image') or []
+    assert isinstance(selected,list)
+    html=(D/slug/'index.html').read_text()
+    assert html.count('class="programme-photo"')==int(bool(selected))
+    if selected:
+        assert f'src="..{selected[0]}"' in html if selected[0].startswith('/uploads/') else selected[0] in html
+with tempfile.TemporaryDirectory() as folder:
+    temp=Path(folder)
+    for name in ('content','assets','scripts'):
+        shutil.copytree(R/name,temp/name)
+    (temp/'uploads').mkdir()
+    first='/uploads/slider-test-education.svg'
+    second='/uploads/slider-test-empowerment.svg'
+    for image in (first,second):
+        shutil.copy2(R/image.lstrip('/'),temp/image.lstrip('/'))
+    def save_programme(slug,selection):
+        path=temp/f'content/{slug}.json'
+        data=json.loads(path.read_text())
+        data['image']=selection
+        path.write_text(json.dumps(data),encoding='utf-8')
+    save_programme('sky',[first,second])
+    save_programme('swwa',[second])
+    save_programme('coat',[])
+    subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
+    sky=(temp/'dist/sky/index.html').read_text()
+    swwa=(temp/'dist/swwa/index.html').read_text()
+    coat=(temp/'dist/coat/index.html').read_text()
+    assert sky.count('class="programme-photo"')==1 and 'src="..'+first+'"' in sky and 'src="..'+second+'"' not in sky
+    assert swwa.count('class="programme-photo"')==1 and 'src="..'+second+'"' in swwa
+    assert 'class="programme-photo"' not in coat and 'programme-overview-grid has-photo' not in coat
+    projects=(temp/'dist/project/index.html').read_text()
+    assert 'src="..'+first+'"' in projects and 'src="..'+second+'"' in projects
+    save_programme('sky',[second,first])
+    subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
+    sky=(temp/'dist/sky/index.html').read_text()
+    assert 'src="..'+second+'"' in sky and 'src="..'+first+'"' not in sky
+print('PASS: programme image picker preserves current photo, supports replacement, reorder and empty selection')

@@ -56,6 +56,11 @@ try:
                     no_overflow(page,(theme,w,path))
                     if path in ('sky','swwa','coat'):
                         data=json.loads((ROOT/f'content/{path}.json').read_text())
+                        selected=data.get('image') or []
+                        expect(page.locator('.programme-photo img')).to_have_count(int(bool(selected)))
+                        if selected:
+                            expected=('../'+selected[0].lstrip('/')) if selected[0].startswith('/uploads/') else selected[0]
+                            expect(page.locator('.programme-photo img')).to_have_attribute('src',expected)
                         expect(page.locator('.programme-group')).to_have_count(4)
                         expect(page.locator('.programme-item')).to_have_count(sum(len(g['items']) for g in data['sections']))
                         expect(page.locator('.programme-nav a')).to_have_count(4)

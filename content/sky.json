@@ -3,7 +3,9 @@
   "code": "SKY",
   "category": "Education",
   "summary": "Making quality education accessible through engaging learning, stronger schools and empowered teachers.",
-  "image": "/uploads/original/5e8eef0945f9-SKY.webp",
+  "image": [
+    "/uploads/original/5e8eef0945f9-SKY.webp"
+  ],
   "image_alt": "SKY programme",
   "sections": [
     {

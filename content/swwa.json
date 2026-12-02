@@ -3,7 +3,9 @@
   "code": "SWWA",
   "category": "Empowerment",
   "summary": "Strengthening women’s capabilities and family well-being through self-help groups, practical skills and health awareness.",
-  "image": "/uploads/original/16e452be46e4-SWWA.webp",
+  "image": [
+    "/uploads/original/16e452be46e4-SWWA.webp"
+  ],
   "image_alt": "SWWA programme",
   "sections": [
     {

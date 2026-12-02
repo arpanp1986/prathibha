@@ -279,3 +279,6 @@ body[data-theme] .programme-more h2{font-size:1.8rem}
  .programme-cta-inner{align-items:flex-start;flex-direction:column}
  .programme-related-grid{grid-template-columns:1fr}
 }
+
+/* Programme image is optional; avoid reserving an empty image column. */
+.programme-overview-grid:not(.has-photo){grid-template-columns:1fr}

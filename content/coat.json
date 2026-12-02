@@ -3,7 +3,9 @@
   "code": "COAT",
   "category": "Community",
   "summary": "Building inclusive, resilient communities that can address local challenges and protect the rights of every child.",
-  "image": "/uploads/original/87793065866b-Coat.webp",
+  "image": [
+    "/uploads/original/87793065866b-Coat.webp"
+  ],
   "image_alt": "COAT programme",
   "sections": [
     {

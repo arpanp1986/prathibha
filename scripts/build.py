@@ -37,10 +37,20 @@ def header(title,intro='',label='Pratibha Foundation'): return f'<section class=
 def cards(items): return '<div class="gridcards">'+''.join(items)+'</div>'
 def panel(title,body,extra=''): return f'<article class="panel"><h3>{e(title)}</h3><p>{e(body)}</p>{extra}</article>'
 def sections(items): return '<section class="section reading-section"><div class="wrap"><div class="reading">'+''.join(f'<div class="reading-block"><h2>{e(x["heading"])}</h2><p>{e(x["body"])}</p></div>' for x in items)+'</div></div></section>'
+def programme_image(p,b):
+    # A multi-image picker keeps upload available while an image is selected.
+    # Publish the first valid selection only; accept legacy string paths too.
+    raw=p.get('image') or []
+    if isinstance(raw,str): raw=[raw]
+    return next((value for value in raw if isinstance(value,str) and url(value,b)),'')
+
 def programme_page(p,b):
     groups=p['sections']
     nav=''.join(f'<li><a href="#programme-section-{i}">{e(g["heading"])}</a></li>' for i,g in enumerate(groups,1))
-    overview=f'<section class="programme-overview"><div class="wrap programme-overview-grid"><div><div class="eyebrow">Programme overview</div><h2>About {e(p["code"])}</h2><p>{e(p["overview"])}</p></div><div class="programme-photo">{pic(p["image"],p["image_alt"],b)}</div></div></section>'
+    image=programme_image(p,b)
+    alt=p.get('image_alt') or p['title']
+    photo=f'<div class="programme-photo">{pic(image,alt,b)}</div>' if image else ''
+    overview=f'<section class="programme-overview"><div class="wrap programme-overview-grid{" has-photo" if photo else ""}"><div><div class="eyebrow">Programme overview</div><h2>About {e(p["code"])}</h2><p>{e(p["overview"])}</p></div>{photo}</div></section>'
     blocks=[]
     for i,g in enumerate(groups,1):
         layout=g.get('layout','list')
@@ -55,7 +65,7 @@ def programme_page(p,b):
     return header(p['title'],p['summary'],p['code']+' · '+p['category'])+overview+f'<div class="wrap programme-layout"><nav class="programme-nav" aria-label="On this page"><strong>On this page</strong><ul>{nav}</ul></nav><div class="programme-main">{"".join(blocks)}</div></div><section class="programme-cta"><div class="wrap programme-cta-inner"><div><h2>Support {e(p["code"])}</h2><p>Help us continue this work through your time or contribution.</p></div><div class="actions">{btn("Donate",link("donate",b),"primary")}{btn("Volunteer",link("volunteer",b),"secondary")}</div></div></section>'+section('Explore our other programmes','<div class="programme-related-grid">'+related+'</div>','programme-more')
 
 def program_cards(b):
-    return '<div class="programs">'+''.join(f'<article class="program"><div class="program-image"><span class="program-letter" aria-hidden="true">{e(p["code"])}</span>{pic(p["image"],p["image_alt"],b)}</div><div class="program-body"><span class="tag">{e(p["code"])} · {e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><a class="more" href="{link(p["code"].lower(),b)}">Explore {e(p["code"])} →</a></div></article>' for p in PROGRAMS)+'</div>'
+    return '<div class="programs">'+''.join(f'<article class="program"><div class="program-image"><span class="program-letter" aria-hidden="true">{e(p["code"])}</span>{pic(programme_image(p,b),p.get("image_alt") or p["title"],b)}</div><div class="program-body"><span class="tag">{e(p["code"])} · {e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><a class="more" href="{link(p["code"].lower(),b)}">Explore {e(p["code"])} →</a></div></article>' for p in PROGRAMS)+'</div>'
 def impact_section(b):
     if not S.get('impact'): return ''
     items=[]
