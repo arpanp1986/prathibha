@@ -4,406 +4,176 @@
   "albums": [
     {
       "title": "Some glimpses",
-      "photos": [
-        {
-          "image": "/uploads/original/fa4eb7d57e0f-1-1.webp",
-          "alt": "Foundation activities — photo 1"
-        },
-        {
-          "image": "/uploads/original/91b022e4c5c8-2-1.webp",
-          "alt": "Foundation activities — photo 2"
-        },
-        {
-          "image": "/uploads/original/65a96c009701-3-2.webp",
-          "alt": "Foundation activities — photo 3"
-        },
-        {
-          "image": "/uploads/original/15209eaa57d5-4-2.webp",
-          "alt": "Foundation activities — photo 4"
-        },
-        {
-          "image": "/uploads/original/c616df337e03-5-1.webp",
-          "alt": "Foundation activities — photo 5"
-        },
-        {
-          "image": "/uploads/original/251687cda4de-6-1.webp",
-          "alt": "Foundation activities — photo 6"
-        },
-        {
-          "image": "/uploads/original/794e93994541-7-1.webp",
-          "alt": "Foundation activities — photo 7"
-        },
-        {
-          "image": "/uploads/original/7098e4a89db3-8-1.webp",
-          "alt": "Foundation activities — photo 8"
-        }
-      ]
+      "images": [
+        "/uploads/original/fa4eb7d57e0f-1-1.webp",
+        "/uploads/original/91b022e4c5c8-2-1.webp",
+        "/uploads/original/65a96c009701-3-2.webp",
+        "/uploads/original/15209eaa57d5-4-2.webp",
+        "/uploads/original/c616df337e03-5-1.webp",
+        "/uploads/original/251687cda4de-6-1.webp",
+        "/uploads/original/794e93994541-7-1.webp",
+        "/uploads/original/7098e4a89db3-8-1.webp"
+      ],
+      "alt_prefix": "Foundation activities",
+      "descriptions": []
     },
     {
       "title": "Awareness of de-addiction at construction sites",
-      "photos": [
-        {
-          "image": "/uploads/original/437d3aec5ce4-IMG-20210121-WA0009.webp",
-          "alt": "Awareness of de-addiction at construction sites — photo 1"
-        },
-        {
-          "image": "/uploads/original/e430079117d1-IMG-20210121-WA0010.webp",
-          "alt": "Awareness of de-addiction at construction sites — photo 2"
-        },
-        {
-          "image": "/uploads/original/ef5823206fff-IMG-20210121-WA0011.webp",
-          "alt": "Awareness of de-addiction at construction sites — photo 3"
-        },
-        {
-          "image": "/uploads/original/84f1898d7736-IMG-20210121-WA0020.webp",
-          "alt": "Awareness of de-addiction at construction sites — photo 4"
-        },
-        {
-          "image": "/uploads/original/a0479e6cc067-IMG-20210120-WA0054.webp",
-          "alt": "Awareness of de-addiction at construction sites — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/437d3aec5ce4-IMG-20210121-WA0009.webp",
+        "/uploads/original/e430079117d1-IMG-20210121-WA0010.webp",
+        "/uploads/original/ef5823206fff-IMG-20210121-WA0011.webp",
+        "/uploads/original/84f1898d7736-IMG-20210121-WA0020.webp",
+        "/uploads/original/a0479e6cc067-IMG-20210120-WA0054.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Baroda Dairy visit",
-      "photos": [
-        {
-          "image": "/uploads/original/ef6e2af47724-WhatsApp-Image-2022-02-01-at-00-22-13-1.webp",
-          "alt": "Baroda Dairy visit — photo 1"
-        },
-        {
-          "image": "/uploads/original/d196c0b209e2-WhatsApp-Image-2022-02-01-at-00-22-13-2.webp",
-          "alt": "Baroda Dairy visit — photo 2"
-        },
-        {
-          "image": "/uploads/original/b358af801deb-WhatsApp-Image-2022-02-01-at-00-22-13.webp",
-          "alt": "Baroda Dairy visit — photo 3"
-        },
-        {
-          "image": "/uploads/original/1ea9fcf4d9d0-WhatsApp-Image-2022-02-01-at-00-24-16.webp",
-          "alt": "Baroda Dairy visit — photo 4"
-        },
-        {
-          "image": "/uploads/original/0da3e5104b7f-WhatsApp-Image-2022-02-01-at-00-25-04.webp",
-          "alt": "Baroda Dairy visit — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/ef6e2af47724-WhatsApp-Image-2022-02-01-at-00-22-13-1.webp",
+        "/uploads/original/d196c0b209e2-WhatsApp-Image-2022-02-01-at-00-22-13-2.webp",
+        "/uploads/original/b358af801deb-WhatsApp-Image-2022-02-01-at-00-22-13.webp",
+        "/uploads/original/1ea9fcf4d9d0-WhatsApp-Image-2022-02-01-at-00-24-16.webp",
+        "/uploads/original/0da3e5104b7f-WhatsApp-Image-2022-02-01-at-00-25-04.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Corona work",
-      "photos": [
-        {
-          "image": "/uploads/original/0a544dac7887-IMG-20200403-WA0015.webp",
-          "alt": "Corona work — photo 1"
-        },
-        {
-          "image": "/uploads/original/3ff87de10c55-IMG-20201130-WA0036.webp",
-          "alt": "Corona work — photo 2"
-        },
-        {
-          "image": "/uploads/original/40ead8441b6e-IMG-20200403-WA0025.webp",
-          "alt": "Corona work — photo 3"
-        },
-        {
-          "image": "/uploads/original/4d6b70d8cdce-IMG-20201130-WA0034.webp",
-          "alt": "Corona work — photo 4"
-        },
-        {
-          "image": "/uploads/original/9ca2e092a63b-IMG-20201130-WA0035.webp",
-          "alt": "Corona work — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/0a544dac7887-IMG-20200403-WA0015.webp",
+        "/uploads/original/3ff87de10c55-IMG-20201130-WA0036.webp",
+        "/uploads/original/40ead8441b6e-IMG-20200403-WA0025.webp",
+        "/uploads/original/4d6b70d8cdce-IMG-20201130-WA0034.webp",
+        "/uploads/original/9ca2e092a63b-IMG-20201130-WA0035.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Dental Checkup camp",
-      "photos": [
-        {
-          "image": "/uploads/original/6f0b9a325245-IMG-20200306-WA0027.webp",
-          "alt": "Dental Checkup camp — photo 1"
-        },
-        {
-          "image": "/uploads/original/cce03fbe47ee-IMG-20200306-WA0032.webp",
-          "alt": "Dental Checkup camp — photo 2"
-        },
-        {
-          "image": "/uploads/original/e62604667be4-IMG-20200306-WA0028.webp",
-          "alt": "Dental Checkup camp — photo 3"
-        },
-        {
-          "image": "/uploads/original/c325e07f0ede-IMG-20200306-WA0031.webp",
-          "alt": "Dental Checkup camp — photo 4"
-        }
-      ]
+      "images": [
+        "/uploads/original/6f0b9a325245-IMG-20200306-WA0027.webp",
+        "/uploads/original/cce03fbe47ee-IMG-20200306-WA0032.webp",
+        "/uploads/original/e62604667be4-IMG-20200306-WA0028.webp",
+        "/uploads/original/c325e07f0ede-IMG-20200306-WA0031.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Election",
-      "photos": [
-        {
-          "image": "/uploads/original/6278e38f441f-WhatsApp-Image-2022-02-01-at-00-39-47.webp",
-          "alt": "Election — photo 1"
-        },
-        {
-          "image": "/uploads/original/01f501c724a6-WhatsApp-Image-2022-02-01-at-00-39-46-2.webp",
-          "alt": "Election — photo 2"
-        },
-        {
-          "image": "/uploads/original/6c57b5cef8a1-WhatsApp-Image-2022-02-01-at-00-39-46-3.webp",
-          "alt": "Election — photo 3"
-        },
-        {
-          "image": "/uploads/original/797449d40693-WhatsApp-Image-2022-02-01-at-00-39-46-4.webp",
-          "alt": "Election — photo 4"
-        },
-        {
-          "image": "/uploads/original/1dc832712513-WhatsApp-Image-2022-02-01-at-00-39-46.webp",
-          "alt": "Election — photo 5"
-        },
-        {
-          "image": "/uploads/original/4d50c0fadbab-WhatsApp-Image-2022-02-01-at-00-39-47-1.webp",
-          "alt": "Election — photo 6"
-        },
-        {
-          "image": "/uploads/original/dde0d7f48ecb-WhatsApp-Image-2022-02-01-at-00-39-46-1.webp",
-          "alt": "Election — photo 7"
-        },
-        {
-          "image": "/uploads/original/5de364e8707a-WhatsApp-Image-2022-02-01-at-00-39-47-2.webp",
-          "alt": "Election — photo 8"
-        }
-      ]
+      "images": [
+        "/uploads/original/6278e38f441f-WhatsApp-Image-2022-02-01-at-00-39-47.webp",
+        "/uploads/original/01f501c724a6-WhatsApp-Image-2022-02-01-at-00-39-46-2.webp",
+        "/uploads/original/6c57b5cef8a1-WhatsApp-Image-2022-02-01-at-00-39-46-3.webp",
+        "/uploads/original/797449d40693-WhatsApp-Image-2022-02-01-at-00-39-46-4.webp",
+        "/uploads/original/1dc832712513-WhatsApp-Image-2022-02-01-at-00-39-46.webp",
+        "/uploads/original/4d50c0fadbab-WhatsApp-Image-2022-02-01-at-00-39-47-1.webp",
+        "/uploads/original/dde0d7f48ecb-WhatsApp-Image-2022-02-01-at-00-39-46-1.webp",
+        "/uploads/original/5de364e8707a-WhatsApp-Image-2022-02-01-at-00-39-47-2.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Fashion Show with Max",
-      "photos": [
-        {
-          "image": "/uploads/original/3f74f471c2d9-WhatsApp-Image-2022-02-01-at-00-34-04-3.webp",
-          "alt": "Fashion Show with Max — photo 1"
-        },
-        {
-          "image": "/uploads/original/bf523aa890f4-WhatsApp-Image-2022-02-01-at-00-34-04-2.webp",
-          "alt": "Fashion Show with Max — photo 2"
-        },
-        {
-          "image": "/uploads/original/6c89a9dbe755-WhatsApp-Image-2022-02-01-at-00-34-04-1.webp",
-          "alt": "Fashion Show with Max — photo 3"
-        },
-        {
-          "image": "/uploads/original/416b2bd2deac-WhatsApp-Image-2022-02-01-at-00-34-04.webp",
-          "alt": "Fashion Show with Max — photo 4"
-        },
-        {
-          "image": "/uploads/original/9919a74641a6-WhatsApp-Image-2022-02-01-at-00-34-03.webp",
-          "alt": "Fashion Show with Max — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/3f74f471c2d9-WhatsApp-Image-2022-02-01-at-00-34-04-3.webp",
+        "/uploads/original/bf523aa890f4-WhatsApp-Image-2022-02-01-at-00-34-04-2.webp",
+        "/uploads/original/6c89a9dbe755-WhatsApp-Image-2022-02-01-at-00-34-04-1.webp",
+        "/uploads/original/416b2bd2deac-WhatsApp-Image-2022-02-01-at-00-34-04.webp",
+        "/uploads/original/9919a74641a6-WhatsApp-Image-2022-02-01-at-00-34-03.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Project SWWA Gorwa",
-      "photos": [
-        {
-          "image": "/uploads/original/6ea06c74ec05-IMG-20210126-WA0061.webp",
-          "alt": "Project SWWA Gorwa — photo 1"
-        },
-        {
-          "image": "/uploads/original/d56d536ea88a-IMG-20210126-WA0062.webp",
-          "alt": "Project SWWA Gorwa — photo 2"
-        },
-        {
-          "image": "/uploads/original/5913b4553af0-IMG-20210126-WA0064.webp",
-          "alt": "Project SWWA Gorwa — photo 3"
-        }
-      ]
+      "images": [
+        "/uploads/original/6ea06c74ec05-IMG-20210126-WA0061.webp",
+        "/uploads/original/d56d536ea88a-IMG-20210126-WA0062.webp",
+        "/uploads/original/5913b4553af0-IMG-20210126-WA0064.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Ladies group of Raniya village",
-      "photos": [
-        {
-          "image": "/uploads/original/0f154b7ed444-IMG-20201114-WA0028.webp",
-          "alt": "Ladies group of Raniya village — photo 1"
-        },
-        {
-          "image": "/uploads/original/a58e857ed4c6-IMG-20201114-WA0029.webp",
-          "alt": "Ladies group of Raniya village — photo 2"
-        },
-        {
-          "image": "/uploads/original/9284e7328b99-IMG-20201114-WA0030.webp",
-          "alt": "Ladies group of Raniya village — photo 3"
-        },
-        {
-          "image": "/uploads/original/224a54cb7868-IMG-20201114-WA0031.webp",
-          "alt": "Ladies group of Raniya village — photo 4"
-        },
-        {
-          "image": "/uploads/original/63232390ded4-PXL_20240606_122555564-scaled.webp",
-          "alt": "Ladies group of Raniya village — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/0f154b7ed444-IMG-20201114-WA0028.webp",
+        "/uploads/original/a58e857ed4c6-IMG-20201114-WA0029.webp",
+        "/uploads/original/9284e7328b99-IMG-20201114-WA0030.webp",
+        "/uploads/original/224a54cb7868-IMG-20201114-WA0031.webp",
+        "/uploads/original/63232390ded4-PXL_20240606_122555564-scaled.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Maha Shivratri",
-      "photos": [
-        {
-          "image": "/uploads/original/7a5086c83d8f-WhatsApp-Image-2022-02-01-at-00-29-04.webp",
-          "alt": "Maha Shivratri — photo 1"
-        },
-        {
-          "image": "/uploads/original/f4043d206a74-WhatsApp-Image-2022-02-01-at-00-29-04-1.webp",
-          "alt": "Maha Shivratri — photo 2"
-        },
-        {
-          "image": "/uploads/original/cac648c7c82b-WhatsApp-Image-2022-02-01-at-00-28-35.webp",
-          "alt": "Maha Shivratri — photo 3"
-        },
-        {
-          "image": "/uploads/original/03e5199f84ae-WhatsApp-Image-2022-02-01-at-00-28-35-1.webp",
-          "alt": "Maha Shivratri — photo 4"
-        },
-        {
-          "image": "/uploads/original/36a90f3b7ef9-WhatsApp-Image-2022-02-01-at-00-28-35-2.webp",
-          "alt": "Maha Shivratri — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/7a5086c83d8f-WhatsApp-Image-2022-02-01-at-00-29-04.webp",
+        "/uploads/original/f4043d206a74-WhatsApp-Image-2022-02-01-at-00-29-04-1.webp",
+        "/uploads/original/cac648c7c82b-WhatsApp-Image-2022-02-01-at-00-28-35.webp",
+        "/uploads/original/03e5199f84ae-WhatsApp-Image-2022-02-01-at-00-28-35-1.webp",
+        "/uploads/original/36a90f3b7ef9-WhatsApp-Image-2022-02-01-at-00-28-35-2.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Painting Competition",
-      "photos": [
-        {
-          "image": "/uploads/original/e9214b01c1f2-IMG_3663-scaled.webp",
-          "alt": "Painting Competition — photo 1"
-        },
-        {
-          "image": "/uploads/original/c214bbad76c9-IMG_3660-scaled.webp",
-          "alt": "Painting Competition — photo 2"
-        },
-        {
-          "image": "/uploads/original/de203580ccde-IMG_3621.webp",
-          "alt": "Painting Competition — photo 3"
-        },
-        {
-          "image": "/uploads/original/27ac2533749d-IMG_3486-scaled.webp",
-          "alt": "Painting Competition — photo 4"
-        },
-        {
-          "image": "/uploads/original/7aefa83d126c-IMG_3468-scaled.webp",
-          "alt": "Painting Competition — photo 5"
-        },
-        {
-          "image": "/uploads/original/00dd17d5eda9-image49.webp",
-          "alt": "Painting Competition — photo 6"
-        },
-        {
-          "image": "/uploads/original/b63e4247cfcf-image48.webp",
-          "alt": "Painting Competition — photo 7"
-        },
-        {
-          "image": "/uploads/original/d50616bcd128-20171203_090538-scaled.webp",
-          "alt": "Painting Competition — photo 8"
-        },
-        {
-          "image": "/uploads/original/c55386696ea2-DSC0418.webp",
-          "alt": "Painting Competition — photo 9"
-        },
-        {
-          "image": "/uploads/original/831ac5b95847-DSC0397.webp",
-          "alt": "Painting Competition — photo 10"
-        },
-        {
-          "image": "/uploads/original/42b232a52664-DSC0415.webp",
-          "alt": "Painting Competition — photo 11"
-        }
-      ]
+      "images": [
+        "/uploads/original/e9214b01c1f2-IMG_3663-scaled.webp",
+        "/uploads/original/c214bbad76c9-IMG_3660-scaled.webp",
+        "/uploads/original/de203580ccde-IMG_3621.webp",
+        "/uploads/original/27ac2533749d-IMG_3486-scaled.webp",
+        "/uploads/original/7aefa83d126c-IMG_3468-scaled.webp",
+        "/uploads/original/00dd17d5eda9-image49.webp",
+        "/uploads/original/b63e4247cfcf-image48.webp",
+        "/uploads/original/d50616bcd128-20171203_090538-scaled.webp",
+        "/uploads/original/c55386696ea2-DSC0418.webp",
+        "/uploads/original/831ac5b95847-DSC0397.webp",
+        "/uploads/original/42b232a52664-DSC0415.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Project SWWA Savli",
-      "photos": [
-        {
-          "image": "/uploads/original/35281fa6cb06-IMG-20210125-WA0010.webp",
-          "alt": "Project SWWA Savli — photo 1"
-        },
-        {
-          "image": "/uploads/original/83f464723c77-IMG-20210125-WA0012.webp",
-          "alt": "Project SWWA Savli — photo 2"
-        },
-        {
-          "image": "/uploads/original/b0ada7cc4fd9-IMG-20210125-WA0013.webp",
-          "alt": "Project SWWA Savli — photo 3"
-        },
-        {
-          "image": "/uploads/original/919381b4627f-IMG-20210125-WA0014.webp",
-          "alt": "Project SWWA Savli — photo 4"
-        },
-        {
-          "image": "/uploads/original/f4c5eda3f834-IMG-20210125-WA0015.webp",
-          "alt": "Project SWWA Savli — photo 5"
-        },
-        {
-          "image": "/uploads/original/365694ac27a8-IMG-20210125-WA0016.webp",
-          "alt": "Project SWWA Savli — photo 6"
-        }
-      ]
+      "images": [
+        "/uploads/original/35281fa6cb06-IMG-20210125-WA0010.webp",
+        "/uploads/original/83f464723c77-IMG-20210125-WA0012.webp",
+        "/uploads/original/b0ada7cc4fd9-IMG-20210125-WA0013.webp",
+        "/uploads/original/919381b4627f-IMG-20210125-WA0014.webp",
+        "/uploads/original/f4c5eda3f834-IMG-20210125-WA0015.webp",
+        "/uploads/original/365694ac27a8-IMG-20210125-WA0016.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Project SWWA, Sama",
-      "photos": [
-        {
-          "image": "/uploads/original/7e2e6e622309-IMG-20201114-WA0026.webp",
-          "alt": "Project SWWA, Sama — photo 1"
-        },
-        {
-          "image": "/uploads/original/7655e80b913f-IMG-20201114-WA0027.webp",
-          "alt": "Project SWWA, Sama — photo 2"
-        },
-        {
-          "image": "/uploads/original/8b173e834add-IMG-20201122-WA0038.webp",
-          "alt": "Project SWWA, Sama — photo 3"
-        },
-        {
-          "image": "/uploads/original/ac264504aef5-IMG-20201119-WA0024.webp",
-          "alt": "Project SWWA, Sama — photo 4"
-        },
-        {
-          "image": "/uploads/original/e47e2345105c-IMG-20201124-WA0029.webp",
-          "alt": "Project SWWA, Sama — photo 5"
-        }
-      ]
+      "images": [
+        "/uploads/original/7e2e6e622309-IMG-20201114-WA0026.webp",
+        "/uploads/original/7655e80b913f-IMG-20201114-WA0027.webp",
+        "/uploads/original/8b173e834add-IMG-20201122-WA0038.webp",
+        "/uploads/original/ac264504aef5-IMG-20201119-WA0024.webp",
+        "/uploads/original/e47e2345105c-IMG-20201124-WA0029.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Summertainment",
-      "photos": [
-        {
-          "image": "/uploads/original/0cf0cc25d7e4-image52.webp",
-          "alt": "Summertainment — photo 1"
-        },
-        {
-          "image": "/uploads/original/676e2cf7eb3d-image54.webp",
-          "alt": "Summertainment — photo 2"
-        },
-        {
-          "image": "/uploads/original/623e79cfc4e2-image53.webp",
-          "alt": "Summertainment — photo 3"
-        }
-      ]
+      "images": [
+        "/uploads/original/0cf0cc25d7e4-image52.webp",
+        "/uploads/original/676e2cf7eb3d-image54.webp",
+        "/uploads/original/623e79cfc4e2-image53.webp"
+      ],
+      "descriptions": []
     },
     {
       "title": "Women’s Day",
-      "photos": [
-        {
-          "image": "/uploads/original/c9225d855a2e-IMG_20210327_213215_473.webp",
-          "alt": "Women’s Day — photo 1"
-        },
-        {
-          "image": "/uploads/original/ca381df8fcb8-IMG_20210327_213441_382.webp",
-          "alt": "Women’s Day — photo 2"
-        },
-        {
-          "image": "/uploads/original/befee0d8bac3-IMG_20210327_213716_407.webp",
-          "alt": "Women’s Day — photo 3"
-        },
-        {
-          "image": "/uploads/original/8dfe2e6b29f3-PXL_20210327_115913724-MP_-scaled.webp",
-          "alt": "Women’s Day — photo 4"
-        }
-      ]
+      "images": [
+        "/uploads/original/c9225d855a2e-IMG_20210327_213215_473.webp",
+        "/uploads/original/ca381df8fcb8-IMG_20210327_213441_382.webp",
+        "/uploads/original/befee0d8bac3-IMG_20210327_213716_407.webp",
+        "/uploads/original/8dfe2e6b29f3-PXL_20210327_115913724-MP_-scaled.webp"
+      ],
+      "descriptions": []
     }
   ]
 }

@@ -83,6 +83,11 @@ try:
                             page.locator('.programme-nav a').nth(2).click()
                             assert page.url.endswith('#programme-section-3')
                             screenshot(page,f'{path}-{w}.png')
+                    if path=='gallery':
+                        albums=json.loads((ROOT/'content/gallery.json').read_text())['albums']
+                        expect(page.locator('.gallery [data-filter]')).to_have_count(len(albums))
+                        expect(page.locator('.gallery .photo-link')).to_have_count(sum(len(set(a.get('images') or [])) for a in albums))
+                        expect(page.locator('.gallery .album-cover')).to_have_count(sum(bool(a.get('images')) for a in albums))
                     if path=='team':
                         members=json.loads((ROOT/'content/team.json').read_text())['members']
                         expect(page.locator('.team-member')).to_have_count(len(members))

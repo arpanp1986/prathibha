@@ -748,30 +748,57 @@
         },
         {
           "name": "albums",
-          "label": "Albums",
+          "label": "Albums (add or edit an album)",
           "type": "object",
           "list": true,
           "fields": [
             {
               "name": "title",
-              "label": "Title",
-              "type": "string"
+              "label": "Album title",
+              "type": "string",
+              "required": true
             },
             {
-              "name": "photos",
-              "label": "Photos",
+              "name": "images",
+              "label": "Album photographs — select or upload multiple",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "rename": "safe",
+                "extensions": [
+                  "jpg",
+                  "jpeg",
+                  "png",
+                  "webp",
+                  "gif",
+                  "avif"
+                ]
+              }
+            },
+            {
+              "name": "alt_prefix",
+              "label": "Default photo description (optional)",
+              "type": "string",
+              "description": "If blank, the album title is used for accessible photo descriptions."
+            },
+            {
+              "name": "descriptions",
+              "label": "Individual photo descriptions (optional)",
               "type": "object",
               "list": true,
               "fields": [
                 {
                   "name": "image",
-                  "label": "Image",
-                  "type": "image"
+                  "label": "Select the photo",
+                  "type": "image",
+                  "required": true
                 },
                 {
                   "name": "alt",
-                  "label": "Alt",
-                  "type": "string"
+                  "label": "Description",
+                  "type": "string",
+                  "required": true
                 }
               ]
             }

@@ -106,3 +106,35 @@ for slug,title,count in [('coat','Our activity areas',6),('sky','Our learning mo
     assert '<ol class="programme-items activities">' in html
     assert 'class="programme-index"' not in html
 print('PASS: source-led programme hierarchy')
+
+# Gallery album images are a native multi-image field, not nested upload-per-photo objects.
+gallery=json.loads((R/'content/gallery.json').read_text())
+gallery_config=next(x for x in config['content'] if x['name']=='gallery')
+album_fields=next(f for f in gallery_config['fields'] if f['name']=='albums')['fields']
+image_field=next(f for f in album_fields if f['name']=='images')
+assert image_field['type']=='image' and image_field['options']['multiple'] is True
+assert image_field['options']['unique'] is True
+gallery_html=(D/'gallery/index.html').read_text()
+assert gallery_html.count('class="photo-link"')==sum(len(set(a.get('images') or [])) for a in gallery['albums'])
+assert gallery_html.count('class="album-cover"')==sum(bool(a.get('images')) for a in gallery['albums'])
+for a in gallery['albums']:
+    assert all(isinstance(x,str) for x in (a.get('images') or []))
+    assert 'photos' not in a
+print('PASS: bulk gallery field and published photograph counts')
+with tempfile.TemporaryDirectory() as folder:
+    temp=Path(folder)
+    for name in ('content','assets','scripts'):
+        shutil.copytree(R/name,temp/name)
+    (temp/'uploads').mkdir()
+    for name in ('slider-test-education.svg','slider-test-empowerment.svg'):
+        shutil.copy2(R/'uploads'/name,temp/'uploads'/name)
+    g=json.loads((temp/'content/gallery.json').read_text())
+    g['albums']=[{'title':'Bulk upload test','images':['/uploads/slider-test-education.svg','/uploads/slider-test-empowerment.svg'],'descriptions':[{'image':'/uploads/slider-test-education.svg','alt':'Custom accessible description'}]},{'title':'Empty album'}]
+    (temp/'content/gallery.json').write_text(json.dumps(g),encoding='utf-8')
+    subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
+    html=(temp/'dist/gallery/index.html').read_text()
+    assert html.count('class="photo-link"')==2
+    assert 'View 2 photos' in html and 'Custom accessible description' in html
+    assert 'Bulk upload test — photo 2' in html and 'No photographs added yet.' in html
+    assert '../uploads/slider-test-education.svg' in html and '../uploads/slider-test-empowerment.svg' in html
+print('PASS: bulk additions, custom and default alt descriptions, empty albums')
