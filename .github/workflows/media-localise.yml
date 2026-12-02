@@ -1,0 +1,30 @@
+name: Localise original public media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/migrate_public_media.py
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/migrate_public_media.py
+      - run: python scripts/build.py
+      - run: python scripts/test_site.py
+      - name: Publish review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content uploads/original docs/media-migration-report.json
+          git commit -m "Localise verified original website images"
+          git push origin HEAD:refs/heads/migration/media-${GITHUB_RUN_ID}
+          echo "MEDIA_BRANCH migration/media-${GITHUB_RUN_ID}"

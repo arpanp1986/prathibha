@@ -3,11 +3,64 @@
   "intro": "Explore photographs from our activities and community programmes.",
   "albums": [
     {
+      "title": "Some glimpses",
+      "photos": [
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/1-1.png",
+          "alt": "Foundation activities — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/2-1.png",
+          "alt": "Foundation activities — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/3-2.png",
+          "alt": "Foundation activities — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/4-2.png",
+          "alt": "Foundation activities — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/5-1.png",
+          "alt": "Foundation activities — photo 5"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/6-1.png",
+          "alt": "Foundation activities — photo 6"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/7-1.png",
+          "alt": "Foundation activities — photo 7"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/8-1.png",
+          "alt": "Foundation activities — photo 8"
+        }
+      ]
+    },
+    {
       "title": "Awareness of de-addiction at construction sites",
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0009.jpg",
-          "alt": "Awareness of de-addiction at construction sites"
+          "alt": "Awareness of de-addiction at construction sites — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0010.jpg",
+          "alt": "Awareness of de-addiction at construction sites — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0011.jpg",
+          "alt": "Awareness of de-addiction at construction sites — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210121-WA0020.jpg",
+          "alt": "Awareness of de-addiction at construction sites — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210120-WA0054.jpg",
+          "alt": "Awareness of de-addiction at construction sites — photo 5"
         }
       ]
     },
@@ -16,7 +69,23 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13-1.jpeg",
-          "alt": "Baroda Dairy visit"
+          "alt": "Baroda Dairy visit — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13-2.jpeg",
+          "alt": "Baroda Dairy visit — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13.jpeg",
+          "alt": "Baroda Dairy visit — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.24.16.jpeg",
+          "alt": "Baroda Dairy visit — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.25.04.jpeg",
+          "alt": "Baroda Dairy visit — photo 5"
         }
       ]
     },
@@ -25,16 +94,44 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200403-WA0015.jpg",
-          "alt": "Corona work"
+          "alt": "Corona work — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201130-WA0036.jpg",
+          "alt": "Corona work — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200403-WA0025.jpg",
+          "alt": "Corona work — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201130-WA0034.jpg",
+          "alt": "Corona work — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201130-WA0035.jpg",
+          "alt": "Corona work — photo 5"
         }
       ]
     },
     {
-      "title": "Dental checkup camp",
+      "title": "Dental Checkup camp",
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0027.jpg",
-          "alt": "Dental checkup camp"
+          "alt": "Dental Checkup camp — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0032.jpg",
+          "alt": "Dental Checkup camp — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0028.jpg",
+          "alt": "Dental Checkup camp — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0031.jpg",
+          "alt": "Dental Checkup camp — photo 4"
         }
       ]
     },
@@ -43,7 +140,35 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.47.jpeg",
-          "alt": "Election"
+          "alt": "Election — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-2.jpeg",
+          "alt": "Election — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-3.jpeg",
+          "alt": "Election — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-4.jpeg",
+          "alt": "Election — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46.jpeg",
+          "alt": "Election — photo 5"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.47-1.jpeg",
+          "alt": "Election — photo 6"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.46-1.jpeg",
+          "alt": "Election — photo 7"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.39.47-2.jpeg",
+          "alt": "Election — photo 8"
         }
       ]
     },
@@ -52,7 +177,23 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04-3.jpeg",
-          "alt": "Fashion Show with Max"
+          "alt": "Fashion Show with Max — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04-2.jpeg",
+          "alt": "Fashion Show with Max — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04-1.jpeg",
+          "alt": "Fashion Show with Max — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.04.jpeg",
+          "alt": "Fashion Show with Max — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.34.03.jpeg",
+          "alt": "Fashion Show with Max — photo 5"
         }
       ]
     },
@@ -61,7 +202,15 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0061.jpg",
-          "alt": "Project SWWA Gorwa"
+          "alt": "Project SWWA Gorwa — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0062.jpg",
+          "alt": "Project SWWA Gorwa — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0064.jpg",
+          "alt": "Project SWWA Gorwa — photo 3"
         }
       ]
     },
@@ -70,7 +219,23 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0028.jpg",
-          "alt": "Ladies group of Raniya village"
+          "alt": "Ladies group of Raniya village — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0029.jpg",
+          "alt": "Ladies group of Raniya village — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0030.jpg",
+          "alt": "Ladies group of Raniya village — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0031.jpg",
+          "alt": "Ladies group of Raniya village — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/PXL_20240606_122555564-scaled.jpg",
+          "alt": "Ladies group of Raniya village — photo 5"
         }
       ]
     },
@@ -79,7 +244,23 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.29.04.jpeg",
-          "alt": "Maha Shivratri"
+          "alt": "Maha Shivratri — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.29.04-1.jpeg",
+          "alt": "Maha Shivratri — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.28.35.jpeg",
+          "alt": "Maha Shivratri — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.28.35-1.jpeg",
+          "alt": "Maha Shivratri — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.28.35-2.jpeg",
+          "alt": "Maha Shivratri — photo 5"
         }
       ]
     },
@@ -88,7 +269,47 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3663-scaled.jpg",
-          "alt": "Painting Competition"
+          "alt": "Painting Competition — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3660-scaled.jpg",
+          "alt": "Painting Competition — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3621.jpg",
+          "alt": "Painting Competition — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3486-scaled.jpg",
+          "alt": "Painting Competition — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_3468-scaled.jpg",
+          "alt": "Painting Competition — photo 5"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/image49.jpeg",
+          "alt": "Painting Competition — photo 6"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/image48.jpeg",
+          "alt": "Painting Competition — photo 7"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/20171203_090538-scaled.jpg",
+          "alt": "Painting Competition — photo 8"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/DSC0418.jpg",
+          "alt": "Painting Competition — photo 9"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/DSC0397.jpg",
+          "alt": "Painting Competition — photo 10"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/DSC0415.jpg",
+          "alt": "Painting Competition — photo 11"
         }
       ]
     },
@@ -97,16 +318,52 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0010.jpg",
-          "alt": "Project SWWA Savli"
+          "alt": "Project SWWA Savli — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0012.jpg",
+          "alt": "Project SWWA Savli — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0013.jpg",
+          "alt": "Project SWWA Savli — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0014.jpg",
+          "alt": "Project SWWA Savli — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0015.jpg",
+          "alt": "Project SWWA Savli — photo 5"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210125-WA0016.jpg",
+          "alt": "Project SWWA Savli — photo 6"
         }
       ]
     },
     {
-      "title": "Project SWWA Sama",
+      "title": "Project SWWA, Sama",
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0026.jpg",
-          "alt": "Project SWWA Sama"
+          "alt": "Project SWWA, Sama — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201114-WA0027.jpg",
+          "alt": "Project SWWA, Sama — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201122-WA0038.jpg",
+          "alt": "Project SWWA, Sama — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201119-WA0024.jpg",
+          "alt": "Project SWWA, Sama — photo 4"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20201124-WA0029.jpg",
+          "alt": "Project SWWA, Sama — photo 5"
         }
       ]
     },
@@ -115,7 +372,15 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/image52.jpeg",
-          "alt": "Summertainment"
+          "alt": "Summertainment — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/image54.jpeg",
+          "alt": "Summertainment — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/image53.jpeg",
+          "alt": "Summertainment — photo 3"
         }
       ]
     },
@@ -124,7 +389,19 @@
       "photos": [
         {
           "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_20210327_213215_473.jpg",
-          "alt": "Women’s Day"
+          "alt": "Women’s Day — photo 1"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_20210327_213441_382.jpg",
+          "alt": "Women’s Day — photo 2"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG_20210327_213716_407.jpg",
+          "alt": "Women’s Day — photo 3"
+        },
+        {
+          "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/PXL_20210327_115913724.MP_-scaled.jpg",
+          "alt": "Women’s Day — photo 4"
         }
       ]
     }
