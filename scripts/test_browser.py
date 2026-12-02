@@ -150,6 +150,13 @@ try:
                             expect(quick).to_be_hidden()
                             if w>720: assert image['x']>copy['x']+copy['width']-1
                             else: assert image['y']>=copy['y']+copy['height']-1
+                        if theme=='editorial':
+                            assert page.locator('.hero').evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgb(19, 44, 64)'
+                            assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
+                            assert page.locator('.programme-section').bounding_box()['y']<page.locator('.mission').bounding_box()['y']
+                            expect(page.locator('.hero .actions a')).to_have_count(2)
+                            assert page.locator('.hero h1').evaluate("(el)=>getComputedStyle(el).color")=='rgb(255, 255, 255)'
+                            assert page.locator('.program-image img').first.evaluate("(el)=>getComputedStyle(el).objectFit")=='contain'
                         config=json.loads((ROOT/'content/settings.json').read_text())
                         impact=page.locator('.impact-stat')
                         expect(impact).to_have_count(len(config['impact']))

@@ -48,7 +48,8 @@ document.querySelectorAll('.hero-slider').forEach(root=>{
    else if(t==='hope'){hero.append(copy,quick,slider);}
    else{hero.append(copy,slider,quick);}
    const strip=content.querySelector('.strip'),mission=content.querySelector('.mission'),programmes=content.querySelector('.programme-section');
-   if(strip&&mission&&programmes){if(t==='roots'){strip.after(mission,programmes);}else{strip.after(programmes,mission);}}
+   const impact=content.querySelector('.impact-section');
+   if(strip&&mission&&programmes){if(t==='roots'){strip.after(mission,programmes);if(impact)programmes.after(impact);}else if(t==='editorial'){strip.after(...[impact,programmes,mission].filter(Boolean));}else{strip.after(programmes,mission);if(impact)mission.after(impact);}}
  }
  const selected=valid.includes(requested)?requested:defaultTheme;
  body.dataset.theme=selected;
