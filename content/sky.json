@@ -4,9 +4,10 @@
   "category": "Education",
   "summary": "Making quality education accessible through engaging learning, stronger schools and empowered teachers.",
   "image": [
-    "/uploads/original/5e8eef0945f9-SKY.webp"
+    "/uploads/original/99b6ce39a6ae-6.webp"
   ],
   "image_alt": "SKY programme",
+  "overview": "SKY works with government primary schools in rural and underserved urban communities. The programme combines academic support with improvements to learning environments, serving children aged 3–18.",
   "sections": [
     {
       "heading": "Our mission",
@@ -68,9 +69,7 @@
     {
       "heading": "Why SKY matters",
       "body": "By supporting both learners and educators, SKY seeks to reduce barriers to education and strengthen schools for the long term.",
-      "layout": "text",
-      "items": []
+      "layout": "text"
     }
-  ],
-  "overview": "SKY works with government primary schools in rural and underserved urban communities. The programme combines academic support with improvements to learning environments, serving children aged 3–18."
+  ]
 }
