@@ -25,3 +25,6 @@ Do not claim full parity while any OPEN or REVIEW item remains. Do not submit pe
 
 ## Form migration implementation
 See [form activation guide](forms-activation.md). Original forms are temporarily linked from the preview; all three final public responder URLs are configurable through Pages CMS. Setup script creates unpublished Google Forms drafts under the foundation owner account. No applicant data, credentials or response links are committed. A same-domain guard prevents the original-form link from looping if accidentally served after cutover. All form, payment, policy, social and consent gates remain open pending owner verification.
+
+## Owner decision — 2026-12-02
+Defer Google Forms activation and any Excel/Google Sheets response integration to final integration. Keep the existing original-site application links and email fallback during the preview stage. The form creation script is retained but must not be executed or connected to a response spreadsheet now. Form submission testing remains a pre-cutover gate. Continue other website parity and design work independently.

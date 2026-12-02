@@ -107,3 +107,6 @@ Restored the exact global Donate now label and direct original Razorpay destinat
 
 ## Functional migration — form handoff
 All three original forms are reachable from the preview, with email fallback. A foundation-owned Google Forms creation script and activation instructions are in `scripts/create-foundation-forms.gs` and `docs/forms-activation.md`. The original WordPress forms are temporary only; DNS cutover requires activated and verified independent form URLs. No data is submitted to GitHub. Automated tests validate the link destinations and public-page behaviour, not actual external submission. Payment, social and policy verification remain open.
+
+## Owner decision — 2026-12-02
+Defer Google Forms activation and any Excel/Google Sheets response integration to final integration. Keep the existing original-site application links and email fallback during the preview stage. The form creation script is retained but must not be executed or connected to a response spreadsheet now. Form submission testing remains a pre-cutover gate. Continue other website parity and design work independently.

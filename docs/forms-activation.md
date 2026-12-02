@@ -22,3 +22,6 @@ The existing live forms are linked from the GitHub Pages preview during migratio
 Google Forms is proposed as the no-extra-hosting-cost default; it does not require a custom public form backend. Google account restrictions, storage and usage limits apply. The setup script has not been executed and does not create resources until the owner runs it. Do not share response data or personal information with the public website.
 
 Reference: https://developers.google.com/apps-script/reference/forms
+
+## Owner decision — 2026-12-02
+Defer Google Forms activation and any Excel/Google Sheets response integration to final integration. Keep the existing original-site application links and email fallback during the preview stage. The form creation script is retained but must not be executed or connected to a response spreadsheet now. Form submission testing remains a pre-cutover gate. Continue other website parity and design work independently.
