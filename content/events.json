@@ -14,7 +14,7 @@
       "status": "Past event",
       "feature_home": true,
       "feature_slider": false,
-      "announcement_bar": false,
+      "announcement_bar": true,
       "popup": false
     }
   ]
