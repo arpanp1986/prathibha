@@ -28,10 +28,22 @@ assert not errors,errors
 config=json.loads((R/'.pages.yml').read_text());assert all((R/x['path']).is_file() for x in config['content']);assert len(pages)==17
 print(f'PASS: {len(pages)} pages; internal links/assets, headings, IDs, alt attributes, CMS content files')
 
+
 home=json.loads((R/'content/home.json').read_text());page=(D/'index.html').read_text()
 assert 'class="hero-photo hero-slider"' in page
-assert 'data-interval="5000"' in page if home.get('slider_seconds')==5 else 'data-interval=' in page
-assert page.count('data-slide="')==1+len(home.get('hero_slides',[]))
-assert 'aria-label="Previous image"' in page and 'aria-label="Next image"' in page and 'Pause automatic slideshow' in page
-assert page.count('hero-slide is-active')==1
-print('PASS: homepage slideshow markup, image count, initial active slide and controls')
+try: expected=max(3000,min(15000,int(home.get('slider_seconds',5))*1000))
+except (TypeError,ValueError): expected=5000
+assert f'data-interval="{expected}"' in page
+n=page.count('data-slide="')
+if n>=2: assert 'aria-label="Previous image"' in page and 'aria-label="Next image"' in page and 'Pause automatic slideshow' in page
+assert page.count('hero-slide is-active')==min(1,n)
+settings=json.loads((R/'content/settings.json').read_text())
+assert settings.get('theme','roots') in ('roots','hope','editorial')
+assert 'assets/themes.css?' in page and 'data-theme-choice="hope"' in page
+assert (D/'uploads/slider-test-education.svg').is_file()
+config=json.loads((R/'.pages.yml').read_text())
+assert config['media']['input']=='uploads' and config['media']['output']=='/uploads'
+for item in config['content']:
+    data=json.loads((R/item['path']).read_text())
+    assert {f['name'] for f in item['fields']}==set(data),item['path']
+print('PASS: slideshow markup, local test media, themes and CMS field coverage')

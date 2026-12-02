@@ -1,0 +1,123 @@
+"""Browser smoke tests against the actual generated website.
+External images are deliberately blocked for deterministic CI; they are tested separately before cutover.
+Screenshots are review artifacts, not pixel-baseline comparisons.
+"""
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from urllib.parse import urlsplit
+import json
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]; DIST=ROOT/'dist'; OUT=ROOT/'test-results'
+OUT.mkdir(exist_ok=True)
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(DIST)))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+pages=json.loads((DIST/'search-index.json').read_text())
+themes=('roots','hope','editorial')
+def intercept(route):
+    if urlsplit(route.request.url).hostname=='127.0.0.1': route.continue_()
+    else: route.abort()
+def setup(browser,w,h,motion='no-preference'):
+    context=browser.new_context(viewport={'width':w,'height':h},reduced_motion=motion)
+    context.route('**/*',intercept)
+    page=context.new_page()
+    errors=[]
+    page.on('pageerror',lambda error: errors.append(str(error)))
+    return context,page,errors
+def no_overflow(page,label):
+    widths=page.evaluate('''() => ({actual:document.documentElement.scrollWidth, expected:window.innerWidth})''')
+    assert widths['actual']<=widths['expected']+1,(label,widths)
+def active(page): return page.locator('.hero-slide.is-active').get_attribute('data-slide')
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        # Test every generated page at three viewport widths under every theme.
+        for theme in themes:
+            for w,h in [(360,800),(768,1024),(1440,1000)]:
+                ctx,page,errors=setup(browser,w,h,'reduce')
+                for entry in pages:
+                    path=entry['path']
+                    response=page.goto(base+(path+'/' if path else '')+'?theme='+theme,wait_until='load')
+                    assert response and response.ok,(theme,w,path)
+                    expect(page.locator('body')).to_have_attribute('data-theme',theme)
+                    expect(page.locator('main h1')).to_have_count(1)
+                    no_overflow(page,(theme,w,path))
+                    if not path:
+                        expect(page.locator('.hero-slide.is-active img')).to_be_visible()
+                        assert page.locator('.hero-slide.is-active img').evaluate('(i)=>i.complete&&i.naturalWidth>0')
+                        page.screenshot(path=str(OUT/f'{theme}-{w}.png'),full_page=True,animations='disabled')
+                assert not errors,(theme,w,errors)
+                ctx.close()
+            print('PASS: '+theme+' at 360, 768 and 1440 pixels, all '+str(len(pages))+' pages')
+        # Slideshow behavior with guaranteed local media. 
+        ctx,page,errors=setup(browser,1440,900)
+        page.goto(base,wait_until='load')
+        page.mouse.move(2,2)
+        expect(page.locator('.slider-controls')).to_be_visible()
+        first=active(page)
+        interval=int(page.locator('.hero-slider').get_attribute('data-interval'))
+        page.wait_for_function('(old)=>document.querySelector(".hero-slide.is-active")?.dataset.slide!==old',arg=first,timeout=interval+4000)
+        second=active(page)
+        page.get_by_role('button',name='Next image').click()
+        assert active(page)!=second
+        page.get_by_role('button',name='Previous image').click()
+        assert active(page)==second
+        page.get_by_role('button',name='Pause automatic slideshow').click()
+        page.mouse.move(2,2)
+        page.locator('h1').click()
+        paused=active(page)
+        page.wait_for_timeout(interval+500)
+        assert active(page)==paused
+        expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
+        page.get_by_role('button',name='Start automatic slideshow').click()
+        page.mouse.move(2,2)
+        page.locator('h1').click()
+        page.wait_for_function('(old)=>document.querySelector(".hero-slide.is-active")?.dataset.slide!==old',arg=paused,timeout=interval+4000)
+        # Preview theme switching preserves choice across pages, and resets.
+        page.get_by_role('button',name='Bright Futures').click()
+        expect(page.locator('body')).to_have_attribute('data-theme','hope')
+        page.goto(base+'project/')
+        expect(page.locator('body')).to_have_attribute('data-theme','hope')
+        page.goto(base)
+        page.get_by_role('button',name='Reset').click()
+        expect(page.locator('body')).to_have_attribute('data-theme',json.loads((ROOT/'content/settings.json').read_text()).get('theme','roots'))
+        # Search results and gallery filtering.
+        page.goto(base+'search/')
+        page.locator('#site-search').fill('volunteer')
+        expect(page.locator('#results a').first).to_be_visible()
+        assert 'volunteer' in page.locator('#results').inner_text().lower()
+        page.goto(base+'gallery/')
+        page.locator('#gallery-filter').fill('dental')
+        expect(page.locator('.gallery [data-filter]:visible')).to_have_count(1)
+        assert 'dental' in page.locator('.gallery [data-filter]:visible').inner_text().lower()
+        assert not errors,errors
+        ctx.close()
+        print('PASS: automatic rotation, manual navigation, pause/play, theme persistence, search, album filtering')
+        # Mobile menu keyboard and navigation.
+        ctx,page,errors=setup(browser,390,844,'reduce')
+        page.goto(base)
+        menu=page.locator('.menu')
+        expect(menu).to_be_visible()
+        expect(menu).to_have_attribute('aria-expanded','false')
+        menu.click()
+        expect(menu).to_have_attribute('aria-expanded','true')
+        expect(page.locator('#navigation')).to_be_visible()
+        page.keyboard.press('Escape')
+        expect(menu).to_have_attribute('aria-expanded','false')
+        menu.click()
+        page.locator('#navigation').get_by_role('link',name='Our work').click()
+        expect(page.locator('main h1')).to_have_text('Our programmes')
+        no_overflow(page,'mobile programme page')
+        page.goto(base)
+        expect(page.get_by_role('button',name='Start automatic slideshow')).to_be_visible()
+        assert not errors,errors
+        ctx.close()
+        print('PASS: mobile navigation and reduced-motion slideshow behavior')
+        browser.close()
+finally:
+    server.shutdown()

@@ -33,3 +33,23 @@ Open https://app.pagescms.org/ and authorize the Pages CMS GitHub App for this r
 ## Tests
 
 test_site.py checks 17 page outputs, internal link and asset targets, heading presence, duplicate IDs, image alt attributes and existence of CMS content files. Browser interaction, external services, CMS authentication and delivery are separate acceptance checks.
+
+## Design comparison and CMS onboarding
+
+Three preview themes are supported: Community Roots (green/ivory editorial serif), Bright Futures (teal, centered wide hero), and Editorial (navy/marigold). The home page preview toolbar and `?theme=roots`, `?theme=hope`, `?theme=editorial` select a session-only look; the CMS Website settings > Published website theme sets the real default. Remove the preview toolbar before production.
+
+1. Visit https://app.pagescms.org/ and sign in using GitHub.
+2. Install/authorize the Pages CMS GitHub App for **arpanp1986/prathibha only**. This requires the repository owner's explicit approval.
+3. Select the repository and main (or use a review branch for a first test edit).
+4. Open Homepage & slideshow; upload an approved picture to the media library, add alt text and caption, edit the slide list or interval (3–15 seconds), and save. CMS writes a commit. Review GitHub Actions before promoting.
+5. Test Website settings theme selection and saving a draft, then restore the approved value. Confirm nontechnical staff roles and least-privilege access. Do not enter any personal applicant or donor information in the repository.
+6. Replace locally hosted illustrations labeled SLIDER TEST with approved original images before launch. Remote images are currently referenced, not fully copied. Preserve existing hosting and DNS until all media are local and external integrations have passed acceptance.
+
+## Browser regression gate
+
+The deployment workflow installs pinned Playwright and Chromium and tests every generated page across three viewport sizes (360, 768, 1440 px) and all three themes. It tests overflow, slideshow controls and rotation, mobile navigation, reduced-motion behavior, search, gallery filtering and theme persistence. The `visual-review` artifact contains full-page screenshots for manual review. External requests are blocked in these tests to prove local fallback behavior; this does not validate the third-party image URLs, donations, CMS authentication, form submissions, Safari or physical devices.
+
+Run locally after building:
+    python -m pip install playwright==1.56.0
+    python -m playwright install chromium
+    python scripts/test_browser.py

@@ -3,15 +3,35 @@
   "headline": "A fairer future",
   "highlight": "starts here.",
   "intro": "Every child deserves to learn. Every woman deserves dignity. Every community deserves the opportunity to thrive. Together, we work to make that possible.",
-  "hero_image": "/uploads/slider-test-education.svg",
-  "hero_alt": "Test illustration of an open book",
+  "hero_image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/Home-1-1.png",
+  "hero_alt": "Photo collage of education, health and community activities by Pratibha Foundation",
   "mission_title": "Local roots. Lasting change.",
   "mission_text": "From our base in Vadodara, we work with communities to improve access to education, health, nutrition and child protection.",
   "mission_image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/Pratibha-home2.png",
   "mission_alt": "Illustration of Gujarat highlighting the foundation’s regional focus",
-  "hero_caption": "Test slide 1 · Education",
+  "hero_caption": "Pratibha Foundation in action",
   "slider_seconds": 5,
   "hero_slides": [
+    {
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/SKY.png",
+      "alt": "The foundation’s School for Kids by Youth learning centre",
+      "caption": "SKY · Education"
+    },
+    {
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/SWWA.png",
+      "alt": "Women taking part in a group learning activity",
+      "caption": "SWWA · Women’s empowerment"
+    },
+    {
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/Coat.png",
+      "alt": "A community dental health camp",
+      "caption": "COAT · Community outreach"
+    },
+    {
+      "image": "/uploads/slider-test-education.svg",
+      "alt": "Test illustration of an open book",
+      "caption": "Test slide 1 · Education"
+    },
     {
       "image": "/uploads/slider-test-empowerment.svg",
       "alt": "Test illustration of a growing plant",
@@ -21,26 +41,6 @@
       "image": "/uploads/slider-test-community.svg",
       "alt": "Test illustration of three people",
       "caption": "Test slide 3 · Community"
-    },
-    {
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/07/Home-1-1.png",
-      "alt": "A collage of Pratibha Foundation activities, including an educational visit and a health camp",
-      "caption": "Pratibha Foundation in action"
-    },
-    {
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/WhatsApp-Image-2022-02-01-at-00.22.13-1.jpeg",
-      "alt": "Baroda Dairy visit",
-      "caption": "Baroda Dairy visit"
-    },
-    {
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20200306-WA0027.jpg",
-      "alt": "Dental checkup camp",
-      "caption": "Dental checkup camp"
-    },
-    {
-      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/IMG-20210126-WA0061.jpg",
-      "alt": "Project SWWA Gorwa",
-      "caption": "Project SWWA Gorwa"
     }
   ]
 }
