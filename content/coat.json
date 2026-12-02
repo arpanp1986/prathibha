@@ -2,25 +2,53 @@
   "title": "Community Outreach Awareness and Training",
   "code": "COAT",
   "category": "Community",
-  "summary": "Supporting communities to solve shared challenges and protect children’s rights.",
+  "summary": "Helping local communities become inclusive, equitable and resilient through needs assessment, measurable plans, active participation and protection of children's rights.",
   "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/Coat.png",
   "image_alt": "COAT programme",
   "sections": [
     {
       "heading": "Our mission",
-      "body": "Build local capacity to address community needs, strengthen self-reliance and promote equal opportunities."
+      "body": "Enable residents to solve local problems, strengthen knowledge of children's rights and build self-reliant communities where everyone has equal opportunities."
     },
     {
-      "heading": "Our approach",
-      "body": "Assess community needs, develop a tailored action plan and involve residents in local decision-making."
+      "heading": "Our approach — mapping community needs",
+      "body": "Assess local needs, identify gaps and find priorities for improvement."
     },
     {
-      "heading": "Activity areas",
-      "body": "Community governance, children’s rights, health and nutrition, hygiene, equality, first aid and disaster preparedness."
+      "heading": "Our approach — designing a custom plan",
+      "body": "Develop a community-specific plan with measurable objectives for immediate and longer-term needs."
     },
     {
-      "heading": "Long-term change",
-      "body": "Support residents to develop skills and relationships that help them respond to future challenges."
+      "heading": "Our approach — capacity building",
+      "body": "Equip residents to act together, advocate for children and participate in local governance."
+    },
+    {
+      "heading": "Activity areas — participation in governance",
+      "body": "Encourage residents to influence local decisions, particularly those affecting children's welfare."
+    },
+    {
+      "heading": "Activity areas — children's rights and responsibilities",
+      "body": "Help children and families understand rights and responsibilities, mutual respect and safe environments."
+    },
+    {
+      "heading": "Activity areas — health and wellness",
+      "body": "Promote healthy living, nutrition and access to healthcare for children and adults."
+    },
+    {
+      "heading": "Activity areas — public safety and hygiene",
+      "body": "Improve sanitation, public cleanliness and safe living conditions through awareness activities."
+    },
+    {
+      "heading": "Activity areas — equality and inclusivity",
+      "body": "Address discrimination and exclusion across gender, caste and economic background."
+    },
+    {
+      "heading": "Activity areas — disaster management and first aid",
+      "body": "Provide practical first-aid training and emergency preparedness knowledge to reduce risks."
+    },
+    {
+      "heading": "Why community outreach?",
+      "body": "Participation in decision-making helps communities address present problems and prepare to respond to future challenges independently, while prioritising vulnerable people and children's well-being."
     }
   ]
 }

@@ -2,33 +2,45 @@
   "title": "School for Kids by Youth",
   "code": "SKY",
   "category": "Education",
-  "summary": "Making school more engaging and accessible for children aged 3 to 18.",
+  "summary": "Improving education and school facilities in government primary schools across rural communities and urban slums, with a focus on reducing dropout.",
   "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/SKY.png",
   "image_alt": "SKY programme",
   "sections": [
     {
       "heading": "Our mission",
-      "body": "Reduce school dropout through enjoyable learning, remedial teaching and teacher development in government primary schools."
+      "body": "Reduce dropout through enjoyable, interactive lessons; strengthen foundational knowledge with remedial and enrichment classes; and train teachers in child rights and inclusive, progressive education."
     },
     {
-      "heading": "LEAF",
-      "body": "Play and learning activities strengthen engagement and foundational knowledge."
+      "heading": "Our focus",
+      "body": "SKY supports children aged 3 to 18 in disadvantaged areas, combining academic assistance with improvements to school infrastructure and learning spaces."
     },
     {
-      "heading": "STEM",
-      "body": "Practical science, technology, engineering and mathematics encourage curiosity and problem-solving."
+      "heading": "Learning models",
+      "body": "Four complementary teaching and support models address the needs of both students and educators."
     },
     {
-      "heading": "CTC",
-      "body": "Computer literacy and counselling help children develop digital skills and receive academic and emotional support."
+      "heading": "LEAF — Learning-based Education Activities with Fun",
+      "body": "Play-based, interactive activities make lessons enjoyable, encourage participation and support retention and academic progress."
     },
     {
-      "heading": "TAPE",
-      "body": "Training and Adaptation of Progressive Education supports teachers in inclusive classroom practices and child rights."
+      "heading": "STEM — Science, Technology, Engineering and Mathematics",
+      "body": "Hands-on experiments and practical applications connect classroom concepts to everyday life, encouraging curiosity, innovation, critical thinking and problem-solving."
     },
     {
-      "heading": "Teacher development",
-      "body": "We support teachers with progressive teaching methods and inclusive learning environments."
+      "heading": "CTC — Computer Training and Counseling",
+      "body": "Computer lessons build digital literacy. Counselling provides academic and emotional support inside and beyond the classroom."
+    },
+    {
+      "heading": "TAPE — Training and Adaptation of Progressive Education",
+      "body": "Teachers learn contemporary methods, classroom management and children's rights, creating fair, inclusive and student-centred classrooms."
+    },
+    {
+      "heading": "Teacher training",
+      "body": "Educator development combines current teaching practices, awareness of children's rights and techniques for positive, interactive classrooms."
+    },
+    {
+      "heading": "Why SKY?",
+      "body": "Working with teachers as well as children helps schools sustain improvements and gives underserved learners opportunities to develop their potential."
     }
   ]
 }

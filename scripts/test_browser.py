@@ -87,6 +87,12 @@ try:
                             expect(quick).to_be_hidden()
                             if w>720: assert image['x']>copy['x']+copy['width']-1
                             else: assert image['y']>=copy['y']+copy['height']-1
+                        config=json.loads((ROOT/'content/settings.json').read_text())
+                        impact=page.locator('.impact-stat')
+                        expect(impact).to_have_count(len(config['impact']))
+                        assert impact.locator('.impact-value').all_text_contents()==[str(x['value']) for x in config['impact']]
+                        expect(page.locator('.supporter-tile')).to_have_count(len(config['supporters']))
+                        assert page.locator('.supporter-name').all_text_contents()==[x['name'] for x in config['supporters']]
                         expect(page.locator('.hero-slide.is-active img')).to_be_visible()
                         assert page.locator('.hero-slide.is-active img').evaluate('(i)=>i.complete&&i.naturalWidth>0')
                         page.screenshot(path=str(OUT/f'{theme}-{w}.png'),full_page=True,animations='disabled')
@@ -117,6 +123,10 @@ try:
         page.mouse.move(2,2)
         page.locator('h1').click()
         page.wait_for_function('(old)=>document.querySelector(".hero-slide.is-active")?.dataset.slide!==old',arg=paused,timeout=interval+4000)
+        config=json.loads((ROOT/'content/settings.json').read_text())
+        if config['impact']:
+            page.locator('.impact-grid').scroll_into_view_if_needed()
+            expect(page.locator('.impact-value').first).to_have_text(str(config['impact'][0]['value']),timeout=4000)
         # Explicit QA preview remains possible, but bare URLs always use CMS default.
         default_theme=json.loads((ROOT/'content/settings.json').read_text()).get('theme','editorial')
         page.goto(base+'?theme=hope')

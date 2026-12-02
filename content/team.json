@@ -1,41 +1,41 @@
 {
   "title": "Meet our team",
-  "intro": "The people behind Pratibha Foundation.",
+  "intro": "Meet the people working towards a future in which children are protected, respected and able to thrive.",
   "members": [
     {
       "name": "Sachin",
       "role": "Founder",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/1.png"
     },
     {
       "name": "Nija",
       "role": "Project Manager",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/6.png"
     },
     {
       "name": "Shilpa",
       "role": "Legal Consultant",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/5.png"
     },
     {
       "name": "Aditi",
       "role": "Project Coordinator",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2025/01/pratibha.png"
     },
     {
       "name": "Neha",
       "role": "Graphic Media Coordinator",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/7.png"
     },
     {
       "name": "Yatin",
       "role": "HR Consultant",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/4.png"
     },
     {
       "name": "Dhruv",
       "role": "Communication Consultant",
-      "image": ""
+      "image": "https://pratibhafoundation.org/wp-content/uploads/2024/09/3.png"
     }
   ]
 }

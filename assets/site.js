@@ -54,3 +54,7 @@ document.querySelectorAll('.hero-slider').forEach(root=>{
  body.dataset.theme=selected;
  layout(selected);
 })();
+
+/* Progressive impact count-up. Static final figures remain available to assistive technology. */
+(()=>{const nodes=[...document.querySelectorAll('[data-count]')];if(!nodes.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;
+ const target=document.querySelector('.impact-grid');const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();const start=performance.now(),duration=1000;function draw(now){const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);nodes.forEach(el=>{const n=Number(el.dataset.count);el.textContent=p===1?el.dataset.final:Math.round(n*ease).toLocaleString('en-US')+(el.dataset.suffix||'');});if(p<1)requestAnimationFrame(draw);}nodes.forEach(el=>el.dataset.final=el.textContent);requestAnimationFrame(draw);},{threshold:.15});observer.observe(target);})();

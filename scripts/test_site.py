@@ -48,3 +48,8 @@ for item in config['content']:
     data=json.loads((R/item['path']).read_text())
     assert {f['name'] for f in item['fields']}==set(data),item['path']
 print('PASS: slideshow markup, local test media, themes and CMS field coverage')
+
+for slug,headings in {'sky':['LEAF','STEM','CTC','TAPE','Teacher training','Why SKY?'],'swwa':['AAA','skills training','awareness','Why SWWA?'],'coat':['governance','rights and responsibilities','health and wellness','public safety','equality','disaster management']}.items():
+    actual=' '.join(x['heading'] for x in json.loads((R/f'content/{slug}.json').read_text())['sections']).lower()
+    assert all(x.lower() in actual for x in headings),(slug,actual)
+print('PASS: programme topic coverage')

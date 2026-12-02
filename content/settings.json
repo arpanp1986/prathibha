@@ -10,8 +10,38 @@
   "internship_form": "",
   "contact_form": "",
   "social_links": [],
-  "supporters": [],
-  "impact": [],
+  "supporters": [
+    {
+      "name": "SBI",
+      "image": ""
+    },
+    {
+      "name": "Trent",
+      "image": ""
+    },
+    {
+      "name": "Prakash",
+      "image": ""
+    }
+  ],
+  "impact": [
+    {
+      "value": "33,500+",
+      "label": "Children"
+    },
+    {
+      "value": "750+",
+      "label": "Women"
+    },
+    {
+      "value": "35+",
+      "label": "Villages"
+    },
+    {
+      "value": "850+",
+      "label": "Volunteers"
+    }
+  ],
   "privacy_url": "",
   "terms_url": "",
   "refund_url": "",

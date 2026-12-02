@@ -2,29 +2,37 @@
   "title": "Self Welfare Women Association",
   "code": "SWWA",
   "category": "Empowerment",
-  "summary": "Helping mothers build skills, income opportunities and networks of support.",
+  "summary": "Supporting mothers through self-help groups, skill development and coordinated maternal and child health awareness.",
   "image": "https://pratibhafoundation.org/wp-content/uploads/2020/12/SWWA.png",
   "image_alt": "SWWA programme",
   "sections": [
     {
       "heading": "Our mission",
-      "body": "Bring mothers together through self-help groups, practical training and health education."
+      "body": "Organise mothers into self-help groups, build their abilities through practical training and education, and partner with health workers to address malnutrition, pregnancy care and child welfare."
     },
     {
-      "heading": "How it works",
-      "body": "Identify women who can benefit, form groups and build skills through regular activities."
+      "heading": "Our model — identify women",
+      "body": "Reach mothers who need support and opportunities to strengthen their capabilities."
     },
     {
-      "heading": "Skills and livelihoods",
-      "body": "Hands-on training helps women develop capabilities to support their families."
+      "heading": "Our model — form groups",
+      "body": "Bring participants together into self-help groups that cooperate and support one another."
     },
     {
-      "heading": "Health partnerships",
-      "body": "Work with Anganwadi, ASHA and auxiliary nurse midwife teams on nutrition and maternal and child welfare."
+      "heading": "Three core activities — skills training",
+      "body": "Practical lessons help women develop useful skills, earn income and contribute to household livelihoods."
     },
     {
-      "heading": "Awareness",
-      "body": "Sessions address maternal health, child nutrition and care before and after birth."
+      "heading": "Three core activities — collaboration with AAA",
+      "body": "Anganwadi workers, ASHA workers and Auxiliary Nurse Midwives (ANMs) work together with the groups on nutrition, children's health and welfare."
+    },
+    {
+      "heading": "Three core activities — awareness",
+      "body": "Regular sessions cover maternal and child health, prenatal and postnatal care, nutritious food and healthy practices."
+    },
+    {
+      "heading": "Why SWWA?",
+      "body": "Combining economic skills and health support encourages independence for mothers, improves family well-being and strengthens community relationships through collective action."
     }
   ]
 }
