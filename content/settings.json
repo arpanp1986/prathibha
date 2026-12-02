@@ -1,4 +1,5 @@
 {
+  "theme": "editorial",
   "name": "Pratibha Foundation",
   "email": "foundation.pratibha@gmail.com",
   "phone": "+91 94262 33488",
@@ -6,13 +7,9 @@
   "hours": "Monday–Saturday, 8 am–10 pm",
   "logo": "/uploads/original/3a1bc379affa-logo.webp",
   "donation_url": "https://rzp.io/l/t3OSu3Qa8",
-  "volunteer_form": "",
-  "internship_form": "",
-  "contact_form": "",
-  "social_links": [],
   "supporters": [
     {
-      "name": "SBI",
+      "name": "OOOOO",
       "image": "/uploads/original/99b6ce39a6ae-6.webp"
     },
     {
@@ -57,9 +54,5 @@
       "value": "850+",
       "label": "Volunteers"
     }
-  ],
-  "privacy_url": "",
-  "terms_url": "",
-  "refund_url": "",
-  "theme": "editorial"
+  ]
 }
